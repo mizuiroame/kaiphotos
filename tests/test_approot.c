@@ -41,6 +41,8 @@ void testAppRoot(void)
     CHECK(folderIs("sdmc:/switch/KaiPhotos.nro", "sdmc:/switch/kaiphotos/config", true));  // Never loose in /switch.
     CHECK(folderIs("sdmc:/KaiPhotos.nro", "sdmc:/kaiphotos/config", true));
     CHECK(folderIs("sdmc:/switch/apps/KaiPhotos.nro", "sdmc:/switch/apps/kaiphotos/config", true));
+    // A folder that isn't named as the app (a test copy's) isn't its own: it gets one inside.
+    CHECK(folderIs("sdmc:/switch/kaiphotos-test/KaiPhotos.nro", "sdmc:/switch/kaiphotos-test/kaiphotos/config", true));
     // No usable path (launched over the network, or none): the old folder.
     CHECK(folderIs(NULL, "sdmc:/config/kaiphotos", false));
     CHECK(folderIs("", "sdmc:/config/kaiphotos", false));

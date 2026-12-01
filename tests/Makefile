@@ -27,7 +27,7 @@ WRAP    := -Wl,--wrap=fopen,--wrap=fclose,--wrap=readdir,--wrap=rename
 # In Docker this needs --security-opt seccomp=unconfined.
 NOASLR  := setarch $$(uname -m) -R
 
-.PHONY: run core coverage fuzz speed tsan clean
+.PHONY: run core coverage fuzz speed tsan copycheck clean
 
 run: $(OBJDIR)/test_main $(OBJDIR)/fixtures/base.jpg
 	$(NOASLR) ./$(OBJDIR)/test_main $(ONLY)
@@ -86,3 +86,12 @@ $(OBJDIR)/scandump: scandump.c
 	$(CC) $(DEFS) -std=gnu11 -O1 -fwrapv -pthread -I$(SRC) -I../third_party -I/opt/plain/include scandump.c \
 		$(addprefix $(SRC)/,photoscan.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c imgscale.c imgdecode.c \
 		imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c datetext.c lang.c worker.c) -o $@ $(PLAIN)
+
+# A test copy, as the app will find it on the card: COPY is what goes in sdmc:/switch.
+COPY ?= ../testcopy
+copycheck:
+	@mkdir -p $(OBJDIR)
+	$(CC) $(DEFS) -std=gnu11 -O1 -fwrapv -pthread -I$(SRC) -I../third_party -I/opt/plain/include copycheck.c \
+		$(addprefix $(SRC)/,approot.c config.c theme.c photoscan.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c \
+		imgscale.c imgdecode.c imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c lang.c worker.c) -o $(OBJDIR)/copycheck $(PLAIN)
+	./$(OBJDIR)/copycheck $(COPY) kaiphotos-test/KaiPhotos.nro
