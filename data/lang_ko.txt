@@ -560,6 +560,9 @@ Time for each photo
 Transition
 전환 효과
 
+Turquoise
+청록색
+
 Use sdmc:/photos
 sdmc:/photos 사용
 

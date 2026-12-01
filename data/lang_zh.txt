@@ -560,6 +560,9 @@ Time for each photo
 Transition
 切换效果
 
+Turquoise
+青绿色
+
 Use sdmc:/photos
 使用 sdmc:/photos
 

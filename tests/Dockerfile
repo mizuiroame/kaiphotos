@@ -4,7 +4,7 @@
 # as they ship. The flags come at make time: configure's test programs hang with
 # GCC 12's ASan on kernels with high mmap entropy.
 #   docker build -t kaiphotos-host tests
-ARG HOST_IMAGE=kairadio-host:latest
+ARG HOST_IMAGE=debian:bookworm-slim
 FROM ${HOST_IMAGE}
 
 ARG JPEG_VERSION=3.2.1
@@ -15,7 +15,7 @@ ARG WEBP_VERSION=1.6.0
 ARG WEBP_SHA256=e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564
 ARG JOBS=3
 
-RUN apt-get update && apt-get install -y --no-install-recommends cmake ninja-build nasm curl xz-utils file \
+RUN apt-get update && apt-get install -y --no-install-recommends gcc make libc6-dev util-linux ca-certificates cmake ninja-build nasm curl xz-utils file \
       zlib1g-dev python3 python3-pil fonts-dejavu-core \
  && rm -rf /var/lib/apt/lists/*
 

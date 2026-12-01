@@ -1,23 +1,83 @@
 # KaiPhotos
 
-A photo viewer for Switch 2 homebrew (kaiHEN + libounce). It only reads: no photo
+An **open-source homebrew photo viewer** for **Switch 2** running
+[kaiHEN](https://github.com/ouncebrew/kaihen). Copy your photos to the microSD
+card and KaiPhotos shows them by date, album and folder. It only reads: no photo
 is ever changed, moved or deleted, and nothing leaves the console.
 
-**Not released.** This is the first part: photos on the microSD. It has not been
-measured on the console yet.
+| Photos | Albums | Folders |
+|--------|--------|---------|
+| ![Photos by month](docs/screenshots/photos.png) | ![Albums](docs/screenshots/albums.png) | ![Folders](docs/screenshots/folders.png) |
 
-- JPEG (progressive too), PNG, WebP and GIF (the first picture of animations),
-  turned as their EXIF data says. Up to 200 megapixels.
-- A timeline by month or day with a date bar, albums (folders with photos),
-  favorites of its own, and folders.
-- Zoom to every pixel: the part on the screen is read again at full detail.
-- A slideshow: in order or shuffled, with a fade, wide photos only if you like.
-- The photo's details: camera, exposure, size. Where it was taken is hidden until
-  Settings says otherwise.
-- Buttons and touch for everything, in nine languages.
+| A photo | Its details | Zoomed in |
+|---------|-------------|-----------|
+| ![A photo](docs/screenshots/photo.png) | ![A photo's details](docs/screenshots/details.png) | ![A photo at 100 %](docs/screenshots/zoom.png) |
 
-HEIC, AVIF and videos are not shown yet. See [docs/](docs/):
-[controls](docs/controls.md), [formats and limits](docs/formats.md),
-[privacy](docs/privacy.md), [building](docs/building.md), [legal](docs/legal.md).
+The photos in these pictures are drawn by a program, not real ones.
 
-MIT License. Not affiliated with Nintendo.
+> KaiPhotos is an independent project. It is not affiliated with, endorsed by
+> or sponsored by Nintendo. See the [legal notice](docs/legal.md).
+
+## What it can do
+
+- **JPEG** (progressive too), **PNG**, **WebP** and **GIF** (the first picture of
+  animations), up to 200 megapixels, turned as their EXIF data says.
+  [Formats and limits](docs/formats.md)
+- **A timeline** by month or day, with the years at the side to jump to.
+- **Albums** (the folders that have photos), **favorites** of its own, and folders.
+- **Zoom to every pixel**: the part on the screen is read again at full detail.
+- **A slideshow**, in order or shuffled, with a fade, and only wide photos if you like.
+- **The photo's details**: camera, exposure and size. Where it was taken stays hidden
+  until Settings says otherwise. [Privacy](docs/privacy.md)
+- **Buttons and touch** for every control. [Controls](docs/controls.md)
+- **In nine languages**: English, Spanish, French, Italian, Portuguese, German,
+  Japanese, Chinese and Korean, and any other you add as a text file.
+
+## Not in this version
+
+- **Photos on the microSD card only**: no network folders, WebDAV or photo servers.
+- **No videos**, and the pictures of an animation don't move.
+- **No HEIC or AVIF**: they are listed, with a message. Many iPhone photos are HEIC.
+- **No editing, copying or deleting**, on purpose.
+- Colors are shown as sRGB: color profiles (Display P3, Adobe RGB) and HDR are ignored.
+- It doesn't check for new versions: it has no network code at all.
+
+## Install
+
+1. Download `KaiPhotos.nro` from the latest release on the **[Releases](../../releases)** page.
+2. In hbmenu, open **OunceShell** and start its FTP server. It shows the console's
+   address and port.
+3. Connect to it from your PC, make a `kaiphotos` folder inside the `switch` folder and
+   copy `KaiPhotos.nro` into it, so it is `sdmc:/switch/kaiphotos/KaiPhotos.nro`.
+4. Copy your photos to a folder on the card, for example `photos`, with their subfolders.
+5. Open hbmenu (launch a game while holding **R**) and select **KaiPhotos**. The first
+   time it asks where your photos are: `sdmc:/photos`, or another folder.
+
+To update, replace `KaiPhotos.nro` with the new one.
+
+> **Don't take the microSD card out while kaiHEN is running.** Removing it means
+> restarting the console, and kaiHEN has to be started again after that.
+
+> **Use plain letters (A–Z, no accents) in file and folder names.** On Switch 2, names
+> with accents (`á é ñ ü`), typographic quotes (`’`) or Japanese are hidden by the
+> console's file system, in every app. Upload with
+> [KaiDrop](https://github.com/mizuiroame/kaidrop), which gives the copies plain names.
+
+KaiPhotos keeps its settings, favorites, index and thumbnails in a `config` folder next
+to its NRO (`sdmc:/switch/kaiphotos/config`). An NRO in a folder of another name, or
+straight in `switch`, gets a `kaiphotos/config` folder there.
+
+## Documentation
+
+- [Controls](docs/controls.md)
+- [Formats and limits](docs/formats.md)
+- [Privacy](docs/privacy.md), and [how to report a security problem](SECURITY.md)
+- [Building and testing](docs/building.md)
+- [Legal notice and licenses](docs/legal.md)
+
+## License
+
+KaiPhotos is released under the [MIT License](LICENSE). Copyright (c) 2026 Mizuiro.
+It uses libjpeg-turbo, libpng, libwebp, stb, zlib and the Noto Sans font; the full list
+is in [docs/legal.md](docs/legal.md). This software is based in part on the work of the
+Independent JPEG Group.

@@ -15,7 +15,7 @@ UI_SRC  := ui_brand.c gfx.c gfx_tiles.c font.c ui.c ui_grid.c ui_photo.c ui_info
            favorites.c photoindex.c timeline.c album.c gridlayout.c viewer.c slideshow.c thumbs.c
 EMBED   := about_icon_png brand_seal_png brand_word_png font_regular_ttf font_bold_ttf
 
-.PHONY: run clean
+.PHONY: run english shots clean
 
 # Every language in data/ too, each in build/<id>: what no longer fits shows.
 # For Japanese, Chinese and Korean, KAIPHOTOS_CJK_FONT names a font with them
@@ -27,6 +27,13 @@ NOASLR  := setarch $$(uname -m) -R
 run: $(OUT)/preview $(OUT)/preview_fast
 	$(NOASLR) ./$(OUT)/preview $(OUT)
 	@for l in $(LANGS); do mkdir -p $(OUT)/$$l && KAI_LANG_FILE=../../data/lang_$$l.txt ./$(OUT)/preview_fast $(OUT)/$$l || exit 1; done
+
+english: $(OUT)/preview
+	$(NOASLR) ./$(OUT)/preview $(OUT)
+
+shots: $(OUT)/preview_fast
+	@mkdir -p $(OUT)/shots
+	KAI_SHOTS=1 ./$(OUT)/preview_fast $(OUT)/shots
 
 $(OUT)/%_png.c: ../../data/%.png embed.py
 	python3 embed.py $< $(OUT) $*_png

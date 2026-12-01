@@ -10,7 +10,7 @@
 #define PILL_PAD 14
 #define LINE_MAX_BYTES 512
 
-Color g_accent = GFX_RGB(0xA7, 0x8B, 0xFA);
+Color g_accent = GFX_RGB(0x2F, 0xD0, 0xC4);
 
 void uiDrawStar(float cx, float cy, float r, bool on, Color color)
 {

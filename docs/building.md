@@ -1,7 +1,8 @@
 # Building and testing
 
-Everything runs in Docker. `kaivideo-devkit` (KaiVideo's ffmpeg/Dockerfile) and
-`kairadio-host` must be there; these add to them, without changing them:
+Everything runs in Docker. The NRO is built on
+`kaivideo-devkit` (KaiVideo's ffmpeg/Dockerfile), which must be there and isn't changed; the tests need nothing else
+(GitHub Actions runs them from a clean checkout, .github/workflows/tests.yml):
 
     docker build -t kaiphotos-devkit devkit    # the decoders for Switch 2
     docker build -t kaiphotos-host tests       # the same versions for the PC, plain and with ASan
@@ -20,6 +21,8 @@ without address randomization):
     make -C tests coverage             # the same, with line coverage per file
     make -C tests fuzz FUZZ_N=1000000 FUZZ_FORMAT=jpeg FUZZ_SEED=7
     make -C tests/preview              # screens, touch targets and flows, in every language
+    make -C tests/preview english      # only in English
+    make -C tests/preview shots        # the pictures of docs/screenshots (build/shots)
     make -C tests speed SPEED_FILES="a.jpg b.png"
     python tools/lang_check.py data/lang_es.txt
 

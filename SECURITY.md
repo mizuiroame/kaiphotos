@@ -1,6 +1,6 @@
 # Security policy
 
-KaiPhotos isn't released yet. Once it is, only its latest release gets fixes.
+Only the [latest release](../../releases/latest) gets security fixes.
 
 Please don't open a public issue for a security problem: report it privately on the
 repository's **Security** tab, with the version, what you did and, if you can, the

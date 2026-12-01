@@ -560,6 +560,9 @@ Tempo per foto
 Transition
 Transizione
 
+Turquoise
+Turchese
+
 Use sdmc:/photos
 Usa sdmc:/photos
 

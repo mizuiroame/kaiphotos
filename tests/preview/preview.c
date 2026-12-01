@@ -73,7 +73,7 @@ static void makeIndex(PhotoIndex *index)
         {.path = "sdmc:/photos/Scans/poster.jpg", .size = 88000000, .taken = day - 500, .w = 30000, .h = 20000, .orientation = 1, .type = IMG_JPEG, .date_source = DATE_FILE, .error = IMG_ERR_TOO_BIG},
         {.path = "sdmc:/photos/Scans/a photo with a very long name that does not fit in its place on the screen at all.jpg", .size = 88000, .taken = day - 600, .w = 900, .h = 300, .orientation = 1, .type = IMG_JPEG, .date_source = DATE_NAME},
     };
-    for (size_t i = 0; i < 4; i++)
+    for (size_t i = 0; i < 4 && !getenv("KAI_SHOTS"); i++)
         photoIndexAdd(index, &odd[i]);
     photoIndexSort(index);
 }
@@ -696,6 +696,37 @@ static void errorScenes(App *app)
     render("photos_after", app);
 }
 
+// docs/screenshots: the same screens, with finer pictures and no odd photos.
+static void shots(App *app)
+{
+    appUseLibrary(app, "sdmc:/photos", g_now);
+    app->overlay = OVERLAY_NONE;
+    makeIndex(&g_stub_scan);
+    g_stub_scan_ready = g_stub_scan_ok = true;
+    frames(app, 700);
+    appToggleFavorite(app, appGrid(app)->list.photos[9], g_now);
+    frames(app, 700);
+    render("photos", app);
+    appSetView(app, VIEW_ALBUMS);
+    render("albums", app);
+    appSetView(app, VIEW_FOLDERS);
+    render("folders", app);
+    appSetView(app, VIEW_PHOTOS);
+    g_stub_exif = true;
+    appViewerOpen(app, appGrid(app), 14, g_now);
+    render("photo", app);
+    press(app, HidNpadButton_X);
+    render("details", app);
+    press(app, HidNpadButton_X);
+    press(app, HidNpadButton_A);
+    render("zoom", app);
+    appViewerClose(app);
+    appOpenSettings(app);
+    app->settings_page = SETTINGS_PAGE_DISPLAY;
+    app->settings_cursor = SETTING_ACCENT;
+    render("settings", app);
+}
+
 // KAI_LANG_FILE names a language file: the screens are drawn in it (the
 // Makefile draws every language in data/, to see what no longer fits).
 static void useLanguageFile(void)
@@ -725,6 +756,11 @@ int main(int argc, char **argv)
     appStartLanguages(&app);
     g_stub_index = &app.index;
     app.sys = (SysInfo){true, 21, 47, true, 82, true};
+    if (getenv("KAI_SHOTS")) {
+        shots(&app);
+        appFree(&app);
+        return g_problems ? 1 : 0;
+    }
     welcomeScenes(&app);
     gridScenes(&app);
     favoritesEmpty(&app);

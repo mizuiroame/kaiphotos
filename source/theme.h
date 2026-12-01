@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-#define THEME_ACCENT_COUNT 6
+#define THEME_ACCENT_COUNT 7
 
 const char *themeAccentName(int accent);
 // The accent color (0xAABBGGRR); the first for one out of range.

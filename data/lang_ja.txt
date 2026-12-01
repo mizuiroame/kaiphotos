@@ -560,6 +560,9 @@ Time for each photo
 Transition
 切り替え効果
 
+Turquoise
+ターコイズ
+
 Use sdmc:/photos
 sdmc:/photos を使う
 

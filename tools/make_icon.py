@@ -19,7 +19,8 @@ import brand  # noqa: E402
 
 SIZE, WORK = 256, 1024
 K = WORK // SIZE
-LIGHT, DEEP = np.array((205, 184, 255)) / 255, np.array((118, 84, 226)) / 255
+# Around the app's turquoise, #2FD0C4.
+LIGHT, DEEP = np.array((130, 240, 228)) / 255, np.array((18, 156, 148)) / 255
 DARK = np.array((12, 13, 19)) / 255
 SEAL_H, SEAL_OPACITY = 46, 0.42
 ABOUT, RADIUS = 126, 26

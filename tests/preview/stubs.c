@@ -83,18 +83,32 @@ static uint32_t scene(unsigned seed, float w, float h, float x, float y)
     return mix(sky, low, v * 1.6f > 1 ? 1 : v * 1.6f);
 }
 
+// The mean of 2 x 2 points, for pictures with smooth edges (the screenshots).
+static uint32_t smooth(unsigned seed, float w, float h, float x, float y, float step)
+{
+    uint32_t sum[3] = {0};
+    for (int i = 0; i < 4; i++) {
+        uint32_t p = scene(seed, w, h, x + (i % 2 ? step : -step) / 4, y + (i / 2 ? step : -step) / 4);
+        for (int c = 0; c < 3; c++)
+            sum[c] += p >> (8 * c) & 255;
+    }
+    return 0xFF000000u | sum[2] / 4 << 16 | sum[1] / 4 << 8 | sum[0] / 4;
+}
+
 static void paint(LoadDone *done, const LoadJob *job, const Photo *p)
 {
     ImgInfo info = {.type = IMG_JPEG, .w = p->w, .h = p->h};
     ImgRequest r = job->request;
+    bool fine = getenv("KAI_SHOTS") != NULL;
+    int side = fine ? THUMB_SIDE : 120;
     if (job->kind == LOAD_THUMB)
-        r = (ImgRequest){.max_w = 120, .max_h = 120, .cover = true};
+        r = (ImgRequest){.max_w = side, .max_h = side, .cover = true};
     ImgPlan plan;
     if (!imgPlan(&info, &r, &plan)) {
         done->error = IMG_ERR_DAMAGED;
         return;
     }
-    int step = job->kind == LOAD_THUMB ? 1 : 1 + plan.out_w / 900;  // Big ones, coarser: the preview's speed.
+    int step = fine || job->kind == LOAD_THUMB ? 1 : 1 + plan.out_w / 900;  // Big ones, coarser: the preview's speed.
     plan.out_w = (plan.out_w + step - 1) / step, plan.out_h = (plan.out_h + step - 1) / step;
     done->px = (ImgPixels){malloc((size_t)plan.out_w * (size_t)plan.out_h * 4), plan.out_w, plan.out_h, plan.x, plan.y, plan.w, plan.h};
     float uw = (float)p->w, uh = (float)p->h;
@@ -106,7 +120,9 @@ static void paint(LoadDone *done, const LoadJob *job, const Photo *p)
             orientToUpright(p->orientation, (float)p->w, (float)p->h,
                             (float)plan.x + ((float)x + 0.5f) * (float)plan.w / (float)plan.out_w,
                             (float)plan.y + ((float)y + 0.5f) * (float)plan.h / (float)plan.out_h, &ux, &uy);
-            done->px.px[y * plan.out_w + x] = scene(hashOf(job->path), uw, uh, ux, uy);
+            float step = (float)plan.w / (float)plan.out_w;
+            done->px.px[y * plan.out_w + x] = fine ? smooth(hashOf(job->path), uw, uh, ux, uy, step)
+                                                   : scene(hashOf(job->path), uw, uh, ux, uy);
         }
 }
 
