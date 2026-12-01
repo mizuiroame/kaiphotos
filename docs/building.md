@@ -1,0 +1,33 @@
+# Building and testing
+
+Everything runs in Docker. `kaivideo-devkit` (KaiVideo's ffmpeg/Dockerfile) and
+`kairadio-host` must be there; these add to them, without changing them:
+
+    docker build -t kaiphotos-devkit devkit    # the decoders for Switch 2
+    docker build -t kaiphotos-host tests       # the same versions for the PC, plain and with ASan
+
+The NRO:
+
+    docker run --rm -v "$PWD:/src" kaiphotos-devkit make -j3
+
+The link map (build/KaiPhotos.map) must take libjpeg, libpng16 and libwebp from
+`portlibs/switch2`, not from `portlibs/switch` (old versions with known bugs).
+
+Tests (ASan on the decoders too needs `--security-opt seccomp=unconfined`, as they run
+without address randomization):
+
+    make -C tests run                  # unit tests
+    make -C tests coverage             # the same, with line coverage per file
+    make -C tests fuzz FUZZ_N=1000000 FUZZ_FORMAT=jpeg FUZZ_SEED=7
+    make -C tests/preview              # screens, touch targets and flows, in every language
+    make -C tests speed SPEED_FILES="a.jpg b.png"
+    python tools/lang_check.py data/lang_es.txt
+
+The fuzzer's formats: exif probe jpeg png webp gif index. It mutates the test pictures
+(tests/make_fixtures.py: generated, no real photos) and anything in tests/corpus.
+The tests imitate the console's file system (tests/console_fs.c): a file open for
+writing can't be opened again, rename doesn't replace, names with other than ASCII
+aren't listed.
+
+`tools/make_testphotos.py` makes photos to try on the console; `tools/make_icon.py`
+draws the icon.
