@@ -1,0 +1,597 @@
+# KaiPhotos: 简体中文. Each English line is followed by its translation, with a blank line
+# between pairs. Keep %d, %s, {month} and the like as they are. See source/lang.h.
+language = 简体中文
+
+%.1f MB now
+现在 %.1f MB
+
+%d ms
+%d 毫秒
+
+%d photo
+%d 张照片
+
+%d photo found so far
+目前找到 %d 张照片
+
+%d photo found.
+找到 %d 张照片。
+
+%d photos
+%d 张照片
+
+%d photos found so far
+目前找到 %d 张照片
+
+%d photos found.
+找到 %d 张照片。
+
+%d seconds
+%d 秒
+
+12-hour (9:47 PM)
+12小时制（9:47 PM）
+
+24-hour (21:47)
+24小时制（21:47）
+
+[<>] photo  [^] zoom  [A] 100 %  [Y] favorite  [X] details  [ZR] slideshow  [-] bars  [B] back
+[<>] 照片  [^] 缩放  [A] 100 %  [Y] 收藏  [X] 详情  [ZR] 幻灯片  [-] 栏  [B] 返回
+
+[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [X] details  [-] bars  [B] back
+[<>^v] 移动  [RS] 缩放  [A] 整张照片  [L][R] 照片  [X] 详情  [-] 栏  [B] 返回
+
+[^v] choose  [<>] change  [A] select  [B] back  [+] close
+[^v] 选择  [<>] 更改  [A] 确定  [B] 返回  [+] 关闭
+
+[^v] choose  [<>] change  [B] back  [+] exit
+[^v] 选择  [<>] 更改  [B] 返回  [+] 退出
+
+[^v] choose  [A] select  [+] exit
+[^v] 选择  [A] 确定  [+] 退出
+
+[^v] choose  [A] select  [B] back  [+] exit
+[^v] 选择  [A] 确定  [B] 返回  [+] 退出
+
+[A] look again  [X] choose a folder  [ZL][ZR] tab  [+] menu
+[A] 再次查找  [X] 选择文件夹  [ZL][ZR] 标签  [+] 菜单
+
+[A] open  [-] size  [L][R] tab  [+] menu
+[A] 打开  [-] 大小  [L][R] 标签  [+] 菜单
+
+[A] open  [Y] favorite  [-] size  [L][R] tab  [+] menu
+[A] 打开  [Y] 收藏  [-] 大小  [L][R] 标签  [+] 菜单
+
+[A] open  [Y] favorite  [B] back  [-] size  [L][R] tab  [+] menu
+[A] 打开  [Y] 收藏  [B] 返回  [-] 大小  [L][R] 标签  [+] 菜单
+
+[A] open  [Y] favorite  [L][R] month  [-] size  [ZL][ZR] tab  [+] menu
+[A] 打开  [Y] 收藏  [L][R] 月份  [-] 大小  [ZL][ZR] 标签  [+] 菜单
+
+[A] open the folder  [B] folder above  [Y] use this folder  [-] cancel
+[A] 打开文件夹  [B] 上级文件夹  [Y] 使用此文件夹  [-] 取消
+
+[B] back
+[B] 返回
+
+[ZL][ZR] tab  [+] menu
+[ZL][ZR] 标签  [+] 菜单
+
+[ZL][ZR] tab  [X] choose a folder  [+] menu
+[ZL][ZR] 标签  [X] 选择文件夹  [+] 菜单
+
+A folder of the microSD that has your photos already.
+microSD 上已有照片的文件夹。
+
+About
+关于
+
+Accent color
+强调色
+
+Added to favorites.
+已添加到收藏。
+
+Adds the photo's coordinates to its details (X), if it has them. They're read when you look, and never kept or sent.
+照片含有坐标时，在详情 (X) 中显示。只在查看时读取，绝不保存或发送。
+
+Albums
+专辑
+
+Amber
+琥珀色
+
+An independent project, not affiliated with Nintendo.
+独立项目，与任天堂无关。
+
+Apr
+4月
+
+April
+4月
+
+As the photos are shown, or shuffled.
+按显示顺序，或随机。
+
+Aug
+8月
+
+August
+8月
+
+AVIF photos can't be shown yet.
+暂不支持显示 AVIF 照片。
+
+Back
+返回
+
+Background
+背景
+
+Background blur
+背景模糊
+
+Best
+最佳
+
+By day
+按日
+
+By month
+按月
+
+By name
+按名称
+
+Camera
+相机
+
+Cancel
+取消
+
+Choose a folder
+选择文件夹
+
+Choose another folder
+选择其他文件夹
+
+Clear the thumbnails
+清除缩略图
+
+Clock
+时钟
+
+Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
+请将照片复制到 microSD 的 %s。主机会隐藏文件名含重音符、ñ 或日文的文件：KaiDrop 会以简单的名称复制。
+
+Cut
+直接切换
+
+Date in its name
+名称中的日期
+
+Date of the file
+文件日期
+
+Dec
+12月
+
+December
+12月
+
+Details
+详情
+
+Display
+显示
+
+Exit
+退出
+
+Exit KaiPhotos
+退出 KaiPhotos
+
+Exit KaiPhotos?
+要退出 KaiPhotos 吗？
+
+Exposure
+曝光
+
+Fade
+淡入淡出
+
+Favorites
+收藏
+
+Feb
+2月
+
+February
+2月
+
+Folder
+文件夹
+
+Folders
+文件夹
+
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, libounce and Mesa.
+字体：Noto Sans (SIL OFL 1.1)。另有 zlib、libounce 和 Mesa。
+
+Green
+绿色
+
+Groups
+分组
+
+HEIC photos can't be shown yet.
+暂不支持显示 HEIC 照片。
+
+Hidden (Settings, Display)
+已隐藏（设置、显示）
+
+High
+高
+
+Highlights and buttons.
+高亮和按钮。
+
+How a photo gives way to the next.
+照片之间的切换方式。
+
+How long each photo stays on the screen.
+每张照片的显示时间。
+
+How long each photo stays, their order, and how one follows another.
+每张照片的时间、顺序和切换方式。
+
+How soft the background image is.
+背景图片的模糊程度。
+
+In order
+按顺序
+
+Is %s on the card? Copy your photos there, or choose another folder.
+卡上有 %s 吗？请将照片复制到那里，或选择其他文件夹。
+
+Jan
+1月
+
+January
+1月
+
+JPEG, PNG or WebP images in the Backgrounds folder of KaiPhotos' config folder, darkened so text stays readable.
+KaiPhotos 的 config 文件夹中 Backgrounds 文件夹里的 JPEG、PNG 或 WebP 图片，会调暗以便阅读文字。
+
+Jul
+7月
+
+July
+7月
+
+Jun
+6月
+
+June
+6月
+
+KaiPhotos is already looking for photos.
+KaiPhotos 正在查找照片。
+
+KaiPhotos is open source under the MIT License. Copyright (c) 2026 Mizuiro.
+KaiPhotos 是采用 MIT 许可证的开源软件。Copyright (c) 2026 Mizuiro.
+
+Language
+语言
+
+Language, colors, background, clock, and how photos are shown.
+语言、颜色、背景、时钟以及照片的显示方式。
+
+Large
+大
+
+Lens
+镜头
+
+Library
+媒体库
+
+Look again
+再次查找
+
+Look for photos again
+再次查找照片
+
+Looking for photos: %d
+正在查找照片：%d
+
+Looking for photos…
+正在查找照片…
+
+Looks for new, changed and removed photos. Photos already known aren't read again.
+查找新增、更改和删除的照片。已知的照片不会重新读取。
+
+Low
+低
+
+Made by
+制作者
+
+Mar
+3月
+
+March
+3月
+
+May
+5月
+
+May.
+5月
+
+Medium
+中
+
+Name
+名称
+
+Newest first
+最新在前
+
+No date
+无日期
+
+No favorites yet
+还没有收藏
+
+No folders in this one.
+此文件夹中没有文件夹。
+
+No photos here yet
+这里还没有照片
+
+None
+无
+
+Not grouped
+不分组
+
+Nothing leaves the console: no accounts, no statistics, no maps.
+任何内容都不会离开主机：没有账户、统计或地图。
+
+Nov
+11月
+
+November
+11月
+
+Oct
+10月
+
+October
+10月
+
+Off
+关
+
+Oldest first
+最早在前
+
+On
+开
+
+Only wide photos
+仅横向照片
+
+Open source (MIT)
+开源 (MIT)
+
+Order
+顺序
+
+Order of the slideshow
+幻灯片顺序
+
+Photo
+照片
+
+Photo quality
+照片质量
+
+Photos
+照片
+
+Photos folder
+照片文件夹
+
+Pictures: libjpeg-turbo (IJG and BSD), libpng, libwebp (BSD), stb.
+图片：libjpeg-turbo（IJG 和 BSD）、libpng、libwebp (BSD)、stb。
+
+Pink
+粉色
+
+Place
+地点
+
+Play the favorites
+播放收藏
+
+Play these photos
+播放这些照片
+
+Play these photos shuffled
+随机播放这些照片
+
+Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
+在照片上按 Y，或用手指长按即可添加。照片本身不会改变。
+
+Purple
+紫色
+
+Put JPEG, PNG or WebP images in %s/Backgrounds first.
+请先将 JPEG、PNG 或 WebP 图片放入 %s/Backgrounds。
+
+Read and decoded in
+读取和解码用时
+
+Red
+红色
+
+Removed from favorites.
+已从收藏移除。
+
+Removes the small copies from the card. Your photos stay as they are.
+从卡上删除小副本。您的照片保持不变。
+
+Screen
+屏幕
+
+Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
+屏幕：按屏幕大小读取照片。最佳：读取更大，开始缩放时更清晰，但更耗时、耗内存。放大后两者都会显示全部细节。
+
+Sep
+9月
+
+September
+9月
+
+Settings
+设置
+
+Show only photos you have the right to show. No warranty.
+请只显示您有权显示的照片。不提供担保。
+
+Show where photos were taken
+显示拍摄地点
+
+Shuffled
+随机
+
+Size
+大小
+
+Sky blue
+天蓝色
+
+Slideshow
+幻灯片
+
+Small
+小
+
+Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
+照片的小副本（未加密），存放在 KaiPhotos 的文件夹中，使网格快速显示。超过上限时，最少使用的会被删除。
+
+Taken
+拍摄
+
+That image couldn't be opened.
+无法打开该图片。
+
+The background image couldn't be opened.
+无法打开背景图片。
+
+The clock at the top right.
+右上角的时钟。
+
+The favorites couldn't be saved on the card.
+无法将收藏保存到卡上。
+
+The folder %s can't be opened.
+无法打开文件夹 %s。
+
+The folder above
+上级文件夹
+
+The folder photos on the microSD: KaiPhotos makes it if it isn't there.
+microSD 上的 photos 文件夹：如果没有，KaiPhotos 会创建。
+
+The language KaiPhotos is shown in. More can be added as files in the lang folder of KaiPhotos' config folder.
+KaiPhotos 的显示语言。可在 KaiPhotos 的 config 文件夹中的 lang 文件夹里以文件形式添加更多语言。
+
+The photos folder can't be opened
+无法打开照片文件夹
+
+The photos' folder, and the thumbnails kept on the card.
+照片文件夹，以及保存在卡上的缩略图。
+
+The settings couldn't be saved on the card.
+无法将设置保存到SD卡。
+
+The slideshow leaves out photos higher than they are wide.
+幻灯片会跳过竖向照片。
+
+The thumbnails were removed from the card.
+已从卡上删除缩略图。
+
+There are no photos to show.
+没有可显示的照片。
+
+There isn't enough memory to show this photo.
+内存不足，无法显示此照片。
+
+This is the small preview kept inside it.
+这是照片内含的小预览图。
+
+This kind of picture can't be shown.
+无法显示此类图片。
+
+This photo can't be read from the card.
+无法从卡上读取此照片。
+
+This photo is damaged.
+此照片已损坏。
+
+This photo is too big to show.
+此照片过大，无法显示。
+
+This photo takes too long to show.
+此照片显示所需时间过长。
+
+This software is based in part on the work of the Independent JPEG Group.
+本软件部分基于 Independent JPEG Group 的成果。
+
+Thumbnails kept, at most
+缩略图上限
+
+Time for each photo
+每张照片的时间
+
+Transition
+切换效果
+
+Use sdmc:/photos
+使用 sdmc:/photos
+
+Use this folder
+使用此文件夹
+
+Version, credits and licenses.
+版本、致谢和许可证。
+
+View
+视图
+
+Welcome to KaiPhotos
+欢迎使用 KaiPhotos
+
+Where are your photos? KaiPhotos only reads them: it never changes, moves or deletes one.
+您的照片在哪里？KaiPhotos 只读取照片：绝不更改、移动或删除。
+
+Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
+KaiPhotos 查找照片的位置：microSD 上的此文件夹及其中的文件夹。其内容绝不会被更改。
+
+Your photos, on the Switch 2 (kaiHEN homebrew). It only reads them.
+在 Switch 2（kaiHEN 自制软件）上查看照片。只读取，不修改。
+
+Your photos, on this console. Nothing is sent anywhere.
+在这台主机上查看照片。不会向任何地方发送。
+
+{month}  {year}
+{year}年{m}月
+
+{month} {day}, {year}
+{year}年{m}月{day}日
+
+{month} {year}
+{year}年{m}月

@@ -1,0 +1,245 @@
+#include "photoscan.h"
+
+#include <dirent.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <sys/stat.h>
+
+#include "civil.h"
+#include "exif.h"
+#include "fileio.h"
+#include "orient.h"
+#include "worker.h"
+
+#define START_BYTES (256u << 10)   // Enough for nearly every photo's headers;
+#define MORE_BYTES (8u << 20)      // the rest, with this.
+#define FIRST_DATE 631152000       // 1990: file dates before it are a clock that wasn't set.
+
+typedef struct {
+    const PhotoIndex *old;
+    PhotoIndex *out;
+    const volatile bool *cancel;
+    volatile size_t *found;
+    const char *root;
+    bool top;  // The card itself is the library: the console's own folder is left out.
+} Scan;
+
+bool photoScanName(const char *name)
+{
+    static const char *const ENDS[] = {"jpg", "jpeg", "jpe", "png", "webp", "gif", "heic", "heif", "avif"};
+    const char *dot = strrchr(name, '.');
+    if (name[0] == '.' || !dot)
+        return false;
+    for (size_t i = 0; i < sizeof(ENDS) / sizeof(ENDS[0]); i++)
+        if (strcasecmp(dot + 1, ENDS[i]) == 0)
+            return true;
+    return false;
+}
+
+static void setDate(Photo *p, const ExifInfo *exif)
+{
+    if (exif->has_taken) {
+        p->taken = exif->taken;
+        p->date_source = DATE_EXIF;
+    } else if (civilFromName(photoName(p->path), &p->taken)) {
+        p->date_source = DATE_NAME;
+    } else if (p->mtime >= FIRST_DATE) {
+        p->taken = p->mtime;
+        p->date_source = DATE_FILE;
+    } else {
+        p->taken = PHOTO_NO_DATE;
+        p->date_source = DATE_NONE;
+    }
+}
+
+bool photoScanRead(Photo *p, const uint8_t *data, size_t size, bool whole)
+{
+    ImgInfo info;
+    ImgError error = imgProbe(data, size, &info);
+    if (error == IMG_ERR_DAMAGED && !whole)
+        return false;
+    ExifInfo exif = {.orientation = 1};
+    if (info.exif_size)
+        exifParse(data + info.exif_offset, info.exif_size, &exif);
+    ImgRequest request = {.max_w = 1920, .max_h = 1080};
+    uint64_t peak;
+    if (error == IMG_OK)
+        error = imgCheckLimits(&info, &request, &peak);
+    p->w = error == IMG_OK || error == IMG_ERR_TOO_BIG ? info.w : 0;
+    p->h = p->w ? info.h : 0;
+    p->type = (uint8_t)info.type;
+    p->error = (uint8_t)error;
+    p->orientation = (uint8_t)orientClean(exif.orientation);
+    setDate(p, &exif);
+    return true;
+}
+
+// A photo's file, read for what it is. One that can't be read stays, marked so.
+static void readPhoto(Photo *p)
+{
+    static const size_t SIZES[] = {START_BYTES, MORE_BYTES};
+    for (int i = 0; i < 2; i++) {
+        size_t size;
+        uint64_t total;
+        uint8_t *data = fileReadStart(p->path, SIZES[i], &size, &total);
+        bool last = i == 1 || size >= total;
+        bool done = data && photoScanRead(p, data, size, last);
+        bool unread = !data;
+        free(data);
+        if (done)
+            return;
+        if (unread)
+            break;
+    }
+    ExifInfo none = {.orientation = 1};
+    p->w = p->h = 0;
+    p->orientation = 1;
+    p->type = IMG_UNKNOWN;
+    p->error = IMG_ERR_READ;
+    setDate(p, &none);
+}
+
+static void addPhoto(Scan *s, char *path, const struct stat *st)
+{
+    Photo p = {.path = path, .size = (int64_t)st->st_size, .mtime = (int64_t)st->st_mtime};
+    long known = photoIndexFind(s->old, path);
+    if (known >= 0 && s->old->items[known].size == p.size && s->old->items[known].mtime == p.mtime &&
+        s->old->items[known].error != IMG_ERR_READ) {
+        Photo same = s->old->items[known];
+        same.path = path;
+        photoIndexAdd(s->out, &same);
+    } else {
+        readPhoto(&p);
+        photoIndexAdd(s->out, &p);
+    }
+    __atomic_store_n(s->found, s->out->count, __ATOMIC_RELAXED);
+}
+
+static bool scanFolder(Scan *s, const char *folder, int depth)
+{
+    DIR *dir = opendir(s->top && depth == 0 ? s->root : folder);  // The card's top needs its slash ("sdmc:/").
+    if (!dir)
+        return false;
+    char *path = malloc(PHOTO_PATH_MAX);
+    struct dirent *entry;
+    while (path && !__atomic_load_n(s->cancel, __ATOMIC_RELAXED) && (entry = readdir(dir)) != NULL) {
+        const char *name = entry->d_name;
+        if (name[0] == '.' || (s->top && depth == 0 && strcasecmp(name, "Nintendo") == 0))
+            continue;
+        int n = snprintf(path, PHOTO_PATH_MAX, "%s/%s", folder, name);
+        struct stat st;
+        if (n <= 0 || n >= PHOTO_PATH_MAX)
+            continue;
+        bool photo = photoScanName(name);
+        if (!photo && strchr(name, '.') && strrchr(name, '.') != name && entry->d_type == DT_REG)
+            continue;  // Another kind of file: not even asked about.
+        if (stat(path, &st) != 0)
+            continue;
+        if (S_ISDIR(st.st_mode)) {
+            if (depth + 1 < SCAN_DEPTH_MAX)
+                scanFolder(s, path, depth + 1);
+        } else if (photo && S_ISREG(st.st_mode)) {
+            addPhoto(s, path, &st);
+        }
+    }
+    free(path);
+    closedir(dir);
+    return true;
+}
+
+bool photoScanRun(const char *root, const PhotoIndex *old, PhotoIndex *out, const volatile bool *cancel,
+                  volatile size_t *found)
+{
+    char folder[PHOTO_PATH_MAX];
+    size_t n = strlen(root);
+    memset(out, 0, sizeof(*out));
+    __atomic_store_n(found, (size_t)0, __ATOMIC_RELAXED);
+    if (!n || n >= sizeof(folder))
+        return false;
+    memcpy(folder, root, n + 1);
+    while (n > 1 && folder[n - 1] == '/')
+        folder[--n] = '\0';
+    snprintf(out->root, sizeof(out->root), "%s", root);
+    Scan scan = {old, out, cancel, found, root, folder[n - 1] == ':'};
+    bool ok = scanFolder(&scan, folder, 0);
+    photoIndexSort(out);
+    if (!ok || __atomic_load_n(cancel, __ATOMIC_RELAXED)) {
+        photoIndexFree(out);
+        return false;
+    }
+    return true;
+}
+
+// --- The thread ---
+
+static struct {
+    Worker worker;
+    bool started;
+    volatile bool done, cancel;
+    volatile size_t found;
+    char root[PHOTO_PATH_MAX];
+    PhotoIndex old, out;
+    bool ok;
+} g_scan;
+
+static void scanThread(void *unused)
+{
+    (void)unused;
+    g_scan.ok = photoScanRun(g_scan.root, &g_scan.old, &g_scan.out, &g_scan.cancel, &g_scan.found);
+    __atomic_store_n(&g_scan.done, true, __ATOMIC_RELEASE);
+}
+
+static bool copyIndex(const PhotoIndex *from, PhotoIndex *to)
+{
+    memset(to, 0, sizeof(*to));
+    for (size_t i = 0; i < from->count; i++)
+        if (!photoIndexAdd(to, &from->items[i]))
+            return false;
+    return true;
+}
+
+bool photoScanStart(const char *root, const PhotoIndex *old)
+{
+    if (g_scan.started || strlen(root) >= sizeof(g_scan.root))
+        return false;
+    memset(&g_scan, 0, sizeof(g_scan));
+    snprintf(g_scan.root, sizeof(g_scan.root), "%s", root);
+    if (strcmp(old->root, root) == 0 && !copyIndex(old, &g_scan.old))
+        photoIndexFree(&g_scan.old);  // Read again, then.
+    g_scan.started = workerStart(&g_scan.worker, scanThread, NULL);
+    if (!g_scan.started)
+        photoIndexFree(&g_scan.old);
+    return g_scan.started;
+}
+
+bool photoScanBusy(size_t *found)
+{
+    if (found)
+        *found = __atomic_load_n(&g_scan.found, __ATOMIC_RELAXED);
+    return g_scan.started && !__atomic_load_n(&g_scan.done, __ATOMIC_ACQUIRE);
+}
+
+bool photoScanTake(PhotoIndex *out, bool *ok)
+{
+    if (!g_scan.started || !__atomic_load_n(&g_scan.done, __ATOMIC_ACQUIRE))
+        return false;
+    workerJoin(&g_scan.worker);
+    g_scan.started = false;
+    photoIndexFree(&g_scan.old);
+    *out = g_scan.out;
+    *ok = g_scan.ok;
+    memset(&g_scan.out, 0, sizeof(g_scan.out));
+    return true;
+}
+
+void photoScanStop(void)
+{
+    __atomic_store_n(&g_scan.cancel, true, __ATOMIC_RELAXED);
+    if (g_scan.started)
+        workerJoin(&g_scan.worker);
+    g_scan.started = false;
+    photoIndexFree(&g_scan.old);
+    photoIndexFree(&g_scan.out);
+}

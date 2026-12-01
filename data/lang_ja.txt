@@ -1,0 +1,597 @@
+# KaiPhotos: 日本語. Each English line is followed by its translation, with a blank line
+# between pairs. Keep %d, %s, {month} and the like as they are. See source/lang.h.
+language = 日本語
+
+%.1f MB now
+現在 %.1f MB
+
+%d ms
+%d ミリ秒
+
+%d photo
+写真 %d 枚
+
+%d photo found so far
+これまでに %d 枚見つかりました
+
+%d photo found.
+写真が %d 枚見つかりました。
+
+%d photos
+写真 %d 枚
+
+%d photos found so far
+これまでに %d 枚見つかりました
+
+%d photos found.
+写真が %d 枚見つかりました。
+
+%d seconds
+%d 秒
+
+12-hour (9:47 PM)
+12時間制（午後9:47）
+
+24-hour (21:47)
+24時間制（21:47）
+
+[<>] photo  [^] zoom  [A] 100 %  [Y] favorite  [X] details  [ZR] slideshow  [-] bars  [B] back
+[<>] 写真  [^] 拡大  [A] 100 %  [Y] お気に入り  [X] 詳細  [ZR] スライドショー  [-] バー  [B] 戻る
+
+[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [X] details  [-] bars  [B] back
+[<>^v] 移動  [RS] 拡大  [A] 全体  [L][R] 写真  [X] 詳細  [-] バー  [B] 戻る
+
+[^v] choose  [<>] change  [A] select  [B] back  [+] close
+[^v] 選ぶ  [<>] 変更  [A] 決定  [B] 戻る  [+] 閉じる
+
+[^v] choose  [<>] change  [B] back  [+] exit
+[^v] 選ぶ  [<>] 変更  [B] 戻る  [+] 終了
+
+[^v] choose  [A] select  [+] exit
+[^v] 選ぶ  [A] 決定  [+] 終了
+
+[^v] choose  [A] select  [B] back  [+] exit
+[^v] 選ぶ  [A] 決定  [B] 戻る  [+] 終了
+
+[A] look again  [X] choose a folder  [ZL][ZR] tab  [+] menu
+[A] もう一度探す  [X] フォルダーを選ぶ  [ZL][ZR] タブ  [+] メニュー
+
+[A] open  [-] size  [L][R] tab  [+] menu
+[A] 開く  [-] サイズ  [L][R] タブ  [+] メニュー
+
+[A] open  [Y] favorite  [-] size  [L][R] tab  [+] menu
+[A] 開く  [Y] お気に入り  [-] サイズ  [L][R] タブ  [+] メニュー
+
+[A] open  [Y] favorite  [B] back  [-] size  [L][R] tab  [+] menu
+[A] 開く  [Y] お気に入り  [B] 戻る  [-] サイズ  [L][R] タブ  [+] メニュー
+
+[A] open  [Y] favorite  [L][R] month  [-] size  [ZL][ZR] tab  [+] menu
+[A] 開く  [Y] お気に入り  [L][R] 月  [-] サイズ  [ZL][ZR] タブ  [+] メニュー
+
+[A] open the folder  [B] folder above  [Y] use this folder  [-] cancel
+[A] フォルダーを開く  [B] 上のフォルダー  [Y] このフォルダーを使う  [-] キャンセル
+
+[B] back
+[B] 戻る
+
+[ZL][ZR] tab  [+] menu
+[ZL][ZR] タブ  [+] メニュー
+
+[ZL][ZR] tab  [X] choose a folder  [+] menu
+[ZL][ZR] タブ  [X] フォルダーを選ぶ  [+] メニュー
+
+A folder of the microSD that has your photos already.
+すでに写真が入っている microSD のフォルダー。
+
+About
+このアプリについて
+
+Accent color
+アクセントカラー
+
+Added to favorites.
+お気に入りに追加しました。
+
+Adds the photo's coordinates to its details (X), if it has them. They're read when you look, and never kept or sent.
+写真に座標があれば詳細 (X) に表示します。見るときだけ読み取り、保存も送信もしません。
+
+Albums
+アルバム
+
+Amber
+アンバー
+
+An independent project, not affiliated with Nintendo.
+独立したプロジェクトで、任天堂とは関係ありません。
+
+Apr
+4月
+
+April
+4月
+
+As the photos are shown, or shuffled.
+表示順、またはシャッフル。
+
+Aug
+8月
+
+August
+8月
+
+AVIF photos can't be shown yet.
+AVIF の写真はまだ表示できません。
+
+Back
+戻る
+
+Background
+背景
+
+Background blur
+背景のぼかし
+
+Best
+最高
+
+By day
+日ごと
+
+By month
+月ごと
+
+By name
+名前順
+
+Camera
+カメラ
+
+Cancel
+キャンセル
+
+Choose a folder
+フォルダーを選ぶ
+
+Choose another folder
+別のフォルダーを選ぶ
+
+Clear the thumbnails
+サムネイルを消去
+
+Clock
+時計
+
+Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
+microSD の %s に写真をコピーしてください。名前にアクセント記号、ñ、日本語を含むファイルは本体に表示されません。KaiDrop なら簡単な名前でコピーできます。
+
+Cut
+切り替え
+
+Date in its name
+名前の日付
+
+Date of the file
+ファイルの日付
+
+Dec
+12月
+
+December
+12月
+
+Details
+詳細
+
+Display
+画面
+
+Exit
+終了
+
+Exit KaiPhotos
+KaiPhotos を終了
+
+Exit KaiPhotos?
+KaiPhotos を終了しますか？
+
+Exposure
+露出
+
+Fade
+フェード
+
+Favorites
+お気に入り
+
+Feb
+2月
+
+February
+2月
+
+Folder
+フォルダー
+
+Folders
+フォルダー
+
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, libounce and Mesa.
+フォント: Noto Sans (SIL OFL 1.1)。ほかに zlib、libounce、Mesa。
+
+Green
+グリーン
+
+Groups
+グループ
+
+HEIC photos can't be shown yet.
+HEIC の写真はまだ表示できません。
+
+Hidden (Settings, Display)
+非表示 (設定、表示)
+
+High
+高
+
+Highlights and buttons.
+ハイライトとボタンの色。
+
+How a photo gives way to the next.
+次の写真への切り替え方。
+
+How long each photo stays on the screen.
+写真ごとの表示時間。
+
+How long each photo stays, their order, and how one follows another.
+表示時間、順序、切り替え方。
+
+How soft the background image is.
+背景画像をぼかす強さです。
+
+In order
+順番に
+
+Is %s on the card? Copy your photos there, or choose another folder.
+カードに %s はありますか？ そこに写真をコピーするか、別のフォルダーを選んでください。
+
+Jan
+1月
+
+January
+1月
+
+JPEG, PNG or WebP images in the Backgrounds folder of KaiPhotos' config folder, darkened so text stays readable.
+KaiPhotos の config フォルダーにある Backgrounds フォルダーの JPEG、PNG、WebP 画像。文字が読めるよう暗くします。
+
+Jul
+7月
+
+July
+7月
+
+Jun
+6月
+
+June
+6月
+
+KaiPhotos is already looking for photos.
+KaiPhotos はすでに写真を探しています。
+
+KaiPhotos is open source under the MIT License. Copyright (c) 2026 Mizuiro.
+KaiPhotos は MIT ライセンスのオープンソースです。Copyright (c) 2026 Mizuiro.
+
+Language
+言語
+
+Language, colors, background, clock, and how photos are shown.
+言語、色、背景、時計、写真の表示方法。
+
+Large
+大
+
+Lens
+レンズ
+
+Library
+ライブラリー
+
+Look again
+もう一度探す
+
+Look for photos again
+写真をもう一度探す
+
+Looking for photos: %d
+写真を探しています: %d
+
+Looking for photos…
+写真を探しています…
+
+Looks for new, changed and removed photos. Photos already known aren't read again.
+新しい写真、変更・削除された写真を探します。既知の写真は読み直しません。
+
+Low
+低
+
+Made by
+制作
+
+Mar
+3月
+
+March
+3月
+
+May
+5月
+
+May.
+5月
+
+Medium
+中
+
+Name
+名前
+
+Newest first
+新しい順
+
+No date
+日付なし
+
+No favorites yet
+お気に入りはまだありません
+
+No folders in this one.
+このフォルダーの中にフォルダーはありません。
+
+No photos here yet
+ここにはまだ写真がありません
+
+None
+なし
+
+Not grouped
+グループなし
+
+Nothing leaves the console: no accounts, no statistics, no maps.
+何も本体の外に出ません。アカウント、統計、地図はありません。
+
+Nov
+11月
+
+November
+11月
+
+Oct
+10月
+
+October
+10月
+
+Off
+オフ
+
+Oldest first
+古い順
+
+On
+オン
+
+Only wide photos
+横長の写真だけ
+
+Open source (MIT)
+オープンソース (MIT)
+
+Order
+並び順
+
+Order of the slideshow
+スライドショーの順序
+
+Photo
+写真
+
+Photo quality
+写真の画質
+
+Photos
+写真
+
+Photos folder
+写真フォルダー
+
+Pictures: libjpeg-turbo (IJG and BSD), libpng, libwebp (BSD), stb.
+画像: libjpeg-turbo (IJG と BSD)、libpng、libwebp (BSD)、stb。
+
+Pink
+ピンク
+
+Place
+場所
+
+Play the favorites
+お気に入りを再生
+
+Play these photos
+これらの写真を再生
+
+Play these photos shuffled
+これらの写真をシャッフル再生
+
+Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
+写真の上で Y を押すか、指で長押しすると追加されます。写真そのものは変わりません。
+
+Purple
+パープル
+
+Put JPEG, PNG or WebP images in %s/Backgrounds first.
+先に JPEG、PNG、WebP 画像を %s/Backgrounds に入れてください。
+
+Read and decoded in
+読み込みとデコードの時間
+
+Red
+レッド
+
+Removed from favorites.
+お気に入りから外しました。
+
+Removes the small copies from the card. Your photos stay as they are.
+カードから小さなコピーを削除します。写真はそのままです。
+
+Screen
+画面
+
+Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
+画面: 画面の大きさで読み込みます。最高: より大きく読み込み、拡大の始めが鮮明になりますが、時間とメモリを使います。拡大時はどちらでもすべての細部を表示します。
+
+Sep
+9月
+
+September
+9月
+
+Settings
+設定
+
+Show only photos you have the right to show. No warranty.
+表示する権利のある写真だけを表示してください。無保証です。
+
+Show where photos were taken
+撮影場所を表示
+
+Shuffled
+シャッフル
+
+Size
+サイズ
+
+Sky blue
+スカイブルー
+
+Slideshow
+スライドショー
+
+Small
+小
+
+Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
+一覧を速く表示するための、写真の小さなコピー (暗号化なし)。KaiPhotos のフォルダーに置かれます。上限を超えると、あまり使わないものから消えます。
+
+Taken
+撮影
+
+That image couldn't be opened.
+その画像を開けませんでした。
+
+The background image couldn't be opened.
+背景画像を開けませんでした。
+
+The clock at the top right.
+右上の時計です。
+
+The favorites couldn't be saved on the card.
+お気に入りをカードに保存できませんでした。
+
+The folder %s can't be opened.
+フォルダー %s を開けません。
+
+The folder above
+上のフォルダー
+
+The folder photos on the microSD: KaiPhotos makes it if it isn't there.
+microSD の photos フォルダー。なければ KaiPhotos が作ります。
+
+The language KaiPhotos is shown in. More can be added as files in the lang folder of KaiPhotos' config folder.
+KaiPhotos の表示言語。KaiPhotos の config フォルダーにある lang フォルダーにファイルを置くと追加できます。
+
+The photos folder can't be opened
+写真フォルダーを開けません
+
+The photos' folder, and the thumbnails kept on the card.
+写真フォルダーと、カードに保存されたサムネイル。
+
+The settings couldn't be saved on the card.
+設定をSDカードに保存できませんでした。
+
+The slideshow leaves out photos higher than they are wide.
+スライドショーでは縦長の写真を省きます。
+
+The thumbnails were removed from the card.
+カードからサムネイルを削除しました。
+
+There are no photos to show.
+表示する写真がありません。
+
+There isn't enough memory to show this photo.
+メモリが足りず、この写真を表示できません。
+
+This is the small preview kept inside it.
+これは写真に含まれる小さなプレビューです。
+
+This kind of picture can't be shown.
+この種類の画像は表示できません。
+
+This photo can't be read from the card.
+カードからこの写真を読み込めません。
+
+This photo is damaged.
+この写真は壊れています。
+
+This photo is too big to show.
+この写真は大きすぎて表示できません。
+
+This photo takes too long to show.
+この写真の表示には時間がかかりすぎます。
+
+This software is based in part on the work of the Independent JPEG Group.
+このソフトウェアの一部は Independent JPEG Group の成果に基づいています。
+
+Thumbnails kept, at most
+サムネイルの上限
+
+Time for each photo
+1 枚の表示時間
+
+Transition
+切り替え効果
+
+Use sdmc:/photos
+sdmc:/photos を使う
+
+Use this folder
+このフォルダーを使う
+
+Version, credits and licenses.
+バージョン、クレジット、ライセンス。
+
+View
+表示
+
+Welcome to KaiPhotos
+KaiPhotos へようこそ
+
+Where are your photos? KaiPhotos only reads them: it never changes, moves or deletes one.
+写真はどこにありますか？ KaiPhotos は読み込むだけで、変更・移動・削除はしません。
+
+Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
+KaiPhotos が写真を探す場所: microSD のこのフォルダーとその中のフォルダー。中身は決して変更しません。
+
+Your photos, on the Switch 2 (kaiHEN homebrew). It only reads them.
+Switch 2 (kaiHEN の homebrew) で写真を見る。読み込むだけです。
+
+Your photos, on this console. Nothing is sent anywhere.
+この本体で写真を見る。どこにも送信されません。
+
+{month}  {year}
+{year}年{m}月
+
+{month} {day}, {year}
+{year}年{m}月{day}日
+
+{month} {year}
+{year}年{m}月

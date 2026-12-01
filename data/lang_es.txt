@@ -1,0 +1,597 @@
+# KaiPhotos: Español (Latinoamérica). Each English line is followed by its translation, with a blank line
+# between pairs. Keep %d, %s, {month} and the like as they are. See source/lang.h.
+language = Español (Latinoamérica)
+
+%.1f MB now
+%.1f MB ahora
+
+%d ms
+%d ms
+
+%d photo
+%d foto
+
+%d photo found so far
+%d foto encontrada hasta ahora
+
+%d photo found.
+%d foto encontrada.
+
+%d photos
+%d fotos
+
+%d photos found so far
+%d fotos encontradas hasta ahora
+
+%d photos found.
+%d fotos encontradas.
+
+%d seconds
+%d segundos
+
+12-hour (9:47 PM)
+12 horas (9:47 p. m.)
+
+24-hour (21:47)
+24 horas (21:47)
+
+[<>] photo  [^] zoom  [A] 100 %  [Y] favorite  [X] details  [ZR] slideshow  [-] bars  [B] back
+[<>] foto  [^] acercar  [A] 100 %  [Y] favorito  [X] datos  [ZR] presentación  [-] barras  [B] atrás
+
+[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [X] details  [-] bars  [B] back
+[<>^v] mover  [RS] acercar  [A] foto entera  [L][R] foto  [X] datos  [-] barras  [B] atrás
+
+[^v] choose  [<>] change  [A] select  [B] back  [+] close
+[^v] elegir  [<>] cambiar  [A] seleccionar  [B] atrás  [+] cerrar
+
+[^v] choose  [<>] change  [B] back  [+] exit
+[^v] elegir  [<>] cambiar  [B] atrás  [+] salir
+
+[^v] choose  [A] select  [+] exit
+[^v] elegir  [A] seleccionar  [+] salir
+
+[^v] choose  [A] select  [B] back  [+] exit
+[^v] elegir  [A] seleccionar  [B] atrás  [+] salir
+
+[A] look again  [X] choose a folder  [ZL][ZR] tab  [+] menu
+[A] buscar otra vez  [X] elegir una carpeta  [ZL][ZR] pestaña  [+] menú
+
+[A] open  [-] size  [L][R] tab  [+] menu
+[A] abrir  [-] tamaño  [L][R] pestaña  [+] menú
+
+[A] open  [Y] favorite  [-] size  [L][R] tab  [+] menu
+[A] abrir  [Y] favorito  [-] tamaño  [L][R] pestaña  [+] menú
+
+[A] open  [Y] favorite  [B] back  [-] size  [L][R] tab  [+] menu
+[A] abrir  [Y] favorito  [B] atrás  [-] tamaño  [L][R] pestaña  [+] menú
+
+[A] open  [Y] favorite  [L][R] month  [-] size  [ZL][ZR] tab  [+] menu
+[A] abrir  [Y] favorito  [L][R] mes  [-] tamaño  [ZL][ZR] pestaña  [+] menú
+
+[A] open the folder  [B] folder above  [Y] use this folder  [-] cancel
+[A] abrir la carpeta  [B] carpeta de arriba  [Y] usar esta carpeta  [-] cancelar
+
+[B] back
+[B] atrás
+
+[ZL][ZR] tab  [+] menu
+[ZL][ZR] pestaña  [+] menú
+
+[ZL][ZR] tab  [X] choose a folder  [+] menu
+[ZL][ZR] pestaña  [X] elegir una carpeta  [+] menú
+
+A folder of the microSD that has your photos already.
+Una carpeta de la microSD que ya tiene tus fotos.
+
+About
+Acerca de
+
+Accent color
+Color de acento
+
+Added to favorites.
+Agregada a favoritos.
+
+Adds the photo's coordinates to its details (X), if it has them. They're read when you look, and never kept or sent.
+Agrega las coordenadas de la foto a sus datos (X), si las tiene. Se leen al mirar, y nunca se guardan ni se envían.
+
+Albums
+Álbumes
+
+Amber
+Ámbar
+
+An independent project, not affiliated with Nintendo.
+Proyecto independiente, sin relación con Nintendo.
+
+Apr
+abr
+
+April
+abril
+
+As the photos are shown, or shuffled.
+Como se ven las fotos, o al azar.
+
+Aug
+ago
+
+August
+agosto
+
+AVIF photos can't be shown yet.
+Las fotos AVIF todavía no se pueden mostrar.
+
+Back
+Atrás
+
+Background
+Fondo
+
+Background blur
+Desenfoque del fondo
+
+Best
+La mejor
+
+By day
+Por día
+
+By month
+Por mes
+
+By name
+Por nombre
+
+Camera
+Cámara
+
+Cancel
+Cancelar
+
+Choose a folder
+Elegir una carpeta
+
+Choose another folder
+Elegir otra carpeta
+
+Clear the thumbnails
+Borrar las miniaturas
+
+Clock
+Reloj
+
+Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
+Copia tus fotos a %s en la microSD. La consola oculta archivos con acentos, ñ o japonés en el nombre: KaiDrop los copia con nombres simples.
+
+Cut
+Corte
+
+Date in its name
+Fecha en su nombre
+
+Date of the file
+Fecha del archivo
+
+Dec
+dic
+
+December
+diciembre
+
+Details
+Datos
+
+Display
+Pantalla
+
+Exit
+Salir
+
+Exit KaiPhotos
+Salir de KaiPhotos
+
+Exit KaiPhotos?
+¿Salir de KaiPhotos?
+
+Exposure
+Exposición
+
+Fade
+Fundido
+
+Favorites
+Favoritos
+
+Feb
+feb
+
+February
+febrero
+
+Folder
+Carpeta
+
+Folders
+Carpetas
+
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, libounce and Mesa.
+Tipografías: Noto Sans (SIL OFL 1.1). También zlib, libounce y Mesa.
+
+Green
+Verde
+
+Groups
+Grupos
+
+HEIC photos can't be shown yet.
+Las fotos HEIC todavía no se pueden mostrar.
+
+Hidden (Settings, Display)
+Oculto (Configuración, Pantalla)
+
+High
+Alta
+
+Highlights and buttons.
+Resaltados y botones.
+
+How a photo gives way to the next.
+Cómo pasa una foto a la siguiente.
+
+How long each photo stays on the screen.
+Cuánto se queda cada foto en la pantalla.
+
+How long each photo stays, their order, and how one follows another.
+Cuánto se queda cada foto, su orden y cómo sigue una a la otra.
+
+How soft the background image is.
+Qué tan suave se ve la imagen de fondo.
+
+In order
+En orden
+
+Is %s on the card? Copy your photos there, or choose another folder.
+¿Está %s en la tarjeta? Copia ahí tus fotos, o elige otra carpeta.
+
+Jan
+ene
+
+January
+enero
+
+JPEG, PNG or WebP images in the Backgrounds folder of KaiPhotos' config folder, darkened so text stays readable.
+Imágenes JPEG, PNG o WebP de la carpeta Backgrounds en la carpeta config de KaiPhotos, oscurecidas para que el texto se lea.
+
+Jul
+jul
+
+July
+julio
+
+Jun
+jun
+
+June
+junio
+
+KaiPhotos is already looking for photos.
+KaiPhotos ya está buscando fotos.
+
+KaiPhotos is open source under the MIT License. Copyright (c) 2026 Mizuiro.
+KaiPhotos es de código abierto, con licencia MIT. Copyright (c) 2026 Mizuiro.
+
+Language
+Idioma
+
+Language, colors, background, clock, and how photos are shown.
+Idioma, colores, fondo, reloj y cómo se ven las fotos.
+
+Large
+Grande
+
+Lens
+Lente
+
+Library
+Biblioteca
+
+Look again
+Buscar otra vez
+
+Look for photos again
+Buscar fotos otra vez
+
+Looking for photos: %d
+Buscando fotos: %d
+
+Looking for photos…
+Buscando fotos…
+
+Looks for new, changed and removed photos. Photos already known aren't read again.
+Busca fotos nuevas, cambiadas y quitadas. Las que ya conoce no se leen de nuevo.
+
+Low
+Baja
+
+Made by
+Hecho por
+
+Mar
+mar
+
+March
+marzo
+
+May
+mayo
+
+May.
+may
+
+Medium
+Media
+
+Name
+Nombre
+
+Newest first
+Nuevas primero
+
+No date
+Sin fecha
+
+No favorites yet
+Aún no hay favoritos
+
+No folders in this one.
+No hay carpetas en esta.
+
+No photos here yet
+Aún no hay fotos aquí
+
+None
+Ninguno
+
+Not grouped
+Sin agrupar
+
+Nothing leaves the console: no accounts, no statistics, no maps.
+Nada sale de la consola: sin cuentas, sin estadísticas, sin mapas.
+
+Nov
+nov
+
+November
+noviembre
+
+Oct
+oct
+
+October
+octubre
+
+Off
+No
+
+Oldest first
+Antiguas primero
+
+On
+Sí
+
+Only wide photos
+Solo fotos horizontales
+
+Open source (MIT)
+Código abierto (MIT)
+
+Order
+Orden
+
+Order of the slideshow
+Orden de la presentación
+
+Photo
+Foto
+
+Photo quality
+Calidad de vista
+
+Photos
+Fotos
+
+Photos folder
+Carpeta de fotos
+
+Pictures: libjpeg-turbo (IJG and BSD), libpng, libwebp (BSD), stb.
+Imágenes: libjpeg-turbo (IJG y BSD), libpng, libwebp (BSD), stb.
+
+Pink
+Rosa
+
+Place
+Lugar
+
+Play the favorites
+Presentar los favoritos
+
+Play these photos
+Presentar estas fotos
+
+Play these photos shuffled
+Presentar estas fotos al azar
+
+Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
+Presiona Y sobre una foto, o mantén el dedo en ella, para agregarla. La foto no cambia.
+
+Purple
+Morado
+
+Put JPEG, PNG or WebP images in %s/Backgrounds first.
+Primero pon imágenes JPEG, PNG o WebP en %s/Backgrounds.
+
+Read and decoded in
+Leída y decodificada en
+
+Red
+Rojo
+
+Removed from favorites.
+Quitada de favoritos.
+
+Removes the small copies from the card. Your photos stay as they are.
+Quita las copias pequeñas de la tarjeta. Tus fotos quedan igual.
+
+Screen
+Pantalla
+
+Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
+Pantalla: las fotos se leen al tamaño de la pantalla. La mejor: más grandes, para empezar a acercar con más nitidez; tarda más y usa más memoria. Al acercar, se ve todo el detalle en los dos casos.
+
+Sep
+sep
+
+September
+septiembre
+
+Settings
+Configuración
+
+Show only photos you have the right to show. No warranty.
+Muestra solo fotos que tengas derecho a mostrar. Sin garantía.
+
+Show where photos were taken
+Mostrar dónde se tomaron
+
+Shuffled
+Al azar
+
+Size
+Tamaño
+
+Sky blue
+Celeste
+
+Slideshow
+Presentación
+
+Small
+Chico
+
+Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
+Copias pequeñas de tus fotos, sin cifrar, en la carpeta de KaiPhotos, para que las cuadrículas carguen rápido. Pasado este tope, se van las menos usadas.
+
+Taken
+Tomada
+
+That image couldn't be opened.
+No se pudo abrir esa imagen.
+
+The background image couldn't be opened.
+No se pudo abrir la imagen de fondo.
+
+The clock at the top right.
+El reloj de arriba a la derecha.
+
+The favorites couldn't be saved on the card.
+No se pudieron guardar los favoritos en la tarjeta.
+
+The folder %s can't be opened.
+No se puede abrir la carpeta %s.
+
+The folder above
+La carpeta de arriba
+
+The folder photos on the microSD: KaiPhotos makes it if it isn't there.
+La carpeta photos de la microSD: KaiPhotos la crea si no está.
+
+The language KaiPhotos is shown in. More can be added as files in the lang folder of KaiPhotos' config folder.
+El idioma de KaiPhotos. Se pueden agregar más como archivos en la carpeta lang de la carpeta config de KaiPhotos.
+
+The photos folder can't be opened
+No se puede abrir la carpeta de fotos
+
+The photos' folder, and the thumbnails kept on the card.
+La carpeta de fotos y las miniaturas guardadas en la tarjeta.
+
+The settings couldn't be saved on the card.
+No se pudo guardar la configuración en la tarjeta.
+
+The slideshow leaves out photos higher than they are wide.
+La presentación omite las fotos más altas que anchas.
+
+The thumbnails were removed from the card.
+Se quitaron las miniaturas de la tarjeta.
+
+There are no photos to show.
+No hay fotos para mostrar.
+
+There isn't enough memory to show this photo.
+No hay memoria suficiente para mostrar esta foto.
+
+This is the small preview kept inside it.
+Esta es la vista pequeña que trae dentro.
+
+This kind of picture can't be shown.
+Este tipo de imagen no se puede mostrar.
+
+This photo can't be read from the card.
+No se puede leer esta foto de la tarjeta.
+
+This photo is damaged.
+Esta foto está dañada.
+
+This photo is too big to show.
+Foto demasiado grande para mostrarla.
+
+This photo takes too long to show.
+Esta foto tarda demasiado en mostrarse.
+
+This software is based in part on the work of the Independent JPEG Group.
+Este programa se basa en parte en el trabajo del Independent JPEG Group.
+
+Thumbnails kept, at most
+Miniaturas guardadas, máximo
+
+Time for each photo
+Tiempo por foto
+
+Transition
+Transición
+
+Use sdmc:/photos
+Usar sdmc:/photos
+
+Use this folder
+Usar esta carpeta
+
+Version, credits and licenses.
+Versión, créditos y licencias.
+
+View
+Ver
+
+Welcome to KaiPhotos
+Te damos la bienvenida a KaiPhotos
+
+Where are your photos? KaiPhotos only reads them: it never changes, moves or deletes one.
+¿Dónde están tus fotos? KaiPhotos solo las lee: nunca cambia, mueve ni borra ninguna.
+
+Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
+Dónde busca fotos KaiPhotos: esta carpeta de la microSD y las que tiene dentro. Nunca se cambia nada en ella.
+
+Your photos, on the Switch 2 (kaiHEN homebrew). It only reads them.
+Tus fotos, en la Switch 2 (homebrew de kaiHEN). Solo las lee.
+
+Your photos, on this console. Nothing is sent anywhere.
+Tus fotos, en esta consola. No se envía nada a ningún lado.
+
+{month}  {year}
+{month}  {year}
+
+{month} {day}, {year}
+{day} de {month} de {year}
+
+{month} {year}
+{month} de {year}

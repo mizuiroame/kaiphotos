@@ -1,0 +1,142 @@
+#include "settings.h"
+
+#include <stddef.h>
+
+#include "config.h"
+#include "lang.h"
+#include "slideshow.h"
+#include "timeline.h"
+
+static const char *const ROW_LABELS[SETTING_COUNT] = {
+    N_("Library"), N_("Slideshow"), N_("Display"), N_("About"),
+    N_("Photos folder"), N_("Look for photos again"), N_("Thumbnails kept, at most"), N_("Clear the thumbnails"),
+    N_("Time for each photo"), N_("Order of the slideshow"), N_("Transition"), N_("Only wide photos"),
+    N_("Language"), N_("Accent color"), N_("Background"), N_("Background blur"), N_("Clock"), N_("Photo quality"),
+    N_("Show where photos were taken"),
+};
+// Each page's rows, ended by SETTING_COUNT.
+static const SettingRow PAGE_ROWS[SETTINGS_PAGE_COUNT][SETTINGS_PAGE_MAX_ROWS] = {
+    {SETTING_OPEN_LIBRARY, SETTING_OPEN_SHOW, SETTING_OPEN_DISPLAY, SETTING_ABOUT, SETTING_COUNT},
+    {SETTING_FOLDER, SETTING_RESCAN, SETTING_CACHE_LIMIT, SETTING_CACHE_CLEAR, SETTING_COUNT},
+    {SETTING_SHOW_SECONDS, SETTING_SHOW_ORDER, SETTING_SHOW_TRANSITION, SETTING_SHOW_LANDSCAPE, SETTING_COUNT},
+    {SETTING_LANGUAGE, SETTING_ACCENT, SETTING_BACKGROUND, SETTING_BLUR, SETTING_CLOCK, SETTING_QUALITY, SETTING_GPS,
+     SETTING_COUNT},
+};
+static const char *const PAGE_TITLES[SETTINGS_PAGE_COUNT] = {N_("Settings"), N_("Library"), N_("Slideshow"),
+                                                              N_("Display")};
+
+int settingsPageRows(SettingsPage page, SettingRow rows[SETTINGS_PAGE_MAX_ROWS])
+{
+    int n = 0;
+    if ((int)page < 0 || page >= SETTINGS_PAGE_COUNT)
+        return 0;
+    while (n < SETTINGS_PAGE_MAX_ROWS && PAGE_ROWS[page][n] != SETTING_COUNT) {
+        rows[n] = PAGE_ROWS[page][n];
+        n++;
+    }
+    return n;
+}
+
+const char *settingsPageTitle(SettingsPage page)
+{
+    return (int)page >= 0 && page < SETTINGS_PAGE_COUNT ? T(PAGE_TITLES[page]) : "";
+}
+
+bool settingOpensPage(SettingRow row, SettingsPage *page)
+{
+    switch (row) {
+    case SETTING_OPEN_LIBRARY: *page = SETTINGS_PAGE_LIBRARY; return true;
+    case SETTING_OPEN_SHOW: *page = SETTINGS_PAGE_SHOW; return true;
+    case SETTING_OPEN_DISPLAY: *page = SETTINGS_PAGE_DISPLAY; return true;
+    default: return false;
+    }
+}
+
+SettingRow settingPageOpener(SettingsPage page)
+{
+    return page == SETTINGS_PAGE_DISPLAY ? SETTING_OPEN_DISPLAY
+           : page == SETTINGS_PAGE_SHOW  ? SETTING_OPEN_SHOW
+                                         : SETTING_OPEN_LIBRARY;
+}
+
+const char *settingsRowLabel(SettingRow row)
+{
+    return (int)row >= 0 && row < SETTING_COUNT ? T(ROW_LABELS[row]) : "";
+}
+
+const char *settingsRowHelp(SettingRow row)
+{
+    static const char *const HELP[SETTING_COUNT] = {
+        N_("The photos' folder, and the thumbnails kept on the card."),
+        N_("How long each photo stays, their order, and how one follows another."),
+        N_("Language, colors, background, clock, and how photos are shown."),
+        N_("Version, credits and licenses."),
+        N_("Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed."),
+        N_("Looks for new, changed and removed photos. Photos already known aren't read again."),
+        N_("Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over "
+           "this, the ones used least go."),
+        N_("Removes the small copies from the card. Your photos stay as they are."),
+        N_("How long each photo stays on the screen."),
+        N_("As the photos are shown, or shuffled."),
+        N_("How a photo gives way to the next."),
+        N_("The slideshow leaves out photos higher than they are wide."),
+        N_("The language KaiPhotos is shown in. More can be added as files in the lang folder of KaiPhotos' config "
+           "folder."),
+        N_("Highlights and buttons."),
+        N_("JPEG, PNG or WebP images in the Backgrounds folder of KaiPhotos' config folder, darkened so text stays "
+           "readable."),
+        N_("How soft the background image is."),
+        N_("The clock at the top right."),
+        N_("Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes "
+           "longer and more memory. Zoomed in, photos show all their detail either way."),
+        N_("Adds the photo's coordinates to its details (X), if it has them. They're read when you look, and never "
+           "kept or sent."),
+    };
+    return (int)row >= 0 && row < SETTING_COUNT ? T(HELP[row]) : "";
+}
+
+bool settingsRowEditable(SettingRow row)
+{
+    return row == SETTING_CACHE_LIMIT || (row >= SETTING_SHOW_SECONDS && row <= SETTING_GPS);
+}
+
+static const char *nameOf(const char *const *names, int count, int value)
+{
+    return T(names[value >= 0 && value < count ? value : 0]);
+}
+
+const char *settingsOrderName(int order)
+{
+    static const char *const NAMES[ORDER_COUNT] = {N_("Newest first"), N_("Oldest first"), N_("By name")};
+    return nameOf(NAMES, ORDER_COUNT, order);
+}
+
+const char *settingsGroupName(int group)
+{
+    static const char *const NAMES[GROUP_COUNT] = {N_("By month"), N_("By day"), N_("Not grouped")};
+    return nameOf(NAMES, GROUP_COUNT, group);
+}
+
+const char *settingsGridName(int size)
+{
+    static const char *const NAMES[3] = {N_("Small"), N_("Medium"), N_("Large")};
+    return nameOf(NAMES, 3, size);
+}
+
+const char *settingsShowOrderName(int order)
+{
+    static const char *const NAMES[SHOW_ORDER_COUNT] = {N_("In order"), N_("Shuffled")};
+    return nameOf(NAMES, SHOW_ORDER_COUNT, order);
+}
+
+const char *settingsTransitionName(int transition)
+{
+    static const char *const NAMES[SHOW_TRANSITION_COUNT] = {N_("Fade"), N_("Cut")};
+    return nameOf(NAMES, SHOW_TRANSITION_COUNT, transition);
+}
+
+const char *settingsQualityName(int quality)
+{
+    static const char *const NAMES[QUALITY_COUNT] = {N_("Screen"), N_("Best")};
+    return nameOf(NAMES, QUALITY_COUNT, quality);
+}
