@@ -16,6 +16,7 @@
 #include "gfx.h"
 #include "lang.h"
 #include "settings.h"
+#include "preview.h"
 #include "stubs.h"
 #include "ui.h"
 #include "ui_hit.h"
@@ -24,7 +25,7 @@
 #define FRAME 16666667ull
 
 static int g_problems;
-static uint64_t g_now = 5000000000ull;
+uint64_t g_now = 5000000000ull;
 static uint32_t g_pixels[GFX_FB_WIDTH * GFX_FB_HEIGHT];
 PhotoIndex *g_stub_index;
 
@@ -56,7 +57,7 @@ static void addPhoto(PhotoIndex *index, const char *folder, int i, int64_t taken
     photoIndexAdd(index, &p);
 }
 
-static void makeIndex(PhotoIndex *index)
+void makeIndex(PhotoIndex *index)
 {
     static const char *const FOLDERS[] = {"Beach 2026", "Mountain trip", "Family", "City at night", "Garden/Spring"};
     Civil c = {2026, 11, 28, 17, 20, 11};
@@ -81,7 +82,7 @@ static void makeIndex(PhotoIndex *index)
 // --- Frames ---
 
 // Frames go by, with nothing pressed.
-static void frames(App *app, int count)
+void frames(App *app, int count)
 {
     for (int i = 0; i < count; i++) {
         g_now += FRAME;
@@ -95,7 +96,7 @@ static void frames(App *app, int count)
     }
 }
 
-static void press(App *app, uint64_t buttons)
+void press(App *app, uint64_t buttons)
 {
     g_now += FRAME;
     appHandleButtons(app, buttons, g_now);
@@ -103,7 +104,7 @@ static void press(App *app, uint64_t buttons)
 }
 
 // Until nothing moves and all that was asked for came.
-static void settle(App *app)
+void settle(App *app)
 {
     frames(app, 60);
 }
@@ -196,7 +197,7 @@ static void checkTouch(const char *name, App *app)
 
 static const char *g_dir;
 
-static void render(const char *name, App *app)
+void render(const char *name, App *app)
 {
     char path[512];
     settle(app);
@@ -207,7 +208,7 @@ static void render(const char *name, App *app)
 }
 
 // Taps the last frame's target of this kind and arg. False if there is none or it's covered.
-static bool tap(App *app, HitKind kind, int arg)
+bool tap(App *app, HitKind kind, int arg)
 {
     for (int i = uiHitCount() - 1; i >= 0; i--) {
         const HitRegion *r = uiHitAt(i);
@@ -223,7 +224,7 @@ static bool tap(App *app, HitKind kind, int arg)
 }
 
 // A step of a flow (buttons or taps) that didn't do what it should.
-static void expect(bool ok, const char *what)
+void expect(bool ok, const char *what)
 {
     if (!ok) {
         printf("FLOW: %s\n", what);
@@ -477,8 +478,14 @@ static void menuScenes(App *app)
     }
     app->settings_cursor = SETTING_ABOUT;
     press(app, HidNpadButton_A);
-    expect(app->overlay == OVERLAY_ABOUT, "About opens");
+    expect(app->settings_page == SETTINGS_PAGE_ABOUT, "About opens its page");
+    app->settings_cursor = SETTING_CREDITS;
+    press(app, HidNpadButton_A);
+    expect(app->overlay == OVERLAY_ABOUT, "Credits and licenses opens");
     render("about", app);
+    press(app, HidNpadButton_B);
+    expect(app->overlay == OVERLAY_SETTINGS && app->settings_page == SETTINGS_PAGE_ABOUT, "B goes back to About's page");
+    updateScenes(app);
     press(app, HidNpadButton_B);
     press(app, HidNpadButton_B);
     expect(app->overlay == OVERLAY_NONE, "B closes Settings");
@@ -765,6 +772,7 @@ int main(int argc, char **argv)
     gridScenes(&app);
     favoritesEmpty(&app);
     menuScenes(&app);
+    captureScenes(&app);
     viewerScenes(&app);
     showScenes(&app);
     errorScenes(&app);

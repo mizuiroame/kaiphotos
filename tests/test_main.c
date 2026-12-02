@@ -28,6 +28,9 @@ void testShow(void);
 void testLoad(void);
 void testTiles(void);
 void testSettings(void);
+void testCapture(void);
+void testUpdate(void);
+void testUpdateRelease(void);
 #endif
 
 const char *fixtureFolder(void)
@@ -77,6 +80,7 @@ static const struct {
 #ifndef TESTS_CORE_ONLY
     {"stores", testStores}, {"index", testIndex}, {"scan", testScan}, {"timeline", testTimeline}, {"grid", testGrid},
     {"viewer", testViewer}, {"show", testShow}, {"load", testLoad}, {"tiles", testTiles}, {"settings", testSettings},
+    {"capture", testCapture}, {"update", testUpdate}, {"release", testUpdateRelease},
 #endif
 };
 

@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "app.h"
+#include "capture.h"
 
 #define SCROLL_EASE_PER_S 16.0f
 #define CAPTION_H 54
@@ -24,9 +25,16 @@ int appGridHeight(const App *app)
     return GRID_BOTTOM - appGridTop(app);
 }
 
-static bool isFavorite(const Photo *p, const void *favorites)
+static bool isFavorite(const Photo *p, const void *app)
 {
-    return favoritesHas(favorites, p->path);
+    const App *a = app;
+    return favoritesHas(&a->favorites, p->path) && (a->config.captures != CAPTURES_OFF || !captureIsPath(p->path));
+}
+
+// Photos: the console's captures too, if Settings says so.
+static bool inPhotos(const Photo *p, const void *app)
+{
+    return ((const App *)app)->config.captures == CAPTURES_EVERYWHERE || !captureIsPath(p->path);
 }
 
 // The photos' sections as the grid takes them, after specs[*n].
@@ -71,11 +79,11 @@ static void build(App *app, GridView *g)
     if (g == &app->album) {
         photoListBuild(&g->list, &app->index, order, GROUP_NONE, albumHas, app->album_path);
     } else if (g == &app->grids[VIEW_PHOTOS]) {
-        photoListBuild(&g->list, &app->index, order, group, NULL, NULL);
+        photoListBuild(&g->list, &app->index, order, group, inPhotos, app);
     } else if (g == &app->grids[VIEW_FAVORITES]) {
-        photoListBuild(&g->list, &app->index, order, GROUP_NONE, isFavorite, &app->favorites);
+        photoListBuild(&g->list, &app->index, order, GROUP_NONE, isFavorite, app);
     } else if (g == &app->grids[VIEW_ALBUMS]) {
-        albumListBuild(&g->albums, &app->index);
+        albumListBuild(&g->albums, &app->index, app->config.captures != CAPTURES_OFF);
     } else {
         albumListInside(&g->albums, &app->index, app->folder);
         photoListBuild(&g->list, &app->index, order, GROUP_NONE, albumHas, app->folder);

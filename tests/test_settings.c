@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "background.h"
+#include "capture.h"
 #include "check.h"
 #include "config.h"
 #include "fixtures.h"
@@ -26,17 +27,22 @@ static void testConfig(void)
         CHECK(false);
     configLoad(&c, FOLDER);
     CHECK(c.clock_24h && c.cache_mb == 512 && c.show_seconds == 5 && !c.library[0] && !c.show_gps);
+    CHECK(c.update_check && c.update_checked == 0 && !c.update_tag[0] && c.captures == CAPTURES_EVERYWHERE);
     snprintf(c.library, sizeof(c.library), "sdmc:/photos/my trip = 2");
     c.accent = 3, c.order = 1, c.group = 2, c.grid_size = 0, c.show_seconds = 30, c.show_order = 1, c.show_transition = 1;
     c.show_landscape = c.show_gps = true, c.clock_24h = false, c.quality = 1, c.cache_mb = 1024;
     snprintf(c.language, sizeof(c.language), "es");
     snprintf(c.background, sizeof(c.background), "sea.jpg");
+    c.captures = CAPTURES_OFF, c.update_check = false, c.update_checked = 1795365403;
+    snprintf(c.update_tag, sizeof(c.update_tag), "v0.3.0");
     CHECK(configSave(&c, FOLDER));
     configLoad(&d, FOLDER);
     CHECK(memcmp(&c, &d, sizeof(c)) == 0);
     put("accent=99\norder=-4\ngroup=x\nshow_seconds=7\ncache_mb=300\nbackground=../x\nlanguage=a/b\nnoise\n=\n"
-        "library=sdmc:/p\r\ngrid_size=2\nquality=999999999999999999999\n");
+        "library=sdmc:/p\r\ngrid_size=2\nquality=999999999999999999999\n"
+        "captures=7\nupdate_checked=-5\nupdate_tag=v1;reboot\n");
     configLoad(&d, FOLDER);
+    CHECK(d.captures == CAPTURES_COUNT - 1 && d.update_checked == 0 && !d.update_tag[0] && d.update_check);
     CHECK(d.accent == THEME_ACCENT_COUNT - 1 && d.order == 0 && d.group == 0 && d.show_seconds == 5 && d.cache_mb == 256);
     CHECK(!d.background[0] && !d.language[0] && strcmp(d.library, "sdmc:/p") == 0 && d.grid_size == 2 && d.quality == 1);
     char *lines = malloc(70000);
@@ -75,7 +81,9 @@ static void testPages(void)
     CHECK(settingsPageRows((SettingsPage)-1, rows) == 0 && settingsPageTitle(SETTINGS_PAGE_COUNT)[0] == '\0');
     CHECK(settingsRowLabel(SETTING_COUNT)[0] == '\0' && settingsRowHelp((SettingRow)-1)[0] == '\0');
     CHECK(settingsOrderName(99)[0] && settingsGroupName(1)[0] && settingsGridName(-1)[0] && settingsShowOrderName(1)[0] &&
-          settingsTransitionName(0)[0] && settingsQualityName(1)[0]);
+          settingsTransitionName(0)[0] && settingsQualityName(1)[0] && settingsCapturesName(9)[0]);
+    CHECK(settingsRowEditable(SETTING_CAPTURES) && settingsRowEditable(SETTING_UPDATE_AUTO) &&
+          !settingsRowEditable(SETTING_UPDATE_NOW) && !settingsRowEditable(SETTING_CREDITS));
     CHECK(themeAccentColor(-1) == themeAccentColor(0) && themeAccentName(99)[0]);
 }
 

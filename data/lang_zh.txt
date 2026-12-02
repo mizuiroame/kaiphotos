@@ -29,6 +29,21 @@ language = 简体中文
 %d seconds
 %d 秒
 
+%s installed: open KaiPhotos again
+%s 已安装：请重新打开 KaiPhotos
+
+%s is out
+%s 已发布
+
+%s is out, in Brewstore
+%s 已发布，在 Brewstore 中
+
+%s is out: A installs it
+%s 已发布：按 A 安装
+
+%s is out: A looks again
+%s 已发布：按 A 重新检查
+
 12-hour (9:47 PM)
 12小时制（9:47 PM）
 
@@ -95,8 +110,14 @@ Added to favorites.
 Adds the photo's coordinates to its details (X), if it has them. They're read when you look, and never kept or sent.
 照片含有坐标时，在详情 (X) 中显示。只在查看时读取，绝不保存或发送。
 
+Album only
+仅相册
+
 Albums
-专辑
+相册
+
+Already on it.
+已在进行中。
 
 Amber
 琥珀色
@@ -112,6 +133,12 @@ April
 
 As the photos are shown, or shuffled.
 按显示顺序，或随机。
+
+Asks GitHub for the latest version at most once a day, with nothing about you or your photos.
+最多每天一次向 GitHub 询问最新版本，不含任何关于你或你照片的信息。
+
+Asks GitHub now. When a new version is out, A installs it here, or Brewstore updates it.
+现在向 GitHub 询问。有新版本时，按 A 在此安装，或由 Brewstore 更新。
 
 Aug
 8月
@@ -149,6 +176,12 @@ Camera
 Cancel
 取消
 
+Captures
+截图
+
+Check once a day
+每天检查一次
+
 Choose a folder
 选择文件夹
 
@@ -161,8 +194,20 @@ Clear the thumbnails
 Clock
 时钟
 
+Close KaiPhotos and open it again to use the new version.
+关闭 KaiPhotos 后重新打开即可使用新版本。
+
+Console captures
+主机截图
+
 Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
 请将照片复制到 microSD 的 %s。主机会隐藏文件名含重音符、ñ 或日文的文件：KaiDrop 会以简单的名称复制。
+
+Couldn't look: A tries again
+无法检查：按 A 重试
+
+Credits and licenses
+致谢和许可证
 
 Cut
 直接切换
@@ -184,6 +229,9 @@ Details
 
 Display
 显示
+
+Downloading %s... %d%%
+正在下载 %s... %d%%
 
 Exit
 退出
@@ -215,8 +263,14 @@ Folder
 Folders
 文件夹
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, libounce and Mesa.
-字体：Noto Sans (SIL OFL 1.1)。另有 zlib、libounce 和 Mesa。
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa.
+字体：Noto Sans (SIL OFL 1.1)。另有 zlib、curl、cJSON、libounce 和 Mesa。
+
+GitHub couldn't be reached.
+无法连接到 GitHub。
+
+GitHub's answer about the latest version couldn't be used.
+无法使用 GitHub 关于最新版本的回复。
 
 Green
 绿色
@@ -251,6 +305,9 @@ How soft the background image is.
 In order
 按顺序
 
+In Photos and Albums
+在照片和相册中
+
 Is %s on the card? Copy your photos there, or choose another folder.
 卡上有 %s 吗？请将照片复制到那里，或选择其他文件夹。
 
@@ -275,11 +332,26 @@ Jun
 June
 6月
 
+KaiPhotos %s is installed: it runs from the next start.
+KaiPhotos %s 已安装：下次启动时生效。
+
+KaiPhotos %s is out, on its GitHub page.
+KaiPhotos %s 已发布，见其 GitHub 页面。
+
+KaiPhotos %s is out: Settings > About installs it.
+KaiPhotos %s 已发布：在“设置 > 关于”中安装。
+
+KaiPhotos %s is out: update it in Brewstore.
+KaiPhotos %s 已发布：请在 Brewstore 中更新。
+
 KaiPhotos is already looking for photos.
 KaiPhotos 正在查找照片。
 
 KaiPhotos is open source under the MIT License. Copyright (c) 2026 Mizuiro.
 KaiPhotos 是采用 MIT 许可证的开源软件。Copyright (c) 2026 Mizuiro.
+
+KaiPhotos is up to date.
+KaiPhotos 已是最新版本。
 
 Language
 语言
@@ -299,6 +371,9 @@ Library
 Look again
 再次查找
 
+Look for an update
+检查更新
+
 Look for photos again
 再次查找照片
 
@@ -307,6 +382,9 @@ Looking for photos: %d
 
 Looking for photos…
 正在查找照片…
+
+Looking...
+正在检查...
 
 Looks for new, changed and removed photos. Photos already known aren't read again.
 查找新增、更改和删除的照片。已知的照片不会重新读取。
@@ -356,8 +434,8 @@ None
 Not grouped
 不分组
 
-Nothing leaves the console: no accounts, no statistics, no maps.
-任何内容都不会离开主机：没有账户、统计或地图。
+Not installed: A tries again
+未安装：按 A 重试
 
 Nov
 11月
@@ -379,6 +457,9 @@ Oldest first
 
 On
 开
+
+Only the update check goes out: GitHub is asked for the latest version, at most daily.
+只有检查更新会联网：最多每天一次向 GitHub 询问最新版本。
 
 Only wide photos
 仅横向照片
@@ -449,6 +530,9 @@ Screen
 Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
 屏幕：按屏幕大小读取照片。最佳：读取更大，开始缩放时更清晰，但更耗时、耗内存。放大后两者都会显示全部细节。
 
+Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos and captures in the console's memory aren't shown.
+主机保存在 microSD 上的截图 (Nintendo/Album)：显示在照片和单独的相册中、仅在相册中，或不查找。不显示视频和主机内存中的截图。
+
 Sep
 9月
 
@@ -494,6 +578,9 @@ The background image couldn't be opened.
 The clock at the top right.
 右上角的时钟。
 
+The download didn't match GitHub's checksum: nothing was changed.
+下载内容与 GitHub 的校验和不符：未做任何更改。
+
 The favorites couldn't be saved on the card.
 无法将收藏保存到卡上。
 
@@ -508,6 +595,15 @@ microSD 上的 photos 文件夹：如果没有，KaiPhotos 会创建。
 
 The language KaiPhotos is shown in. More can be added as files in the lang folder of KaiPhotos' config folder.
 KaiPhotos 的显示语言。可在 KaiPhotos 的 config 文件夹中的 lang 文件夹里以文件形式添加更多语言。
+
+The network can't be used.
+无法使用网络。
+
+The new version couldn't be downloaded.
+无法下载新版本。
+
+The new version couldn't be written to the card: nothing was changed.
+无法将新版本写入SD卡：未做任何更改。
 
 The photos folder can't be opened
 无法打开照片文件夹
@@ -529,6 +625,9 @@ There are no photos to show.
 
 There isn't enough memory to show this photo.
 内存不足，无法显示此照片。
+
+This is %s: A looks now
+当前为 %s：按 A 立即检查
 
 This is the small preview kept inside it.
 这是照片内含的小预览图。
@@ -563,14 +662,20 @@ Transition
 Turquoise
 青绿色
 
+Up to date
+已是最新
+
+Update it in Brewstore.
+请在 Brewstore 中更新。
+
 Use sdmc:/photos
 使用 sdmc:/photos
 
 Use this folder
 使用此文件夹
 
-Version, credits and licenses.
-版本、致谢和许可证。
+Version, credits and licenses, and updates.
+版本、致谢和许可证，以及更新。
 
 View
 视图
@@ -584,11 +689,14 @@ Where are your photos? KaiPhotos only reads them: it never changes, moves or del
 Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
 KaiPhotos 查找照片的位置：microSD 上的此文件夹及其中的文件夹。其内容绝不会被更改。
 
+Who made KaiPhotos, and the licenses of what it uses.
+KaiPhotos 的作者，以及所用组件的许可证。
+
 Your photos, on the Switch 2 (kaiHEN homebrew). It only reads them.
 在 Switch 2（kaiHEN 自制软件）上查看照片。只读取，不修改。
 
-Your photos, on this console. Nothing is sent anywhere.
-在这台主机上查看照片。不会向任何地方发送。
+Your photos, on this console. None of them is sent anywhere.
+在这台主机上查看照片。照片不会发送到任何地方。
 
 {month}  {year}
 {year}年{m}月

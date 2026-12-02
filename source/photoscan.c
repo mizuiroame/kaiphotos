@@ -7,6 +7,7 @@
 #include <strings.h>
 #include <sys/stat.h>
 
+#include "capture.h"
 #include "civil.h"
 #include "exif.h"
 #include "fileio.h"
@@ -23,7 +24,8 @@ typedef struct {
     const volatile bool *cancel;
     volatile size_t *found;
     const char *root;
-    bool top;  // The card itself is the library: the console's own folder is left out.
+    bool top;       // The card itself is the library: the console's own folder is left out.
+    bool captures;  // The console's Album (capture.h).
 } Scan;
 
 bool photoScanName(const char *name)
@@ -38,9 +40,12 @@ bool photoScanName(const char *name)
     return false;
 }
 
-static void setDate(Photo *p, const ExifInfo *exif)
+static void setDate(Photo *p, const ExifInfo *exif, bool capture)
 {
-    if (exif->has_taken) {
+    // A capture's name says when it was taken, to the second.
+    if (capture && captureDateFromName(photoName(p->path), &p->taken)) {
+        p->date_source = DATE_NAME;
+    } else if (exif->has_taken) {
         p->taken = exif->taken;
         p->date_source = DATE_EXIF;
     } else if (civilFromName(photoName(p->path), &p->taken)) {
@@ -54,7 +59,8 @@ static void setDate(Photo *p, const ExifInfo *exif)
     }
 }
 
-bool photoScanRead(Photo *p, const uint8_t *data, size_t size, bool whole)
+// A capture is read as a photo, its date from its name first.
+static bool readBytes(Photo *p, const uint8_t *data, size_t size, bool whole, bool capture)
 {
     ImgInfo info;
     ImgError error = imgProbe(data, size, &info);
@@ -72,12 +78,17 @@ bool photoScanRead(Photo *p, const uint8_t *data, size_t size, bool whole)
     p->type = (uint8_t)info.type;
     p->error = (uint8_t)error;
     p->orientation = (uint8_t)orientClean(exif.orientation);
-    setDate(p, &exif);
+    setDate(p, &exif, capture);
     return true;
 }
 
+bool photoScanRead(Photo *p, const uint8_t *data, size_t size, bool whole)
+{
+    return readBytes(p, data, size, whole, false);
+}
+
 // A photo's file, read for what it is. One that can't be read stays, marked so.
-static void readPhoto(Photo *p)
+static void readPhoto(Photo *p, bool capture)
 {
     static const size_t SIZES[] = {START_BYTES, MORE_BYTES};
     for (int i = 0; i < 2; i++) {
@@ -85,7 +96,7 @@ static void readPhoto(Photo *p)
         uint64_t total;
         uint8_t *data = fileReadStart(p->path, SIZES[i], &size, &total);
         bool last = i == 1 || size >= total;
-        bool done = data && photoScanRead(p, data, size, last);
+        bool done = data && readBytes(p, data, size, last, capture);
         bool unread = !data;
         free(data);
         if (done)
@@ -98,7 +109,7 @@ static void readPhoto(Photo *p)
     p->orientation = 1;
     p->type = IMG_UNKNOWN;
     p->error = IMG_ERR_READ;
-    setDate(p, &none);
+    setDate(p, &none, capture);
 }
 
 static void addPhoto(Scan *s, char *path, const struct stat *st)
@@ -111,7 +122,7 @@ static void addPhoto(Scan *s, char *path, const struct stat *st)
         same.path = path;
         photoIndexAdd(s->out, &same);
     } else {
-        readPhoto(&p);
+        readPhoto(&p, s->captures);
         photoIndexAdd(s->out, &p);
     }
     __atomic_store_n(s->found, s->out->count, __ATOMIC_RELAXED);
@@ -149,8 +160,22 @@ static bool scanFolder(Scan *s, const char *folder, int depth)
     return true;
 }
 
-bool photoScanRun(const char *root, const PhotoIndex *old, PhotoIndex *out, const volatile bool *cancel,
-                  volatile size_t *found)
+// A file found twice (the captures' folder within the library's) is kept once.
+static void dropTwins(PhotoIndex *index)
+{
+    size_t kept = 0;
+    for (size_t i = 0; i < index->count; i++) {
+        if (kept && strcmp(index->items[kept - 1].path, index->items[i].path) == 0) {
+            free(index->items[i].path);
+            continue;
+        }
+        index->items[kept++] = index->items[i];
+    }
+    index->count = kept;
+}
+
+bool photoScanRun(const char *root, const char *captures, const PhotoIndex *old, PhotoIndex *out,
+                  const volatile bool *cancel, volatile size_t *found)
 {
     char folder[PHOTO_PATH_MAX];
     size_t n = strlen(root);
@@ -162,9 +187,14 @@ bool photoScanRun(const char *root, const PhotoIndex *old, PhotoIndex *out, cons
     while (n > 1 && folder[n - 1] == '/')
         folder[--n] = '\0';
     snprintf(out->root, sizeof(out->root), "%s", root);
-    Scan scan = {old, out, cancel, found, root, folder[n - 1] == ':'};
+    Scan scan = {old, out, cancel, found, root, folder[n - 1] == ':', false};
     bool ok = scanFolder(&scan, folder, 0);
+    if (ok && captures && captures[0]) {  // Missing or unreadable: no captures, the library still counts.
+        Scan beside = {old, out, cancel, found, captures, false, true};
+        scanFolder(&beside, captures, 0);
+    }
     photoIndexSort(out);
+    dropTwins(out);
     if (!ok || __atomic_load_n(cancel, __ATOMIC_RELAXED)) {
         photoIndexFree(out);
         return false;
@@ -179,7 +209,7 @@ static struct {
     bool started;
     volatile bool done, cancel;
     volatile size_t found;
-    char root[PHOTO_PATH_MAX];
+    char root[PHOTO_PATH_MAX], captures[PHOTO_PATH_MAX];
     PhotoIndex old, out;
     bool ok;
 } g_scan;
@@ -187,7 +217,7 @@ static struct {
 static void scanThread(void *unused)
 {
     (void)unused;
-    g_scan.ok = photoScanRun(g_scan.root, &g_scan.old, &g_scan.out, &g_scan.cancel, &g_scan.found);
+    g_scan.ok = photoScanRun(g_scan.root, g_scan.captures, &g_scan.old, &g_scan.out, &g_scan.cancel, &g_scan.found);
     __atomic_store_n(&g_scan.done, true, __ATOMIC_RELEASE);
 }
 
@@ -200,12 +230,14 @@ static bool copyIndex(const PhotoIndex *from, PhotoIndex *to)
     return true;
 }
 
-bool photoScanStart(const char *root, const PhotoIndex *old)
+bool photoScanStart(const char *root, const char *captures, const PhotoIndex *old)
 {
-    if (g_scan.started || strlen(root) >= sizeof(g_scan.root))
+    size_t room = sizeof(g_scan.root);
+    if (g_scan.started || strlen(root) >= room || (captures && strlen(captures) >= room))
         return false;
     memset(&g_scan, 0, sizeof(g_scan));
     snprintf(g_scan.root, sizeof(g_scan.root), "%s", root);
+    snprintf(g_scan.captures, sizeof(g_scan.captures), "%s", captures ? captures : "");
     if (strcmp(old->root, root) == 0 && !copyIndex(old, &g_scan.old))
         photoIndexFree(&g_scan.old);  // Read again, then.
     g_scan.started = workerStart(&g_scan.worker, scanThread, NULL);

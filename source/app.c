@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include "buttons.h"
+#include "capture.h"
 #include "gfx.h"
 #include "lang.h"
 #include "photoscan.h"
@@ -123,7 +124,8 @@ void appScan(App *app, bool asked, uint64_t now_ns)
         app->scan_asked = app->scan_asked || asked;
         return;
     }
-    app->scanning = photoScanStart(app->config.library, &app->index);
+    bool captures = app->config.captures != CAPTURES_OFF && captureScanBeside(app->config.library);
+    app->scanning = photoScanStart(app->config.library, captures ? CAPTURE_ROOT : NULL, &app->index);
     app->scan_asked = asked;
     app->scan_found = 0;
 }
@@ -232,6 +234,7 @@ void appUpdate(App *app, uint64_t now_ns)
         seconds = FRAME_MAX_S;
     app->frame_ns = now_ns;
     takeScan(app, now_ns);
+    appUpdatesTick(app, now_ns);
     thumbsFrame(now_ns);
     appViewerUpdate(app, seconds, now_ns);
     if (!app->viewer.open)

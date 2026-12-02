@@ -137,7 +137,7 @@ static void testRun(void)
     PhotoIndex none = {0}, index, again;
     volatile bool cancel = false;
     volatile size_t found;
-    CHECK(photoScanRun(ROOT "/", &none, &index, &cancel, &found));
+    CHECK(photoScanRun(ROOT "/", NULL, &none, &index, &cancel, &found));
     CHECK(index.count == 7 && found == 7);
     const Photo *p = at(&index, ROOT "/trip/exif6.jpg");
     Civil taken = {2024, 1, 31, 15, 30, 0};
@@ -162,15 +162,15 @@ static void testRun(void)
     remove(ROOT "/fake.jpg");
     struct utimbuf t = {1800000000, 1800000000};
     utime(ROOT "/trip/exif6.jpg", &t);
-    CHECK(photoScanRun(ROOT "/", &index, &again, &cancel, &found));
+    CHECK(photoScanRun(ROOT "/", NULL, &index, &again, &cancel, &found));
     CHECK(again.count == 6 && at(&again, ROOT "/trip/exif6.jpg")->orientation == 8 &&
           at(&again, ROOT "/phone.heic")->orientation == 4);
     photoIndexFree(&again);
     cancel = true;
-    CHECK(!photoScanRun(ROOT, &index, &again, &cancel, &found) && again.count == 0);
+    CHECK(!photoScanRun(ROOT, NULL, &index, &again, &cancel, &found) && again.count == 0);
     cancel = false;
-    CHECK(!photoScanRun(ROOT "/none", &index, &again, &cancel, &found));
-    CHECK(!photoScanRun("", &index, &again, &cancel, &found));
+    CHECK(!photoScanRun(ROOT "/none", NULL, &index, &again, &cancel, &found));
+    CHECK(!photoScanRun("", NULL, &index, &again, &cancel, &found));
     photoIndexFree(&index);
 }
 
@@ -189,7 +189,7 @@ static void testDeep(void)
     PhotoIndex none = {0}, index;
     volatile bool cancel = false;
     volatile size_t found;
-    CHECK(photoScanRun(ROOT, &none, &index, &cancel, &found));
+    CHECK(photoScanRun(ROOT, NULL, &none, &index, &cancel, &found));
     size_t deep = 0;
     for (size_t i = 0; i < index.count; i++)
         deep += strstr(index.items[i].path, "/d0") != NULL;
@@ -204,11 +204,11 @@ static void testThread(void)
     bool ok = false;
     size_t found;
     CHECK(!photoScanTake(&index, &ok));
-    CHECK(photoScanStart(ROOT, &none) && !photoScanStart(ROOT, &none));
+    CHECK(photoScanStart(ROOT, NULL, &none) && !photoScanStart(ROOT, NULL, &none));
     for (int i = 0; i < 500 && photoScanBusy(&found); i++)
         usleep(10000);
     CHECK(photoScanTake(&index, &ok) && ok && index.count == 7);
-    CHECK(photoScanStart(ROOT, &index));
+    CHECK(photoScanStart(ROOT, NULL, &index));
     photoScanStop();
     CHECK(!photoScanTake(&none, &ok));
     photoIndexFree(&index);

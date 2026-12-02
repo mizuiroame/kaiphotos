@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "capture.h"
 #include "datetext.h"
 #include "lang.h"
 #include "orient.h"
@@ -86,7 +87,8 @@ static void drawAlbumCell(const App *app, const GridView *g, size_t cell, int x,
     }
     char text[64];
     snprintf(text, sizeof(text), a->count == 1 ? T("%d photo") : T("%d photos"), (int)a->count);
-    fontDrawClipped(picked ? FONT_BOLD : FONT_REGULAR, 18, x + 2, y + cover_h + 6, w - 4, a->name, COLOR_TEXT);
+    const char *name = captureIsRoot(a->path) ? T("Captures") : a->name;
+    fontDrawClipped(picked ? FONT_BOLD : FONT_REGULAR, 18, x + 2, y + cover_h + 6, w - 4, name, COLOR_TEXT);
     fontDrawClipped(FONT_REGULAR, 15, x + 2, y + cover_h + 30, w - 4, text, COLOR_DIM);
 }
 
@@ -182,7 +184,8 @@ static void drawBar(App *app, const GridView *g)
         x += w + 16;
     }
     snprintf(count, sizeof(count), g->list.count == 1 ? T("%d photo") : T("%d photos"), (int)g->list.count);
-    snprintf(text, sizeof(text), "%s  \xC2\xB7  %s", folders ? path : photoName(path), count);
+    const char *name = folders ? path : captureIsRoot(path) ? T("Captures") : photoName(path);
+    snprintf(text, sizeof(text), "%s  \xC2\xB7  %s", name, count);
     fontDrawClipped(FONT_BOLD, 18, x, y + 4, GFX_WIDTH - 190 - x, text, COLOR_ACCENT);
 }
 

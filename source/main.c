@@ -143,9 +143,11 @@ int main(int argc, char **argv)
         !backgroundLoad(g_folder, app.config.background, app.config.background_blur))
         appNotify(&app, NOTICE_ERROR, T("The background image couldn't be opened."), nowNs());
     appScan(&app, false, nowNs());
+    appStartUpdates(&app, argc > 0 ? argv[0] : NULL);  // The network starts only if a check is due.
 
     runLoop(&app);
 
+    appStopUpdates();  // Its download cancelled, its thread joined.
     appFree(&app);
     loadExit();
     sysinfoExit();

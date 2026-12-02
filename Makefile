@@ -40,12 +40,12 @@ include $(DEVKITPRO)/libounce/switch2_rules
 #---------------------------------------------------------------------------------
 TARGET		:=	KaiPhotos
 BUILD		:=	build
-SOURCES		:=	source
+SOURCES		:=	source third_party
 DATA		:=	data
 INCLUDES	:=	include third_party
 APP_TITLE	:=	KaiPhotos
 APP_AUTHOR	:=	Mizuiro
-APP_VERSION	:=	0.1.0
+APP_VERSION	:=	0.2.0
 #ROMFS	:=	romfs
 
 #---------------------------------------------------------------------------------
@@ -69,7 +69,7 @@ CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 ASFLAGS	:=	-g $(ARCH)
 LDFLAGS	=	-specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
-LIBS	:= -ljpeg -lpng16 -lwebp -lsharpyuv -lz -lnx -lm
+LIBS	:= -ljpeg -lpng16 -lwebp -lsharpyuv -lcurl -lz -lnx -lm
 ifeq ($(GPU),1)
 LIBS	:= -lEGL $(LIBS)
 endif

@@ -16,10 +16,11 @@ OBJDIR  := build
 CORE    := util.c approot.c kinetic.c lang.c notice.c civil.c orient.c exif.c imgprobe.c imgscale.c imgdecode.c imgjpeg.c \
            imgpng.c imgwebp.c imggif.c
 TESTED  := $(CORE) fileio.c favorites.c thumbstore.c photoindex.c photoscan.c timeline.c album.c gridlayout.c viewer.c \
-           slideshow.c imgload.c worker.c gfx_tiles.c config.c settings.c theme.c background.c gfx.c datetext.c
+           slideshow.c imgload.c worker.c gfx_tiles.c config.c settings.c theme.c background.c gfx.c datetext.c \
+           capture.c update.c updaterelease.c
 CORE_TESTS := test_main.c test_approot.c test_kinetic.c test_lang.c test_notice.c test_meta.c test_img.c
 TESTS   := $(CORE_TESTS) test_stores.c test_index.c test_timeline.c test_grid.c test_viewer.c test_load.c test_settings.c \
-           console_fs.c
+           test_capture.c test_update.c test_updaterelease.c console_fs.c
 # The console's file system as far as the app could trip on it (console_fs.c).
 WRAP    := -Wl,--wrap=fopen,--wrap=fclose,--wrap=readdir,--wrap=rename
 
@@ -50,7 +51,7 @@ $(OBJDIR)/test_core: $(CORE_TESTS) check.h fixtures.h $(addprefix $(SRC)/,$(CORE
 
 $(OBJDIR)/test_main: $(TESTS) check.h fixtures.h $(addprefix $(SRC)/,$(TESTED)) $(wildcard $(SRC)/*.h) $(OBJDIR)/image_impl.o
 	cd $(OBJDIR) && rm -f *.gcda *.gcno && $(CC) $(CFLAGS) --coverage -I.. -I../$(SRC) -I../../third_party $(addprefix ../,$(TESTS)) \
-		$(addprefix ../$(SRC)/,$(TESTED)) image_impl.o -o test_main $(SAN) -pthread $(WRAP) $(LIBS) --coverage
+		$(addprefix ../$(SRC)/,$(TESTED)) ../../third_party/cJSON.c image_impl.o -o test_main $(SAN) -pthread $(WRAP) $(LIBS) --coverage
 
 # --- Fuzzing: mutations of the fixtures with a fixed seed (fuzz.c) ---
 FUZZ_N      ?= 20000
@@ -77,14 +78,14 @@ clean:
 TSAN_SRC := $(addprefix $(SRC)/,$(filter-out gfx.c gfx_tiles.c,$(TESTED)))
 tsan: $(OBJDIR)/fixtures/base.jpg
 	$(CC) $(DEFS) -std=gnu11 -g -O1 -fwrapv -pthread -fsanitize=thread -I$(SRC) -I../third_party -I. -I/opt/plain/include \
-		test_threads.c test_load.c test_index.c console_fs.c $(TSAN_SRC) $(SRC)/gfx.c $(SRC)/gfx_tiles.c $(SRC)/image_impl.c \
+		test_threads.c test_load.c test_index.c console_fs.c $(TSAN_SRC) $(SRC)/gfx.c $(SRC)/gfx_tiles.c $(SRC)/image_impl.c ../third_party/cJSON.c \
 		-o $(OBJDIR)/test_tsan $(WRAP) $(PLAIN)
 	TSAN_OPTIONS=halt_on_error=0:exitcode=66 $(NOASLR) ./$(OBJDIR)/test_tsan
 
 # What the scanner finds in a folder.
 $(OBJDIR)/scandump: scandump.c
 	$(CC) $(DEFS) -std=gnu11 -O1 -fwrapv -pthread -I$(SRC) -I../third_party -I/opt/plain/include scandump.c \
-		$(addprefix $(SRC)/,photoscan.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c imgscale.c imgdecode.c \
+		$(addprefix $(SRC)/,photoscan.c capture.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c imgscale.c imgdecode.c \
 		imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c datetext.c lang.c worker.c) -o $@ $(PLAIN)
 
 # A test copy, as the app will find it on the card: COPY is what goes in sdmc:/switch.
@@ -92,6 +93,6 @@ COPY ?= ../testcopy
 copycheck:
 	@mkdir -p $(OBJDIR)
 	$(CC) $(DEFS) -std=gnu11 -O1 -fwrapv -pthread -I$(SRC) -I../third_party -I/opt/plain/include copycheck.c \
-		$(addprefix $(SRC)/,approot.c config.c theme.c photoscan.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c \
+		$(addprefix $(SRC)/,approot.c config.c theme.c photoscan.c capture.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c \
 		imgscale.c imgdecode.c imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c lang.c worker.c) -o $(OBJDIR)/copycheck $(PLAIN)
 	./$(OBJDIR)/copycheck $(COPY) kaiphotos-test/KaiPhotos.nro

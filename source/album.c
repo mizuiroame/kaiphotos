@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "capture.h"
 #include "util.h"
 
 // The index is by path, but a folder's photos needn't be together ("a/b.jpg",
@@ -63,12 +64,31 @@ static int compareNames(const void *pa, const void *pb)
     return c ? c : strcmp(a->path, b->path);
 }
 
-bool albumListBuild(AlbumList *list, const PhotoIndex *index)
+// The captures' album, first of all: room for it is made at the list's start.
+static bool addCaptures(AlbumList *list, size_t *capacity, const PhotoIndex *index)
+{
+    Album captures = {.newest = PHOTO_NO_DATE};
+    snprintf(captures.path, sizeof(captures.path), "%s", CAPTURE_ROOT);
+    for (size_t i = 0; i < index->count; i++)
+        if (captureIsPath(index->items[i].path))
+            addTo(&captures, &index->items[i], (uint32_t)i);
+    if (!captures.count)
+        return true;
+    if (!albumFor(list, capacity, CAPTURE_ROOT, sizeof(CAPTURE_ROOT) - 1))
+        return false;
+    memmove(list->items + 1, list->items, (list->count - 1) * sizeof(*list->items));
+    list->items[0] = captures;
+    return true;
+}
+
+bool albumListBuild(AlbumList *list, const PhotoIndex *index, bool captures)
 {
     memset(list, 0, sizeof(*list));
     size_t capacity = 0;
     for (size_t i = 0; i < index->count; i++) {
         const Photo *p = &index->items[i];
+        if (captureIsPath(p->path))
+            continue;  // In their own album.
         Album *a = albumFor(list, &capacity, p->path, (size_t)(photoName(p->path) - p->path) - 1);
         if (!a) {
             albumListFree(list);
@@ -78,6 +98,10 @@ bool albumListBuild(AlbumList *list, const PhotoIndex *index)
     }
     if (list->count)
         qsort(list->items, list->count, sizeof(*list->items), compareNewest);
+    if (captures && !addCaptures(list, &capacity, index)) {
+        albumListFree(list);
+        return false;
+    }
     setNames(list);
     return true;
 }
@@ -97,7 +121,7 @@ bool albumListInside(AlbumList *list, const PhotoIndex *index, const char *folde
     size_t capacity = 0, n = cleanLength(folder);
     for (size_t i = 0; i < index->count; i++) {
         const Photo *p = &index->items[i];
-        if (strncmp(p->path, folder, n) != 0 || p->path[n] != '/')
+        if (strncmp(p->path, folder, n) != 0 || p->path[n] != '/' || captureIsPath(p->path))
             continue;
         const char *slash = strchr(p->path + n + 1, '/');
         if (!slash)
@@ -124,8 +148,11 @@ void albumListFree(AlbumList *list)
 bool albumHas(const Photo *p, const void *arg)
 {
     const char *folder = arg;
+    if (captureIsRoot(folder))
+        return captureIsPath(p->path);  // The captures' album: all of them, at any depth.
     size_t n = cleanLength(folder);
-    return strncmp(p->path, folder, n) == 0 && p->path[n] == '/' && !strchr(p->path + n + 1, '/');
+    return !captureIsPath(p->path) && strncmp(p->path, folder, n) == 0 && p->path[n] == '/' &&
+           !strchr(p->path + n + 1, '/');
 }
 
 bool folderInside(const char *folder, const char *root)

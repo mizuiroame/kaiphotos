@@ -96,7 +96,7 @@ void uiDrawWelcome(const App *app)
     uiDrawBackdrop(x, y, PANEL_W, h, false);
     uiDrawAppIcon(x + PAD, y + 28);
     fontDraw(FONT_BOLD, 30, x + PAD + 108, y + 36, T("Welcome to KaiPhotos"), COLOR_TEXT);
-    fontDraw(FONT_REGULAR, 18, x + PAD + 108, y + 78, T("Your photos, on this console. Nothing is sent anywhere."),
+    fontDraw(FONT_REGULAR, 18, x + PAD + 108, y + 78, T("Your photos, on this console. None of them is sent anywhere."),
              COLOR_DIM);
     uiDrawWrapped(FONT_REGULAR, 18, x + PAD, y + 138, PANEL_W - 2 * PAD, 27, 2,
                   T("Where are your photos? KaiPhotos only reads them: it never changes, moves or deletes one."),

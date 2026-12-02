@@ -51,7 +51,7 @@ int main(int argc, char **argv)
     PhotoIndex none = {0}, index;
     volatile bool cancel = false;
     volatile size_t found;
-    if (!photoScanRun(local, &none, &index, &cancel, &found) || !index.count)
+    if (!photoScanRun(local, NULL, &none, &index, &cancel, &found) || !index.count)
         return fail("no photos", config.library);
     printf("%d photos: OK\n", (int)index.count);
     photoIndexFree(&index);

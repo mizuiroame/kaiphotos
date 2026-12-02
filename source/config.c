@@ -6,6 +6,7 @@
 #include <sys/stat.h>
 
 #include "background.h"
+#include "capture.h"
 #include "fileio.h"
 #include "gridlayout.h"
 #include "slideshow.h"
@@ -29,6 +30,8 @@ void configDefaults(Config *c)
     c->grid_size = 1;
     c->show_seconds = 5;
     c->cache_mb = 512;
+    c->captures = CAPTURES_EVERYWHERE;
+    c->update_check = true;
 }
 
 // The whole numbers kept, their keys and the values they may have.
@@ -51,6 +54,7 @@ static int numberKeys(Config *c, NumberKey out[16])
         {"show_transition", &c->show_transition, SHOW_TRANSITION_COUNT - 1},
         {"quality", &c->quality, QUALITY_COUNT - 1},
         {"cache_mb", &c->cache_mb, 4096},
+        {"captures", &c->captures, CAPTURES_COUNT - 1},
     };
     memcpy(out, keys, sizeof(keys));
     return COUNT(keys);
@@ -64,7 +68,8 @@ typedef struct {
 static int flagKeys(Config *c, FlagKey out[8])
 {
     const FlagKey keys[] = {
-        {"clock24", &c->clock_24h}, {"show_landscape", &c->show_landscape}, {"show_gps", &c->show_gps}};
+        {"clock24", &c->clock_24h},   {"show_landscape", &c->show_landscape}, {"show_gps", &c->show_gps},
+        {"update_check", &c->update_check}};
     memcpy(out, keys, sizeof(keys));
     return COUNT(keys);
 }
@@ -90,6 +95,11 @@ static void applyLine(Config *c, char *line)
         strcpy(c->library, value);
     else if (strcmp(key, "background") == 0 && strlen(value) < sizeof(c->background) && !strchr(value, '/'))
         strcpy(c->background, value);
+    else if (strcmp(key, "update_checked") == 0)
+        c->update_checked = strtoll(value, NULL, 10) > 0 ? (int64_t)strtoll(value, NULL, 10) : 0;
+    else if (strcmp(key, "update_tag") == 0 && strlen(value) < sizeof(c->update_tag) &&
+             strspn(value, "vV0123456789.") == strlen(value))
+        strcpy(c->update_tag, value);  // "v1.2.0": only what a version tag has.
     else if (strcmp(key, "language") == 0 && strlen(value) < sizeof(c->language) && !strpbrk(value, "/\\"))
         strcpy(c->language, value);  // An id, or a name in the lang folder: never a path.
 }
@@ -147,6 +157,9 @@ bool configSave(const Config *config, const char *folder)
         at += snprintf(text + at, sizeof(text) - (size_t)at, "language=%s\n", c->language);
     if (c->background[0] && !strpbrk(c->background, "\r\n/"))
         at += snprintf(text + at, sizeof(text) - (size_t)at, "background=%s\n", c->background);
+    at += snprintf(text + at, sizeof(text) - (size_t)at, "update_checked=%lld\n", (long long)c->update_checked);
+    if (c->update_tag[0] && strspn(c->update_tag, "vV0123456789.") == strlen(c->update_tag))
+        at += snprintf(text + at, sizeof(text) - (size_t)at, "update_tag=%s\n", c->update_tag);
     mkdir(folder, 0777);
     return configPath(path, sizeof(path), folder) && fileWriteSafe(path, text, (size_t)at);
 }

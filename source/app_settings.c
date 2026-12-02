@@ -5,6 +5,7 @@
 
 #include "app.h"
 #include "buttons.h"
+#include "capture.h"
 #include "lang.h"
 #include "languages.h"
 #include "settings.h"
@@ -88,6 +89,20 @@ void appStartLanguages(App *app)
     appUseLanguage(app);
 }
 
+// Where the console's captures show. Looked for again once they're wanted and weren't.
+static void changeCaptures(App *app, int delta, uint64_t now_ns)
+{
+    Config *c = &app->config;
+    bool was_off = c->captures == CAPTURES_OFF;
+    c->captures = wrap(c->captures, delta, CAPTURES_COUNT);
+    if (c->captures == CAPTURES_OFF && app->album_open && captureIsRoot(app->album_path))
+        appGridBack(app);  // Their album is gone.
+    appViewerClose(app);
+    appRebuildGrids(app);
+    if (was_off && c->captures != CAPTURES_OFF)
+        appScan(app, false, now_ns);
+}
+
 void appChangeSetting(App *app, int row, int delta, uint64_t now_ns)
 {
     Config *c = &app->config;
@@ -109,6 +124,8 @@ void appChangeSetting(App *app, int row, int delta, uint64_t now_ns)
         appViewerDrop(app);  // Read again at the new size.
         break;
     case SETTING_GPS: c->show_gps = !c->show_gps; break;
+    case SETTING_CAPTURES: changeCaptures(app, delta, now_ns); break;
+    case SETTING_UPDATE_AUTO: appUpdatesToggle(app, now_ns); return;  // Saved there.
     case SETTING_SHOW_SECONDS: c->show_seconds = configShowSecondsStep(c->show_seconds, delta); break;
     case SETTING_SHOW_ORDER: c->show_order = wrap(c->show_order, delta, SHOW_ORDER_COUNT); break;
     case SETTING_SHOW_TRANSITION: c->show_transition = wrap(c->show_transition, delta, SHOW_TRANSITION_COUNT); break;
@@ -127,8 +144,10 @@ void appActivateSetting(App *app, int row, uint64_t now_ns)
     SettingsPage page;
     if (settingOpensPage((SettingRow)row, &page)) {
         openPage(app, page);
-    } else if (row == SETTING_ABOUT) {
+    } else if (row == SETTING_CREDITS) {
         app->overlay = OVERLAY_ABOUT;
+    } else if (row == SETTING_UPDATE_NOW) {
+        appUpdatesActivate(app, now_ns);
     } else if (row == SETTING_FOLDER) {
         appOpenPicker(app, OVERLAY_SETTINGS);
     } else if (row == SETTING_RESCAN) {
@@ -173,6 +192,9 @@ void appSettingValue(const App *app, int row, char *out, size_t size)
     case SETTING_CLOCK: snprintf(out, size, "%s", c->clock_24h ? T("24-hour (21:47)") : T("12-hour (9:47 PM)")); break;
     case SETTING_QUALITY: snprintf(out, size, "%s", settingsQualityName(c->quality)); break;
     case SETTING_GPS: snprintf(out, size, "%s", c->show_gps ? T("On") : T("Off")); break;
+    case SETTING_CAPTURES: snprintf(out, size, "%s", settingsCapturesName(c->captures)); break;
+    case SETTING_UPDATE_AUTO: snprintf(out, size, "%s", c->update_check ? T("On") : T("Off")); break;
+    case SETTING_UPDATE_NOW: appUpdatesValue(app, out, size); break;
     case SETTING_SHOW_SECONDS: snprintf(out, size, T("%d seconds"), c->show_seconds); break;
     case SETTING_SHOW_ORDER: snprintf(out, size, "%s", settingsShowOrderName(c->show_order)); break;
     case SETTING_SHOW_TRANSITION: snprintf(out, size, "%s", settingsTransitionName(c->show_transition)); break;

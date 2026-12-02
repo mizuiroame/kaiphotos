@@ -29,6 +29,21 @@ language = 日本語
 %d seconds
 %d 秒
 
+%s installed: open KaiPhotos again
+%s をインストールしました：KaiPhotosを開き直してください
+
+%s is out
+%s が出ました
+
+%s is out, in Brewstore
+%s が出ました（Brewstore）
+
+%s is out: A installs it
+%s が出ました：Aでインストール
+
+%s is out: A looks again
+%s が出ました：Aでもう一度確認
+
 12-hour (9:47 PM)
 12時間制（午後9:47）
 
@@ -95,8 +110,14 @@ Added to favorites.
 Adds the photo's coordinates to its details (X), if it has them. They're read when you look, and never kept or sent.
 写真に座標があれば詳細 (X) に表示します。見るときだけ読み取り、保存も送信もしません。
 
+Album only
+アルバムのみ
+
 Albums
 アルバム
+
+Already on it.
+すでに実行中です。
 
 Amber
 アンバー
@@ -112,6 +133,12 @@ April
 
 As the photos are shown, or shuffled.
 表示順、またはシャッフル。
+
+Asks GitHub for the latest version at most once a day, with nothing about you or your photos.
+最新バージョンを GitHub に1日1回まで問い合わせます。あなたや写真についての情報は送りません。
+
+Asks GitHub now. When a new version is out, A installs it here, or Brewstore updates it.
+今すぐ GitHub に問い合わせます。新しいバージョンがあれば A でここにインストールするか、Brewstore でアップデートします。
 
 Aug
 8月
@@ -149,6 +176,12 @@ Camera
 Cancel
 キャンセル
 
+Captures
+キャプチャー
+
+Check once a day
+1日1回確認
+
 Choose a folder
 フォルダーを選ぶ
 
@@ -161,8 +194,20 @@ Clear the thumbnails
 Clock
 時計
 
+Close KaiPhotos and open it again to use the new version.
+新しいバージョンを使うには、KaiPhotosを閉じてもう一度開いてください。
+
+Console captures
+本体のキャプチャー
+
 Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
 microSD の %s に写真をコピーしてください。名前にアクセント記号、ñ、日本語を含むファイルは本体に表示されません。KaiDrop なら簡単な名前でコピーできます。
+
+Couldn't look: A tries again
+確認できませんでした：Aで再試行
+
+Credits and licenses
+クレジットとライセンス
 
 Cut
 切り替え
@@ -184,6 +229,9 @@ Details
 
 Display
 画面
+
+Downloading %s... %d%%
+%s をダウンロード中... %d%%
 
 Exit
 終了
@@ -215,8 +263,14 @@ Folder
 Folders
 フォルダー
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, libounce and Mesa.
-フォント: Noto Sans (SIL OFL 1.1)。ほかに zlib、libounce、Mesa。
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa.
+フォント: Noto Sans (SIL OFL 1.1)。ほかに zlib、curl、cJSON、libounce、Mesa。
+
+GitHub couldn't be reached.
+GitHubに接続できませんでした。
+
+GitHub's answer about the latest version couldn't be used.
+最新バージョンについてのGitHubの応答を使えませんでした。
 
 Green
 グリーン
@@ -251,6 +305,9 @@ How soft the background image is.
 In order
 順番に
 
+In Photos and Albums
+写真とアルバムに
+
 Is %s on the card? Copy your photos there, or choose another folder.
 カードに %s はありますか？ そこに写真をコピーするか、別のフォルダーを選んでください。
 
@@ -275,11 +332,26 @@ Jun
 June
 6月
 
+KaiPhotos %s is installed: it runs from the next start.
+KaiPhotos %s をインストールしました：次回の起動から使われます。
+
+KaiPhotos %s is out, on its GitHub page.
+KaiPhotos %s が出ました（GitHubのページ）。
+
+KaiPhotos %s is out: Settings > About installs it.
+KaiPhotos %s が出ました：設定 > このアプリについて でインストールできます。
+
+KaiPhotos %s is out: update it in Brewstore.
+KaiPhotos %s が出ました：Brewstoreでアップデートしてください。
+
 KaiPhotos is already looking for photos.
 KaiPhotos はすでに写真を探しています。
 
 KaiPhotos is open source under the MIT License. Copyright (c) 2026 Mizuiro.
 KaiPhotos は MIT ライセンスのオープンソースです。Copyright (c) 2026 Mizuiro.
+
+KaiPhotos is up to date.
+KaiPhotosは最新です。
 
 Language
 言語
@@ -299,6 +371,9 @@ Library
 Look again
 もう一度探す
 
+Look for an update
+アップデートを確認
+
 Look for photos again
 写真をもう一度探す
 
@@ -307,6 +382,9 @@ Looking for photos: %d
 
 Looking for photos…
 写真を探しています…
+
+Looking...
+確認中...
 
 Looks for new, changed and removed photos. Photos already known aren't read again.
 新しい写真、変更・削除された写真を探します。既知の写真は読み直しません。
@@ -356,8 +434,8 @@ None
 Not grouped
 グループなし
 
-Nothing leaves the console: no accounts, no statistics, no maps.
-何も本体の外に出ません。アカウント、統計、地図はありません。
+Not installed: A tries again
+インストールできませんでした：Aで再試行
 
 Nov
 11月
@@ -379,6 +457,9 @@ Oldest first
 
 On
 オン
+
+Only the update check goes out: GitHub is asked for the latest version, at most daily.
+外に出るのはアップデートの確認だけです。最新バージョンを GitHub に1日1回まで問い合わせます。
 
 Only wide photos
 横長の写真だけ
@@ -449,6 +530,9 @@ Screen
 Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
 画面: 画面の大きさで読み込みます。最高: より大きく読み込み、拡大の始めが鮮明になりますが、時間とメモリを使います。拡大時はどちらでもすべての細部を表示します。
 
+Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos and captures in the console's memory aren't shown.
+本体が microSD に保存した画面写真 (Nintendo/Album): 写真とアルバムに表示、アルバムのみ、または探さない。動画と本体保存メモリーのキャプチャーは表示されません。
+
 Sep
 9月
 
@@ -494,6 +578,9 @@ The background image couldn't be opened.
 The clock at the top right.
 右上の時計です。
 
+The download didn't match GitHub's checksum: nothing was changed.
+ダウンロードがGitHubのチェックサムと一致しませんでした：何も変更していません。
+
 The favorites couldn't be saved on the card.
 お気に入りをカードに保存できませんでした。
 
@@ -508,6 +595,15 @@ microSD の photos フォルダー。なければ KaiPhotos が作ります。
 
 The language KaiPhotos is shown in. More can be added as files in the lang folder of KaiPhotos' config folder.
 KaiPhotos の表示言語。KaiPhotos の config フォルダーにある lang フォルダーにファイルを置くと追加できます。
+
+The network can't be used.
+ネットワークを使用できません。
+
+The new version couldn't be downloaded.
+新しいバージョンをダウンロードできませんでした。
+
+The new version couldn't be written to the card: nothing was changed.
+新しいバージョンをSDカードに書き込めませんでした：何も変更していません。
 
 The photos folder can't be opened
 写真フォルダーを開けません
@@ -529,6 +625,9 @@ There are no photos to show.
 
 There isn't enough memory to show this photo.
 メモリが足りず、この写真を表示できません。
+
+This is %s: A looks now
+現在は %s：Aで今すぐ確認
 
 This is the small preview kept inside it.
 これは写真に含まれる小さなプレビューです。
@@ -563,14 +662,20 @@ Transition
 Turquoise
 ターコイズ
 
+Up to date
+最新です
+
+Update it in Brewstore.
+Brewstoreでアップデートしてください。
+
 Use sdmc:/photos
 sdmc:/photos を使う
 
 Use this folder
 このフォルダーを使う
 
-Version, credits and licenses.
-バージョン、クレジット、ライセンス。
+Version, credits and licenses, and updates.
+バージョン、クレジット、ライセンス、アップデート。
 
 View
 表示
@@ -584,11 +689,14 @@ Where are your photos? KaiPhotos only reads them: it never changes, moves or del
 Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
 KaiPhotos が写真を探す場所: microSD のこのフォルダーとその中のフォルダー。中身は決して変更しません。
 
+Who made KaiPhotos, and the licenses of what it uses.
+KaiPhotos の作者と、使っているもののライセンス。
+
 Your photos, on the Switch 2 (kaiHEN homebrew). It only reads them.
 Switch 2 (kaiHEN の homebrew) で写真を見る。読み込むだけです。
 
-Your photos, on this console. Nothing is sent anywhere.
-この本体で写真を見る。どこにも送信されません。
+Your photos, on this console. None of them is sent anywhere.
+この本体で写真を見る。写真はどこにも送信されません。
 
 {month}  {year}
 {year}年{m}月

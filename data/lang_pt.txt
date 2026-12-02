@@ -29,6 +29,21 @@ language = Português (Brasil)
 %d seconds
 %d segundos
 
+%s installed: open KaiPhotos again
+%s instalada: abra o KaiPhotos de novo
+
+%s is out
+Saiu a %s
+
+%s is out, in Brewstore
+Saiu a %s, no Brewstore
+
+%s is out: A installs it
+Saiu a %s: A instala
+
+%s is out: A looks again
+Saiu a %s: A procura de novo
+
 12-hour (9:47 PM)
 12 horas (9:47 PM)
 
@@ -95,8 +110,14 @@ Adicionada aos favoritos.
 Adds the photo's coordinates to its details (X), if it has them. They're read when you look, and never kept or sent.
 Adiciona as coordenadas da foto aos detalhes (X), se houver. São lidas quando você olha, e nunca guardadas nem enviadas.
 
+Album only
+Só o álbum
+
 Albums
 Álbuns
+
+Already on it.
+Já está em andamento.
 
 Amber
 Âmbar
@@ -112,6 +133,12 @@ abril
 
 As the photos are shown, or shuffled.
 Como as fotos aparecem, ou ao acaso.
+
+Asks GitHub for the latest version at most once a day, with nothing about you or your photos.
+Pergunta ao GitHub pela versão mais recente no máximo uma vez por dia, sem nada sobre você ou suas fotos.
+
+Asks GitHub now. When a new version is out, A installs it here, or Brewstore updates it.
+Pergunta ao GitHub agora. Se saiu uma versão nova, A instala aqui, ou o Brewstore atualiza.
 
 Aug
 ago
@@ -149,6 +176,12 @@ Câmera
 Cancel
 Cancelar
 
+Captures
+Capturas
+
+Check once a day
+Procurar uma vez por dia
+
 Choose a folder
 Escolher uma pasta
 
@@ -161,8 +194,20 @@ Apagar as miniaturas
 Clock
 Relógio
 
+Close KaiPhotos and open it again to use the new version.
+Feche o KaiPhotos e abra de novo para usar a versão nova.
+
+Console captures
+Capturas do console
+
 Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
 Copie suas fotos para %s no microSD. O console esconde arquivos com acentos, ñ ou japonês no nome: o KaiDrop os copia com nomes simples.
+
+Couldn't look: A tries again
+Não foi possível procurar: A tenta de novo
+
+Credits and licenses
+Créditos e licenças
 
 Cut
 Corte
@@ -184,6 +229,9 @@ Detalhes
 
 Display
 Tela
+
+Downloading %s... %d%%
+Baixando a %s... %d%%
 
 Exit
 Sair
@@ -215,8 +263,14 @@ Pasta
 Folders
 Pastas
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, libounce and Mesa.
-Fontes: Noto Sans (SIL OFL 1.1). Também zlib, libounce e Mesa.
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa.
+Fontes: Noto Sans (SIL OFL 1.1). Também zlib, curl, cJSON, libounce e Mesa.
+
+GitHub couldn't be reached.
+Não foi possível acessar o GitHub.
+
+GitHub's answer about the latest version couldn't be used.
+Não foi possível usar a resposta do GitHub sobre a versão mais recente.
 
 Green
 Verde
@@ -251,6 +305,9 @@ O quanto a imagem de fundo fica suave.
 In order
 Em ordem
 
+In Photos and Albums
+Em Fotos e Álbuns
+
 Is %s on the card? Copy your photos there, or choose another folder.
 %s está no cartão? Copie suas fotos para lá, ou escolha outra pasta.
 
@@ -275,11 +332,26 @@ jun
 June
 junho
 
+KaiPhotos %s is installed: it runs from the next start.
+KaiPhotos %s está instalada: vale a partir da próxima abertura.
+
+KaiPhotos %s is out, on its GitHub page.
+Saiu o KaiPhotos %s, na página do GitHub.
+
+KaiPhotos %s is out: Settings > About installs it.
+Saiu o KaiPhotos %s: Configurações > Sobre instala.
+
+KaiPhotos %s is out: update it in Brewstore.
+Saiu o KaiPhotos %s: atualize no Brewstore.
+
 KaiPhotos is already looking for photos.
 O KaiPhotos já está procurando fotos.
 
 KaiPhotos is open source under the MIT License. Copyright (c) 2026 Mizuiro.
 O KaiPhotos é de código aberto, sob a licença MIT. Copyright (c) 2026 Mizuiro.
+
+KaiPhotos is up to date.
+O KaiPhotos está atualizado.
 
 Language
 Idioma
@@ -299,6 +371,9 @@ Biblioteca
 Look again
 Procurar de novo
 
+Look for an update
+Procurar atualização
+
 Look for photos again
 Procurar fotos de novo
 
@@ -307,6 +382,9 @@ Procurando fotos: %d
 
 Looking for photos…
 Procurando fotos…
+
+Looking...
+Procurando...
 
 Looks for new, changed and removed photos. Photos already known aren't read again.
 Procura fotos novas, alteradas e removidas. As já conhecidas não são lidas de novo.
@@ -356,8 +434,8 @@ Nenhum
 Not grouped
 Sem grupos
 
-Nothing leaves the console: no accounts, no statistics, no maps.
-Nada sai do console: sem contas, sem estatísticas, sem mapas.
+Not installed: A tries again
+Não instalada: A tenta de novo
 
 Nov
 nov
@@ -379,6 +457,9 @@ Mais antigas primeiro
 
 On
 Sim
+
+Only the update check goes out: GitHub is asked for the latest version, at most daily.
+Só a busca de atualização sai: o GitHub é consultado sobre a versão mais recente, no máximo por dia.
 
 Only wide photos
 Só fotos horizontais
@@ -449,6 +530,9 @@ Tela
 Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
 Tela: as fotos são lidas no tamanho da tela. A melhor: maiores, para um início de zoom mais nítido; leva mais tempo e memória. Com zoom, todo o detalhe aparece nos dois casos.
 
+Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos and captures in the console's memory aren't shown.
+Capturas de tela que o console salvou no microSD (Nintendo/Album): em Fotos e como um álbum próprio, só como o álbum, ou não procuradas. Vídeos e capturas na memória do console não são mostrados.
+
 Sep
 set
 
@@ -494,6 +578,9 @@ Não foi possível abrir a imagem de fundo.
 The clock at the top right.
 O relógio no canto superior direito.
 
+The download didn't match GitHub's checksum: nothing was changed.
+O download não bateu com o checksum do GitHub: nada foi alterado.
+
 The favorites couldn't be saved on the card.
 Não foi possível salvar os favoritos no cartão.
 
@@ -508,6 +595,15 @@ A pasta photos do microSD: o KaiPhotos a cria se não existir.
 
 The language KaiPhotos is shown in. More can be added as files in the lang folder of KaiPhotos' config folder.
 O idioma do KaiPhotos. Outros podem ser adicionados como arquivos na pasta lang da pasta config do KaiPhotos.
+
+The network can't be used.
+Não é possível usar a rede.
+
+The new version couldn't be downloaded.
+Não foi possível baixar a versão nova.
+
+The new version couldn't be written to the card: nothing was changed.
+Não foi possível gravar a versão nova no cartão: nada foi alterado.
 
 The photos folder can't be opened
 Não é possível abrir a pasta das fotos
@@ -529,6 +625,9 @@ Não há fotos para mostrar.
 
 There isn't enough memory to show this photo.
 Não há memória suficiente para mostrar esta foto.
+
+This is %s: A looks now
+Esta é a %s: A procura agora
 
 This is the small preview kept inside it.
 Esta é a prévia pequena que vem dentro dela.
@@ -563,14 +662,20 @@ Transição
 Turquoise
 Turquesa
 
+Up to date
+Atualizado
+
+Update it in Brewstore.
+Atualize no Brewstore.
+
 Use sdmc:/photos
 Usar sdmc:/photos
 
 Use this folder
 Usar esta pasta
 
-Version, credits and licenses.
-Versão, créditos e licenças.
+Version, credits and licenses, and updates.
+Versão, créditos e licenças, e atualizações.
 
 View
 Exibir
@@ -584,11 +689,14 @@ Onde estão suas fotos? O KaiPhotos só as lê: nunca altera, move ou apaga nenh
 Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
 Onde o KaiPhotos procura fotos: esta pasta do microSD e as que estão dentro dela. Nada nela é alterado.
 
+Who made KaiPhotos, and the licenses of what it uses.
+Quem fez o KaiPhotos, e as licenças do que ele usa.
+
 Your photos, on the Switch 2 (kaiHEN homebrew). It only reads them.
 Suas fotos, no Switch 2 (homebrew kaiHEN). Ele só as lê.
 
-Your photos, on this console. Nothing is sent anywhere.
-Suas fotos, neste console. Nada é enviado a lugar nenhum.
+Your photos, on this console. None of them is sent anywhere.
+Suas fotos, neste console. Nenhuma é enviada a lugar nenhum.
 
 {month}  {year}
 {month}  {year}

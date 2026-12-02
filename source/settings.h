@@ -9,9 +9,10 @@ typedef enum {
     SETTING_OPEN_LIBRARY,
     SETTING_OPEN_SHOW,
     SETTING_OPEN_DISPLAY,
-    SETTING_ABOUT,        // Credits and licenses; shows the version.
+    SETTING_ABOUT,        // Its page; shows the version.
     // Library.
     SETTING_FOLDER,
+    SETTING_CAPTURES,
     SETTING_RESCAN,
     SETTING_CACHE_LIMIT,
     SETTING_CACHE_CLEAR,
@@ -28,6 +29,10 @@ typedef enum {
     SETTING_CLOCK,
     SETTING_QUALITY,
     SETTING_GPS,
+    // About.
+    SETTING_CREDITS,
+    SETTING_UPDATE_AUTO,
+    SETTING_UPDATE_NOW,
     SETTING_COUNT,
 } SettingRow;
 
@@ -36,6 +41,7 @@ typedef enum {
     SETTINGS_PAGE_LIBRARY,
     SETTINGS_PAGE_SHOW,
     SETTINGS_PAGE_DISPLAY,
+    SETTINGS_PAGE_ABOUT,
     SETTINGS_PAGE_COUNT,
 } SettingsPage;
 
@@ -61,3 +67,4 @@ const char *settingsGridName(int size);
 const char *settingsShowOrderName(int order);
 const char *settingsTransitionName(int transition);
 const char *settingsQualityName(int quality);
+const char *settingsCapturesName(int captures);

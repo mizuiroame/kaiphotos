@@ -29,6 +29,21 @@ language = 한국어
 %d seconds
 %d초
 
+%s installed: open KaiPhotos again
+%s 설치됨: KaiPhotos를 다시 여세요
+
+%s is out
+%s 출시됨
+
+%s is out, in Brewstore
+%s 출시됨, Brewstore에서
+
+%s is out: A installs it
+%s 출시됨: A로 설치
+
+%s is out: A looks again
+%s 출시됨: A로 다시 확인
+
 12-hour (9:47 PM)
 12시간제 (오후 9:47)
 
@@ -95,8 +110,14 @@ Added to favorites.
 Adds the photo's coordinates to its details (X), if it has them. They're read when you look, and never kept or sent.
 사진에 좌표가 있으면 세부 정보(X)에 표시합니다. 볼 때만 읽으며 저장하거나 보내지 않습니다.
 
+Album only
+앨범에만
+
 Albums
 앨범
+
+Already on it.
+이미 진행 중입니다.
 
 Amber
 호박색
@@ -112,6 +133,12 @@ April
 
 As the photos are shown, or shuffled.
 표시된 순서대로, 또는 무작위로.
+
+Asks GitHub for the latest version at most once a day, with nothing about you or your photos.
+최신 버전을 GitHub에 하루에 한 번까지 묻습니다. 사용자나 사진에 대한 정보는 보내지 않습니다.
+
+Asks GitHub now. When a new version is out, A installs it here, or Brewstore updates it.
+지금 GitHub에 묻습니다. 새 버전이 나왔으면 A로 여기서 설치하거나 Brewstore가 업데이트합니다.
 
 Aug
 8월
@@ -149,6 +176,12 @@ Camera
 Cancel
 취소
 
+Captures
+캡처
+
+Check once a day
+하루에 한 번 확인
+
 Choose a folder
 폴더 선택
 
@@ -161,8 +194,20 @@ Clear the thumbnails
 Clock
 시계
 
+Close KaiPhotos and open it again to use the new version.
+새 버전을 쓰려면 KaiPhotos를 닫고 다시 여세요.
+
+Console captures
+본체 캡처
+
 Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
 microSD의 %s에 사진을 복사하세요. 이름에 악센트, ñ, 일본어 등이 있는 파일은 본체가 숨깁니다. KaiDrop은 단순한 이름으로 복사합니다.
+
+Couldn't look: A tries again
+확인하지 못했습니다: A로 다시 시도
+
+Credits and licenses
+크레딧과 라이선스
 
 Cut
 바로 전환
@@ -184,6 +229,9 @@ Details
 
 Display
 표시
+
+Downloading %s... %d%%
+%s 내려받는 중... %d%%
 
 Exit
 종료
@@ -215,8 +263,14 @@ Folder
 Folders
 폴더
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, libounce and Mesa.
-글꼴: Noto Sans (SIL OFL 1.1). 그 외 zlib, libounce, Mesa.
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa.
+글꼴: Noto Sans (SIL OFL 1.1). 그 외 zlib, curl, cJSON, libounce, Mesa.
+
+GitHub couldn't be reached.
+GitHub에 연결할 수 없었습니다.
+
+GitHub's answer about the latest version couldn't be used.
+최신 버전에 대한 GitHub의 응답을 쓸 수 없었습니다.
 
 Green
 초록색
@@ -251,6 +305,9 @@ How soft the background image is.
 In order
 순서대로
 
+In Photos and Albums
+사진과 앨범에
+
 Is %s on the card? Copy your photos there, or choose another folder.
 카드에 %s이(가) 있나요? 그곳에 사진을 복사하거나 다른 폴더를 선택하세요.
 
@@ -275,11 +332,26 @@ Jun
 June
 6월
 
+KaiPhotos %s is installed: it runs from the next start.
+KaiPhotos %s 설치됨: 다음 실행부터 쓰입니다.
+
+KaiPhotos %s is out, on its GitHub page.
+KaiPhotos %s 출시됨, GitHub 페이지에서.
+
+KaiPhotos %s is out: Settings > About installs it.
+KaiPhotos %s 출시됨: 설정 > 정보에서 설치합니다.
+
+KaiPhotos %s is out: update it in Brewstore.
+KaiPhotos %s 출시됨: Brewstore에서 업데이트하세요.
+
 KaiPhotos is already looking for photos.
 KaiPhotos가 이미 사진을 찾고 있습니다.
 
 KaiPhotos is open source under the MIT License. Copyright (c) 2026 Mizuiro.
 KaiPhotos는 MIT 라이선스의 오픈 소스입니다. Copyright (c) 2026 Mizuiro.
+
+KaiPhotos is up to date.
+KaiPhotos는 최신입니다.
 
 Language
 언어
@@ -299,6 +371,9 @@ Library
 Look again
 다시 찾기
 
+Look for an update
+업데이트 확인
+
 Look for photos again
 사진 다시 찾기
 
@@ -307,6 +382,9 @@ Looking for photos: %d
 
 Looking for photos…
 사진 찾는 중…
+
+Looking...
+확인 중...
 
 Looks for new, changed and removed photos. Photos already known aren't read again.
 새로 추가되거나 바뀌거나 삭제된 사진을 찾습니다. 이미 아는 사진은 다시 읽지 않습니다.
@@ -356,8 +434,8 @@ None
 Not grouped
 묶지 않음
 
-Nothing leaves the console: no accounts, no statistics, no maps.
-아무것도 본체 밖으로 나가지 않습니다. 계정, 통계, 지도가 없습니다.
+Not installed: A tries again
+설치하지 못했습니다: A로 다시 시도
 
 Nov
 11월
@@ -379,6 +457,9 @@ Oldest first
 
 On
 켬
+
+Only the update check goes out: GitHub is asked for the latest version, at most daily.
+밖으로 나가는 것은 업데이트 확인뿐입니다. 최신 버전을 GitHub에 하루에 한 번까지 묻습니다.
 
 Only wide photos
 가로 사진만
@@ -449,6 +530,9 @@ Screen
 Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
 화면: 화면 크기로 사진을 읽습니다. 최고: 더 크게 읽어 확대 시작이 선명하지만 시간과 메모리를 더 씁니다. 확대하면 어느 쪽이든 모든 세부가 보입니다.
 
+Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos and captures in the console's memory aren't shown.
+본체가 microSD에 저장한 스크린샷 (Nintendo/Album): 사진과 앨범에 표시, 앨범에만, 또는 찾지 않음. 동영상과 본체 저장 메모리의 캡처는 표시되지 않습니다.
+
 Sep
 9월
 
@@ -494,6 +578,9 @@ The background image couldn't be opened.
 The clock at the top right.
 오른쪽 위에 표시되는 시계입니다.
 
+The download didn't match GitHub's checksum: nothing was changed.
+내려받은 파일이 GitHub의 체크섬과 맞지 않습니다: 아무것도 바꾸지 않았습니다.
+
 The favorites couldn't be saved on the card.
 즐겨찾기를 카드에 저장할 수 없습니다.
 
@@ -508,6 +595,15 @@ microSD의 photos 폴더. 없으면 KaiPhotos가 만듭니다.
 
 The language KaiPhotos is shown in. More can be added as files in the lang folder of KaiPhotos' config folder.
 KaiPhotos의 표시 언어. KaiPhotos의 config 폴더 안 lang 폴더에 파일로 더 추가할 수 있습니다.
+
+The network can't be used.
+네트워크를 사용할 수 없습니다.
+
+The new version couldn't be downloaded.
+새 버전을 내려받을 수 없었습니다.
+
+The new version couldn't be written to the card: nothing was changed.
+새 버전을 SD 카드에 쓸 수 없었습니다: 아무것도 바꾸지 않았습니다.
 
 The photos folder can't be opened
 사진 폴더를 열 수 없습니다
@@ -529,6 +625,9 @@ There are no photos to show.
 
 There isn't enough memory to show this photo.
 메모리가 부족해 이 사진을 표시할 수 없습니다.
+
+This is %s: A looks now
+현재 %s: A로 지금 확인
 
 This is the small preview kept inside it.
 사진에 들어 있는 작은 미리보기입니다.
@@ -563,14 +662,20 @@ Transition
 Turquoise
 청록색
 
+Up to date
+최신
+
+Update it in Brewstore.
+Brewstore에서 업데이트하세요.
+
 Use sdmc:/photos
 sdmc:/photos 사용
 
 Use this folder
 이 폴더 사용
 
-Version, credits and licenses.
-버전, 제작진, 라이선스.
+Version, credits and licenses, and updates.
+버전, 제작진, 라이선스, 업데이트.
 
 View
 보기
@@ -584,11 +689,14 @@ Where are your photos? KaiPhotos only reads them: it never changes, moves or del
 Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
 KaiPhotos가 사진을 찾는 곳: microSD의 이 폴더와 그 안의 폴더들. 내용은 절대 바꾸지 않습니다.
 
+Who made KaiPhotos, and the licenses of what it uses.
+KaiPhotos를 만든 사람과 사용하는 것들의 라이선스.
+
 Your photos, on the Switch 2 (kaiHEN homebrew). It only reads them.
 Switch 2(kaiHEN 홈브루)에서 보는 사진. 읽기만 합니다.
 
-Your photos, on this console. Nothing is sent anywhere.
-이 본체에서 보는 사진. 어디에도 전송하지 않습니다.
+Your photos, on this console. None of them is sent anywhere.
+이 본체에서 보는 사진. 사진은 어디에도 전송하지 않습니다.
 
 {month}  {year}
 {year}년 {m}월

@@ -155,6 +155,8 @@ typedef struct {
     int notice_count;
     uint64_t frame_ns;           // The last frame's time.
     bool keep_awake;             // A slideshow runs: main.c tells the console.
+    unsigned update_seen;        // The update status last said (app_update.c).
+    bool update_manual;          // Asked from Settings: "up to date" and failures are said.
     bool quit;
 } App;
 
@@ -253,3 +255,14 @@ void appSettingsButtons(App *app, uint64_t pressed, uint64_t now_ns);
 void appChangeSetting(App *app, int row, int delta, uint64_t now_ns);
 void appActivateSetting(App *app, int row, uint64_t now_ns);
 void appSettingValue(const App *app, int row, char *out, size_t size);
+
+// app_update.c: Settings > About's updates. Started with argv[0]; nothing
+// touches the network before the first check (netInit, in updatefetch.c).
+void appStartUpdates(App *app, const char *nro_path);
+void appStopUpdates(void);
+// Once per frame: says what a check or an install came to.
+void appUpdatesTick(App *app, uint64_t now_ns);
+// "Look for an update": looks, or installs what was found.
+void appUpdatesActivate(App *app, uint64_t now_ns);
+void appUpdatesToggle(App *app, uint64_t now_ns);
+void appUpdatesValue(const App *app, char *out, size_t size);

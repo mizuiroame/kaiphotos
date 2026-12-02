@@ -11,6 +11,7 @@
 #include "photoscan.h"
 #include "stubs.h"
 #include "thumbstore.h"
+#include "updatefetch.h"
 
 #define JOBS 96
 
@@ -162,9 +163,9 @@ bool loadTake(LoadKind kind, LoadDone *out)
 }
 
 // The scanner.
-bool photoScanStart(const char *root, const PhotoIndex *old)
+bool photoScanStart(const char *root, const char *captures, const PhotoIndex *old)
 {
-    (void)root, (void)old;
+    (void)root, (void)captures, (void)old;
     g_stub_calls++;
     if (g_scanning)
         return false;
@@ -214,3 +215,31 @@ const char *languageId(int index) { return index ? "es" : "en"; }
 const char *languageName(int index) { return index ? "Espa\xC3\xB1ol (Latinoam\xC3\xA9rica)" : "English"; }
 int languageIndex(const char *id) { return strcmp(id, "es") == 0; }
 bool languageUse(const char *id) { (void)id; return true; }
+
+// The update check: what Settings > About shows is set by the preview.
+UpdateStatus g_stub_update;
+
+void updateFetchInit(const char *nro_path)
+{
+    memset(&g_stub_update, 0, sizeof(g_stub_update));
+    g_stub_update.place = updatePlaceOf(nro_path);
+}
+
+bool updateFetchCheck(void)
+{
+    g_stub_calls++;
+    g_stub_update.state = UPDATE_CHECKING;
+    g_stub_update.serial++;
+    return true;
+}
+
+bool updateFetchInstall(void)
+{
+    g_stub_calls++;
+    g_stub_update.state = UPDATE_DOWNLOADING;
+    g_stub_update.serial++;
+    return true;
+}
+
+void updateFetchStatus(UpdateStatus *out) { *out = g_stub_update; }
+void updateFetchExit(void) {}

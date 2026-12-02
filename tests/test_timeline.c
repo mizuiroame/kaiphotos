@@ -86,7 +86,7 @@ static void testAlbums(void)
 {
     PhotoIndex index = sample();
     AlbumList list;
-    CHECK(albumListBuild(&list, &index) && list.count == 5);
+    CHECK(albumListBuild(&list, &index, true) && list.count == 5);  // No captures: no album of them.
     CHECK(strcmp(list.items[0].path, "s/a") == 0 && strcmp(list.items[0].name, "a") == 0 && list.items[0].count == 3);
     CHECK(strcmp(photoName(index.items[list.items[0].cover].path), "four.jpg") == 0);
     CHECK(list.items[4].newest == PHOTO_NO_DATE);

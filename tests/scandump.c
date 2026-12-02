@@ -10,7 +10,7 @@ int main(int argc, char **argv)
     PhotoIndex none = {0}, index;
     volatile bool cancel = false;
     volatile size_t found;
-    if (argc < 2 || !photoScanRun(argv[1], &none, &index, &cancel, &found))
+    if (argc < 2 || !photoScanRun(argv[1], NULL, &none, &index, &cancel, &found))
         return 1;
     for (size_t i = 0; i < index.count; i++) {
         const Photo *p = &index.items[i];
