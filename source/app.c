@@ -124,8 +124,10 @@ void appScan(App *app, bool asked, uint64_t now_ns)
         app->scan_asked = app->scan_asked || asked;
         return;
     }
-    bool captures = app->config.captures != CAPTURES_OFF && captureScanBeside(app->config.library);
-    app->scanning = photoScanStart(app->config.library, captures ? CAPTURE_ROOT : NULL, &app->index);
+    bool wanted = app->config.captures != CAPTURES_OFF;
+    bool captures = wanted && captureScanBeside(app->config.library);
+    app->scanning = photoScanStart(app->config.library, captures ? CAPTURE_ROOT : NULL,
+                                   wanted && app->config.captures_memory, &app->index);
     app->scan_asked = asked;
     app->scan_found = 0;
 }
@@ -201,6 +203,23 @@ static void scanMessage(App *app, bool ok, uint64_t now_ns)
     }
 }
 
+// The service didn't give the console's memory's captures: why, and that the rest is there.
+static void memoryMessage(App *app, uint64_t now_ns)
+{
+    ScanMemory report;
+    photoScanMemory(&report);
+    if (report.status == CAPS_MEM_OK)
+        return;
+    char code[16], text[NOTICE_TEXT_MAX];
+    if (report.result)
+        capsMemResultText(report.result, code, sizeof(code));
+    else
+        snprintf(code, sizeof(code), "%s", T("no memory"));
+    snprintf(text, sizeof(text), T("The captures in the console's memory couldn't be read (%s). The microSD's are shown."),
+             code);
+    appNotify(app, NOTICE_ERROR, text, now_ns);
+}
+
 static void takeScan(App *app, uint64_t now_ns)
 {
     PhotoIndex fresh;
@@ -222,6 +241,8 @@ static void takeScan(App *app, uint64_t now_ns)
     else
         photoIndexFree(&fresh);
     scanMessage(app, ok, now_ns);
+    if (ok)
+        memoryMessage(app, now_ns);
     app->scan_asked = false;
 }
 

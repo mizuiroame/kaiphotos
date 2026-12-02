@@ -103,6 +103,17 @@ static void changeCaptures(App *app, int delta, uint64_t now_ns)
         appScan(app, false, now_ns);
 }
 
+// Those in the console's memory: looked for once turned on, gone from the grids once off.
+static void changeCapturesMemory(App *app, uint64_t now_ns)
+{
+    Config *c = &app->config;
+    c->captures_memory = !c->captures_memory;
+    appViewerClose(app);
+    appRebuildGrids(app);
+    if (c->captures != CAPTURES_OFF)
+        appScan(app, false, now_ns);
+}
+
 void appChangeSetting(App *app, int row, int delta, uint64_t now_ns)
 {
     Config *c = &app->config;
@@ -125,6 +136,7 @@ void appChangeSetting(App *app, int row, int delta, uint64_t now_ns)
         break;
     case SETTING_GPS: c->show_gps = !c->show_gps; break;
     case SETTING_CAPTURES: changeCaptures(app, delta, now_ns); break;
+    case SETTING_CAPTURES_MEMORY: changeCapturesMemory(app, now_ns); break;
     case SETTING_UPDATE_AUTO: appUpdatesToggle(app, now_ns); return;  // Saved there.
     case SETTING_SHOW_SECONDS: c->show_seconds = configShowSecondsStep(c->show_seconds, delta); break;
     case SETTING_SHOW_ORDER: c->show_order = wrap(c->show_order, delta, SHOW_ORDER_COUNT); break;
@@ -193,6 +205,7 @@ void appSettingValue(const App *app, int row, char *out, size_t size)
     case SETTING_QUALITY: snprintf(out, size, "%s", settingsQualityName(c->quality)); break;
     case SETTING_GPS: snprintf(out, size, "%s", c->show_gps ? T("On") : T("Off")); break;
     case SETTING_CAPTURES: snprintf(out, size, "%s", settingsCapturesName(c->captures)); break;
+    case SETTING_CAPTURES_MEMORY: snprintf(out, size, "%s", c->captures_memory ? T("On") : T("Off")); break;
     case SETTING_UPDATE_AUTO: snprintf(out, size, "%s", c->update_check ? T("On") : T("Off")); break;
     case SETTING_UPDATE_NOW: appUpdatesValue(app, out, size); break;
     case SETTING_SHOW_SECONDS: snprintf(out, size, T("%d seconds"), c->show_seconds); break;

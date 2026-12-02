@@ -782,6 +782,7 @@ int main(int argc, char **argv)
     favoritesEmpty(&app);
     menuScenes(&app);
     captureScenes(&app);
+    memoryScenes(&app);
     viewerScenes(&app);
     showScenes(&app);
     errorScenes(&app);

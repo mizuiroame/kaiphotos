@@ -4,6 +4,7 @@
 #include <string.h>
 #include <strings.h>
 
+#include "capsmem.h"
 #include "civil.h"
 
 #define ROOT_LENGTH (sizeof(CAPTURE_ROOT) - 1)
@@ -11,6 +12,8 @@
 
 bool captureIsPath(const char *path)
 {
+    if (capsMemIsPath(path))
+        return true;  // One in the console's memory.
     return path && strncasecmp(path, CAPTURE_ROOT, ROOT_LENGTH) == 0 && path[ROOT_LENGTH] == '/' &&
            path[ROOT_LENGTH + 1] != '\0';
 }

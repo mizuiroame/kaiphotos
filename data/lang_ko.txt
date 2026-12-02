@@ -263,8 +263,8 @@ Folder
 Folders
 폴더
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa.
-글꼴: Noto Sans (SIL OFL 1.1). 그 외 zlib, curl, cJSON, libounce, Mesa.
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
+글꼴: Noto Sans (SIL OFL 1.1). 그 외 zlib, curl, cJSON, NXGallery, libounce, Mesa.
 
 GitHub couldn't be reached.
 GitHub에 연결할 수 없었습니다.
@@ -530,8 +530,8 @@ Screen
 Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
 화면: 화면 크기로 사진을 읽습니다. 최고: 더 크게 읽어 확대 시작이 선명하지만 시간과 메모리를 더 씁니다. 확대하면 어느 쪽이든 모든 세부가 보입니다.
 
-Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos and captures in the console's memory aren't shown.
-본체가 microSD에 저장한 스크린샷 (Nintendo/Album): 사진과 앨범에 표시, 앨범에만, 또는 찾지 않음. 동영상과 본체 저장 메모리의 캡처는 표시되지 않습니다.
+Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos aren't shown.
+본체가 microSD에 저장한 스크린샷 (Nintendo/Album): 사진과 앨범에 표시, 앨범에만, 또는 찾지 않음. 동영상은 표시되지 않습니다.
 
 Sep
 9월
@@ -706,3 +706,18 @@ Your photos, on this console. None of them is sent anywhere.
 
 {month} {year}
 {year}년 {m}월
+
+Captures in the console's memory
+본체 저장 메모리의 캡처
+
+Also the screenshots kept in the console's memory, read through the system's album service. Off at first: no other Kai app asks that service, and if the console stops responding it has to be restarted.
+본체 저장 메모리의 스크린샷도 시스템의 앨범 서비스로 읽습니다. 처음에는 끔: 다른 Kai 앱은 이 서비스를 쓰지 않으며, 본체가 응답하지 않으면 다시 시작해야 합니다.
+
+The captures in the console's memory couldn't be read (%s). The microSD's are shown.
+본체 저장 메모리의 캡처를 읽을 수 없습니다 (%s). microSD의 캡처를 표시합니다.
+
+no memory
+메모리 부족
+
+Console memory
+본체 저장 메모리

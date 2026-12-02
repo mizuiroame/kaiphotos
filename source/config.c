@@ -69,7 +69,7 @@ static int flagKeys(Config *c, FlagKey out[8])
 {
     const FlagKey keys[] = {
         {"clock24", &c->clock_24h},   {"show_landscape", &c->show_landscape}, {"show_gps", &c->show_gps},
-        {"update_check", &c->update_check}};
+        {"update_check", &c->update_check}, {"captures_memory", &c->captures_memory}};
     memcpy(out, keys, sizeof(keys));
     return COUNT(keys);
 }

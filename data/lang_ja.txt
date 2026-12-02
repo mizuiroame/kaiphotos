@@ -263,8 +263,8 @@ Folder
 Folders
 フォルダー
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa.
-フォント: Noto Sans (SIL OFL 1.1)。ほかに zlib、curl、cJSON、libounce、Mesa。
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
+フォント: Noto Sans (SIL OFL 1.1)。ほかに zlib、curl、cJSON、NXGallery、libounce、Mesa。
 
 GitHub couldn't be reached.
 GitHubに接続できませんでした。
@@ -530,8 +530,8 @@ Screen
 Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
 画面: 画面の大きさで読み込みます。最高: より大きく読み込み、拡大の始めが鮮明になりますが、時間とメモリを使います。拡大時はどちらでもすべての細部を表示します。
 
-Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos and captures in the console's memory aren't shown.
-本体が microSD に保存した画面写真 (Nintendo/Album): 写真とアルバムに表示、アルバムのみ、または探さない。動画と本体保存メモリーのキャプチャーは表示されません。
+Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos aren't shown.
+本体が microSD に保存した画面写真 (Nintendo/Album): 写真とアルバムに表示、アルバムのみ、または探さない。動画は表示されません。
 
 Sep
 9月
@@ -706,3 +706,18 @@ Your photos, on this console. None of them is sent anywhere.
 
 {month} {year}
 {year}年{m}月
+
+Captures in the console's memory
+本体保存メモリーのキャプチャー
+
+Also the screenshots kept in the console's memory, read through the system's album service. Off at first: no other Kai app asks that service, and if the console stops responding it has to be restarted.
+本体保存メモリーの画面写真も、システムのアルバムサービスで読み込みます。最初はオフ: ほかの Kai アプリはこのサービスを使っていません。本体が応答しなくなったら再起動が必要です。
+
+The captures in the console's memory couldn't be read (%s). The microSD's are shown.
+本体保存メモリーのキャプチャーを読み込めませんでした (%s)。microSD のものを表示します。
+
+no memory
+メモリー不足
+
+Console memory
+本体保存メモリー

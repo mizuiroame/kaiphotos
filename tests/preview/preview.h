@@ -23,3 +23,5 @@ void makeIndex(PhotoIndex *index);
 void updateScenes(App *app);
 // The console's captures: their album, and Settings > Library's choice.
 void captureScenes(App *app);
+// Those in the console's memory: Settings > Library's row, their album and details, and a failed read.
+void memoryScenes(App *app);

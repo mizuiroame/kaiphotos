@@ -263,8 +263,8 @@ Cartella
 Folders
 Cartelle
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa.
-Caratteri: Noto Sans (SIL OFL 1.1). Anche zlib, curl, cJSON, libounce e Mesa.
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
+Caratteri: Noto Sans (SIL OFL 1.1). Anche zlib, curl, cJSON, NXGallery, libounce e Mesa.
 
 GitHub couldn't be reached.
 Impossibile raggiungere GitHub.
@@ -530,8 +530,8 @@ Schermo
 Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
 Schermo: le foto si leggono alla misura dello schermo. Migliore: più grandi, per uno zoom iniziale più nitido; richiede più tempo e memoria. Con lo zoom si vede comunque ogni dettaglio.
 
-Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos and captures in the console's memory aren't shown.
-Gli screenshot che la console ha salvato sulla microSD (Nintendo/Album): in Foto e come album a sé, solo come album, o non cercati. I video e le acquisizioni nella memoria della console non vengono mostrati.
+Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos aren't shown.
+Gli screenshot che la console ha salvato sulla microSD (Nintendo/Album): in Foto e come album a sé, solo come album, o non cercati. I video non vengono mostrati.
 
 Sep
 set
@@ -706,3 +706,18 @@ Le tue foto, su questa console. Nessuna viene inviata altrove.
 
 {month} {year}
 {month} {year}
+
+Captures in the console's memory
+Acquisizioni nella memoria della console
+
+Also the screenshots kept in the console's memory, read through the system's album service. Off at first: no other Kai app asks that service, and if the console stops responding it has to be restarted.
+Anche gli screenshot conservati nella memoria della console, letti tramite il servizio album del sistema. Spento all'inizio: nessun'altra app Kai usa quel servizio, e se la console smette di rispondere va riavviata.
+
+The captures in the console's memory couldn't be read (%s). The microSD's are shown.
+Non è stato possibile leggere le acquisizioni nella memoria della console (%s). Vengono mostrate quelle della microSD.
+
+no memory
+memoria insufficiente
+
+Console memory
+Memoria della console

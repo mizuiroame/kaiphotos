@@ -45,7 +45,8 @@ int main(int argc, char **argv)
         return fail("no settings.txt in the app's folder", folder);
     Config config;
     configLoad(&config, local);
-    printf("library: %s  language: %s\n", config.library, config.language);
+    printf("library: %s  language: %s  captures: %d  in the console's memory: %s\n", config.library,
+           config.language[0] ? config.language : "en", config.captures, config.captures_memory ? "on" : "off");
     if (!inCopy(argv[1], config.library, local, sizeof(local)))
         return fail("the library isn't in the copy", config.library);
     PhotoIndex none = {0}, index;

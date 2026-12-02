@@ -3,7 +3,9 @@
 #include <string.h>
 
 #include "buttons.h"
+#include "capsmem.h"
 #include "capture.h"
+#include "photoscan.h"
 #include "civil.h"
 #include "preview.h"
 #include "settings.h"
@@ -162,5 +164,86 @@ void captureScenes(App *app)
     expect(app->config.captures == CAPTURES_EVERYWHERE && g_stub_calls > calls, "on again: looked for");
     scanAgain(app, false);
     expect(app->index.count == before, "the library as it was");
+    appSetView(app, VIEW_PHOTOS);
+}
+
+// --- The captures in the console's memory ---
+
+#define MEMORY 3
+
+// Ids as the album service lists them: December 2026, in the console's memory.
+static void addMemory(PhotoIndex *index)
+{
+    for (int i = 0; i < MEMORY; i++) {
+        CapsMemEntry e = {.size = 520000 + i * 311};
+        e.id[0] = 0x34, e.id[7] = 0x01;
+        e.id[8] = 2026 & 0xFF, e.id[9] = 2026 >> 8, e.id[10] = 12, e.id[11] = 1, e.id[12] = 20, e.id[13] = 10 + i;
+        char path[PHOTO_PATH_MAX];
+        capsMemPath(&e, path, sizeof(path));
+        Civil c = {2026, 12, 1, 20, 10 + i, 0};
+        Photo p = {.path = path, .size = (int64_t)e.size, .taken = civilSeconds(&c), .w = 1920, .h = 1080,
+                   .orientation = 1, .type = IMG_JPEG, .date_source = DATE_NAME};
+        photoIndexAdd(index, &p);
+    }
+    photoIndexSort(index);
+}
+
+// Settings > Library, on the memory's row.
+static void memoryRow(App *app)
+{
+    appOpenSettings(app);
+    app->settings_cursor = SETTING_OPEN_LIBRARY;
+    press(app, HidNpadButton_A);
+    app->settings_cursor = SETTING_CAPTURES_MEMORY;
+}
+
+static void memoryViewer(App *app)
+{
+    appSetView(app, VIEW_ALBUMS);
+    appGrid(app)->cursor = 0;
+    press(app, HidNpadButton_A);
+    expect(app->album_open && appGrid(app)->list.count == CAPTURES + MEMORY, "the memory's join the Captures album");
+    appGrid(app)->cursor = 0;
+    press(app, HidNpadButton_A);
+    long photo = appViewerPhoto(app);
+    expect(photo >= 0 && capsMemIsPath(app->index.items[photo].path), "the newest is one in the memory");
+    press(app, HidNpadButton_X);
+    render("photo_info_memory", app);
+    press(app, HidNpadButton_B);
+    press(app, HidNpadButton_B);
+    expect(tap(app, HIT_BACK, 0) && !app->album_open, "back out of the album");
+}
+
+void memoryScenes(App *app)
+{
+    expect(!app->config.captures_memory, "off at first");
+    memoryRow(app);
+    render("settings_captures_memory", app);
+    int calls = g_stub_calls;
+    press(app, HidNpadButton_Right);
+    expect(app->config.captures_memory && g_stub_calls > calls, "right turns it on, and looks");
+    expect(tap(app, HIT_SETTING, SETTING_CAPTURES_MEMORY) && !app->config.captures_memory, "a tap turns it off");
+    press(app, HidNpadButton_A);
+    expect(app->config.captures_memory, "A turns it on again");
+    press(app, HidNpadButton_Plus);
+
+    makeIndex(&g_stub_scan);
+    addCaptures(&g_stub_scan);
+    addMemory(&g_stub_scan);
+    g_stub_scan_ready = g_stub_scan_ok = true;
+    appScan(app, false, g_now);
+    settle(app);
+    memoryViewer(app);
+
+    g_stub_memory = (ScanMemory){.status = CAPS_MEM_OPEN_FAILED, .result = 0x2CE};
+    scanAgain(app, true);
+    render("notice_memory_failed", app);
+    g_stub_memory = (ScanMemory){0};
+
+    memoryRow(app);
+    press(app, HidNpadButton_Left);
+    expect(!app->config.captures_memory, "left turns it off");
+    press(app, HidNpadButton_Plus);
+    scanAgain(app, false);
     appSetView(app, VIEW_PHOTOS);
 }

@@ -30,7 +30,10 @@ The photos in these pictures are drawn by a program, not real ones.
 - **The console's captures**: the screenshots the console saved on the microSD
   (`Nintendo/Album`) are an album of their own, **Captures**, and are in the timeline
   by the date in their names. Settings > Library > Console captures shows them
-  there, only in their album, or not at all.
+  there, only in their album, or not at all. **Captures in the console's memory**
+  join them if you turn that row on (off at first): they are read through the
+  system's album service, the way NXGallery's Switch 2 build reads them, and a
+  capture both in the memory and on the card shows once.
 - **Zoom to every pixel**: the part on the screen is read again at full detail.
 - **A slideshow**, in order or shuffled, with a fade, and only wide photos if you like.
 - **The photo's details**: camera, exposure and size. Where it was taken stays hidden
@@ -46,9 +49,6 @@ The photos in these pictures are drawn by a program, not real ones.
 - **Photos on the microSD card only**: no network folders, WebDAV or photo servers.
 - **No videos**, and the pictures of an animation don't move. The console's video
   captures (`.mp4`) are not listed anywhere.
-- **Only the captures on the microSD card**: captures kept in the console's own
-  memory aren't shown. KaiPhotos reads the files on the card and asks no system
-  service for them.
 - **No HEIC or AVIF**: they are listed, with a message. Many iPhone photos are HEIC.
 - **No editing, copying or deleting**, on purpose.
 - Colors are shown as sRGB: color profiles (Display P3, Adobe RGB) and HDR are ignored.

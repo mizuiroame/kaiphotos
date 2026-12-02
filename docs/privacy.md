@@ -9,7 +9,11 @@
   GitHub sees the request like any web request (your address, the time). The
   network is started only for this, and not at all while the check is off.
 - **The console's captures** are read from `sdmc:/Nintendo/Album` on the card, as
-  files, like your photos. No capture service of the console is asked.
+  files, like your photos. Those in the console's memory are read only if Settings >
+  Library > Captures in the console's memory is on (off at first), through the
+  system's album service (`caps:a`), which is opened the first time they're read and
+  only asked to list and read screenshots. Their thumbnails are kept on the card like
+  any photo's (below), so they are **copies outside the console's memory**.
 - **Photos are only read.** KaiPhotos writes in its own folder (`config`, next to the
   NRO) and nowhere else, except for making `sdmc:/photos` if you choose it on the
   first run and it isn't there.

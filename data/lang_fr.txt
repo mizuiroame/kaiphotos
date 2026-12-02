@@ -263,8 +263,8 @@ Dossier
 Folders
 Dossiers
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa.
-Polices : Noto Sans (SIL OFL 1.1). Aussi zlib, curl, cJSON, libounce et Mesa.
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
+Polices : Noto Sans (SIL OFL 1.1). Aussi zlib, curl, cJSON, NXGallery, libounce et Mesa.
 
 GitHub couldn't be reached.
 Impossible de joindre GitHub.
@@ -530,8 +530,8 @@ Screen
 Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
 Écran : les photos sont lues à la taille de l'écran. La meilleure : plus grandes, pour un début de zoom plus net ; plus long et plus de mémoire. En zoom, tout le détail s'affiche dans les deux cas.
 
-Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos and captures in the console's memory aren't shown.
-Les captures d'écran que la console a enregistrées sur la microSD (Nintendo/Album) : dans Photos et comme leur propre album, seulement comme album, ou pas cherchées. Les vidéos et les captures de la mémoire de la console ne sont pas montrées.
+Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos aren't shown.
+Les captures d'écran que la console a enregistrées sur la microSD (Nintendo/Album) : dans Photos et comme leur propre album, seulement comme album, ou pas cherchées. Les vidéos ne sont pas montrées.
 
 Sep
 sept.
@@ -706,3 +706,18 @@ Vos photos, sur cette console. Aucune n'est envoyée nulle part.
 
 {month} {year}
 {month} {year}
+
+Captures in the console's memory
+Captures de la mémoire de la console
+
+Also the screenshots kept in the console's memory, read through the system's album service. Off at first: no other Kai app asks that service, and if the console stops responding it has to be restarted.
+Aussi les captures d'écran gardées dans la mémoire de la console, lues par le service d'album du système. Désactivé au départ : aucune autre app Kai n'utilise ce service, et si la console ne répond plus, il faut la redémarrer.
+
+The captures in the console's memory couldn't be read (%s). The microSD's are shown.
+Les captures de la mémoire de la console n'ont pas pu être lues (%s). Celles de la microSD sont montrées.
+
+no memory
+mémoire insuffisante
+
+Console memory
+Mémoire de la console

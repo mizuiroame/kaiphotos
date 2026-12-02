@@ -5,6 +5,8 @@
 #include <string.h>
 #include <sys/stat.h>
 
+#include "capsmem.h"
+
 #define PATH_LEN 768
 
 // The open file's size, left at its start; -1 if it can't be told.
@@ -28,9 +30,37 @@ static uint8_t *readBytes(FILE *f, size_t n, FileError *error)
     return data;
 }
 
+// A capture in the console's memory, through the album service (capsmem.h).
+static uint8_t *memoryRead(const char *path, size_t max, size_t *size, FileError *error)
+{
+    CapsMemEntry entry;
+    uint64_t total;
+    uint32_t result;
+    if (!capsMemParse(path, &entry)) {
+        *error = FILE_MISSING;
+        return NULL;
+    }
+    if (entry.size > max) {
+        *error = FILE_TOO_BIG;
+        return NULL;
+    }
+    uint8_t *data = capsMemRead(path, max, size, &total, &result);
+    if (data && total > max) {
+        free(data);
+        data = NULL;
+        *size = 0;
+        *error = FILE_TOO_BIG;
+        return NULL;
+    }
+    *error = data ? FILE_OK : FILE_READ_FAILED;
+    return data;
+}
+
 uint8_t *fileRead(const char *path, size_t max, size_t *size, FileError *error)
 {
     *size = 0;
+    if (capsMemIsPath(path))
+        return memoryRead(path, max, size, error);
     FILE *f = fopen(path, "rb");
     if (!f) {
         *error = FILE_MISSING;
@@ -54,6 +84,10 @@ uint8_t *fileReadStart(const char *path, size_t max, size_t *size, uint64_t *tot
 {
     *size = 0;
     *total = 0;
+    if (capsMemIsPath(path)) {
+        uint32_t result;
+        return capsMemRead(path, max, size, total, &result);
+    }
     FILE *f = fopen(path, "rb");
     if (!f)
         return NULL;

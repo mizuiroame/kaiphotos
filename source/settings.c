@@ -10,7 +10,7 @@
 
 static const char *const ROW_LABELS[SETTING_COUNT] = {
     N_("Library"), N_("Slideshow"), N_("Display"), N_("About"),
-    N_("Photos folder"), N_("Console captures"), N_("Look for photos again"), N_("Thumbnails kept, at most"),
+    N_("Photos folder"), N_("Console captures"), N_("Captures in the console's memory"), N_("Look for photos again"), N_("Thumbnails kept, at most"),
     N_("Clear the thumbnails"),
     N_("Time for each photo"), N_("Order of the slideshow"), N_("Transition"), N_("Only wide photos"),
     N_("Language"), N_("Accent color"), N_("Background"), N_("Background blur"), N_("Clock"), N_("Photo quality"),
@@ -19,7 +19,7 @@ static const char *const ROW_LABELS[SETTING_COUNT] = {
 // Each page's rows, ended by SETTING_COUNT.
 static const SettingRow PAGE_ROWS[SETTINGS_PAGE_COUNT][SETTINGS_PAGE_MAX_ROWS] = {
     {SETTING_OPEN_LIBRARY, SETTING_OPEN_SHOW, SETTING_OPEN_DISPLAY, SETTING_ABOUT, SETTING_COUNT},
-    {SETTING_FOLDER, SETTING_CAPTURES, SETTING_RESCAN, SETTING_CACHE_LIMIT, SETTING_CACHE_CLEAR, SETTING_COUNT},
+    {SETTING_FOLDER, SETTING_CAPTURES, SETTING_CAPTURES_MEMORY, SETTING_RESCAN, SETTING_CACHE_LIMIT, SETTING_CACHE_CLEAR, SETTING_COUNT},
     {SETTING_SHOW_SECONDS, SETTING_SHOW_ORDER, SETTING_SHOW_TRANSITION, SETTING_SHOW_LANDSCAPE, SETTING_COUNT},
     {SETTING_LANGUAGE, SETTING_ACCENT, SETTING_BACKGROUND, SETTING_BLUR, SETTING_CLOCK, SETTING_QUALITY, SETTING_GPS,
      SETTING_COUNT},
@@ -78,7 +78,9 @@ const char *settingsRowHelp(SettingRow row)
         N_("Version, credits and licenses, and updates."),
         N_("Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed."),
         N_("Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only "
-           "as the album, or not looked for. Videos and captures in the console's memory aren't shown."),
+           "as the album, or not looked for. Videos aren't shown."),
+        N_("Also the screenshots kept in the console's memory, read through the system's album service. Off at "
+           "first: no other Kai app asks that service, and if the console stops responding it has to be restarted."),
         N_("Looks for new, changed and removed photos. Photos already known aren't read again."),
         N_("Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over "
            "this, the ones used least go."),
@@ -107,7 +109,8 @@ const char *settingsRowHelp(SettingRow row)
 
 bool settingsRowEditable(SettingRow row)
 {
-    return row == SETTING_CACHE_LIMIT || row == SETTING_CAPTURES || row == SETTING_UPDATE_AUTO ||
+    return row == SETTING_CACHE_LIMIT || row == SETTING_CAPTURES || row == SETTING_CAPTURES_MEMORY ||
+           row == SETTING_UPDATE_AUTO ||
            (row >= SETTING_SHOW_SECONDS && row <= SETTING_GPS);
 }
 

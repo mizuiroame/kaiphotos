@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "capsmem.h"
 #include "datetext.h"
 #include "gfx_tiles.h"
 #include "lang.h"
@@ -138,12 +139,13 @@ static void drawTurnIcon(float cx, float cy)
 // The date, or the name for a photo without one; and its place among the rest.
 static void drawTitle(const App *app, const Photo *p, int x, int max_w)
 {
-    char title[128], small[PHOTO_PATH_MAX + 64];
+    char title[128], small[PHOTO_PATH_MAX + 64], shown[32];
+    const char *name = capsMemShownName(p->path, shown, sizeof(shown)) ? shown : photoName(p->path);
     dateDay(title, sizeof(title), p->taken);
     if (p->date_source == DATE_NONE)
-        snprintf(title, sizeof(title), "%s", photoName(p->path));
+        snprintf(title, sizeof(title), "%s", name);
     snprintf(small, sizeof(small), "%d / %d  \xC2\xB7  %s", (int)app->viewer.at + 1,
-             (int)app->viewer.from->list.count, photoName(p->path));
+             (int)app->viewer.from->list.count, name);
     fontDrawClipped(FONT_BOLD, 21, x, 10, max_w, title, COLOR_TEXT);
     fontDrawClipped(FONT_REGULAR, 16, x, 37, max_w, small, COLOR_DIM);
 }

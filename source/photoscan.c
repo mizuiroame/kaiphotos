@@ -174,11 +174,58 @@ static void dropTwins(PhotoIndex *index)
     index->count = kept;
 }
 
-bool photoScanRun(const char *root, const char *captures, const PhotoIndex *old, PhotoIndex *out,
-                  const volatile bool *cancel, volatile size_t *found)
+// The 16 digits of the microSD's captures' names (wherever they were found:
+// in the Album, or copied into the library), sorted, to leave out the
+// console's memory's copies of them. NULL if out of memory.
+static char (*sdStamps(const PhotoIndex *index, size_t *count))[CAPS_MEM_STAMP]
+{
+    char(*stamps)[CAPS_MEM_STAMP] = malloc((index->count + 1) * sizeof(*stamps));
+    int64_t unused;
+    *count = 0;
+    for (size_t i = 0; stamps && i < index->count; i++) {
+        const char *name = photoName(index->items[i].path);
+        if (!capsMemIsPath(index->items[i].path) && captureDateFromName(name, &unused)) {
+            memcpy(stamps[*count], name, CAPS_MEM_STAMP - 1);
+            stamps[(*count)++][CAPS_MEM_STAMP - 1] = '\0';
+        }
+    }
+    if (stamps)
+        qsort(stamps, *count, sizeof(*stamps), (int (*)(const void *, const void *))strcmp);
+    return stamps;
+}
+
+// Those listed in the console's memory, after the microSD's captures.
+static void scanMemory(Scan *s, ScanMemory *report)
+{
+    CapsMemEntry *list;
+    size_t count, known;
+    report->status = capsMemList(&list, &count, &report->result);
+    report->listed = count;
+    char(*stamps)[CAPS_MEM_STAMP] = report->status == CAPS_MEM_OK ? sdStamps(s->out, &known) : NULL;
+    char *path = malloc(PHOTO_PATH_MAX);
+    for (size_t i = 0; stamps && path && i < count && !__atomic_load_n(s->cancel, __ATOMIC_RELAXED); i++) {
+        char stamp[CAPS_MEM_STAMP];
+        capsMemStamp(&list[i], stamp);
+        if (bsearch(stamp, stamps, known, sizeof(*stamps), (int (*)(const void *, const void *))strcmp) ||
+            !capsMemPath(&list[i], path, PHOTO_PATH_MAX))
+            continue;
+        struct stat st = {.st_size = (off_t)list[i].size};
+        addPhoto(s, path, &st);
+        report->added++;
+    }
+    free(path);
+    free(stamps);
+    free(list);
+}
+
+bool photoScanRunWith(const char *root, const char *captures, bool memory, const PhotoIndex *old, PhotoIndex *out,
+                      const volatile bool *cancel, volatile size_t *found, ScanMemory *report)
 {
     char folder[PHOTO_PATH_MAX];
     size_t n = strlen(root);
+    ScanMemory unused;
+    report = report ? report : &unused;
+    memset(report, 0, sizeof(*report));
     memset(out, 0, sizeof(*out));
     __atomic_store_n(found, (size_t)0, __ATOMIC_RELAXED);
     if (!n || n >= sizeof(folder))
@@ -193,6 +240,10 @@ bool photoScanRun(const char *root, const char *captures, const PhotoIndex *old,
         Scan beside = {old, out, cancel, found, captures, false, true};
         scanFolder(&beside, captures, 0);
     }
+    if (ok && memory) {
+        Scan inside = {old, out, cancel, found, CAPS_MEM_ROOT, false, true};
+        scanMemory(&inside, report);
+    }
     photoIndexSort(out);
     dropTwins(out);
     if (!ok || __atomic_load_n(cancel, __ATOMIC_RELAXED)) {
@@ -200,6 +251,12 @@ bool photoScanRun(const char *root, const char *captures, const PhotoIndex *old,
         return false;
     }
     return true;
+}
+
+bool photoScanRun(const char *root, const char *captures, const PhotoIndex *old, PhotoIndex *out,
+                  const volatile bool *cancel, volatile size_t *found)
+{
+    return photoScanRunWith(root, captures, false, old, out, cancel, found, NULL);
 }
 
 // --- The thread ---
@@ -210,6 +267,8 @@ static struct {
     volatile bool done, cancel;
     volatile size_t found;
     char root[PHOTO_PATH_MAX], captures[PHOTO_PATH_MAX];
+    bool memory;
+    ScanMemory report, last_report;
     PhotoIndex old, out;
     bool ok;
 } g_scan;
@@ -217,7 +276,8 @@ static struct {
 static void scanThread(void *unused)
 {
     (void)unused;
-    g_scan.ok = photoScanRun(g_scan.root, g_scan.captures, &g_scan.old, &g_scan.out, &g_scan.cancel, &g_scan.found);
+    g_scan.ok = photoScanRunWith(g_scan.root, g_scan.captures, g_scan.memory, &g_scan.old, &g_scan.out, &g_scan.cancel,
+                                 &g_scan.found, &g_scan.report);
     __atomic_store_n(&g_scan.done, true, __ATOMIC_RELEASE);
 }
 
@@ -230,12 +290,15 @@ static bool copyIndex(const PhotoIndex *from, PhotoIndex *to)
     return true;
 }
 
-bool photoScanStart(const char *root, const char *captures, const PhotoIndex *old)
+bool photoScanStart(const char *root, const char *captures, bool memory, const PhotoIndex *old)
 {
     size_t room = sizeof(g_scan.root);
     if (g_scan.started || strlen(root) >= room || (captures && strlen(captures) >= room))
         return false;
+    ScanMemory last = g_scan.last_report;
     memset(&g_scan, 0, sizeof(g_scan));
+    g_scan.last_report = last;
+    g_scan.memory = memory;
     snprintf(g_scan.root, sizeof(g_scan.root), "%s", root);
     snprintf(g_scan.captures, sizeof(g_scan.captures), "%s", captures ? captures : "");
     if (strcmp(old->root, root) == 0 && !copyIndex(old, &g_scan.old))
@@ -262,8 +325,14 @@ bool photoScanTake(PhotoIndex *out, bool *ok)
     photoIndexFree(&g_scan.old);
     *out = g_scan.out;
     *ok = g_scan.ok;
+    g_scan.last_report = g_scan.report;
     memset(&g_scan.out, 0, sizeof(g_scan.out));
     return true;
+}
+
+void photoScanMemory(ScanMemory *out)
+{
+    *out = g_scan.last_report;
 }
 
 void photoScanStop(void)

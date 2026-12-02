@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "capsmem.h"
 #include "civil.h"
 #include "datetext.h"
 #include "lang.h"
@@ -121,9 +122,14 @@ void uiDrawInfo(const App *app, const Photo *p, const Shot *shot)
     gfxLine((float)cross - 8, Y + 42, (float)cross + 8, Y + 26, 3.0f, COLOR_DIM);
     uiHitAdd(cross - 30, Y, 66, 62, HIT_PHOTO_INFO, 0);
     dateRow(&c, app, p);
-    row(&c, T("Name"), photoName(p->path), 2);
-    photoFolder(p->path, folder, sizeof(folder));
-    row(&c, T("Folder"), folder, 2);
+    if (capsMemShownName(p->path, text, sizeof(text))) {  // In the console's memory: no folder of its own.
+        row(&c, T("Name"), text, 2);
+        row(&c, T("Folder"), T("Console memory"), 2);
+    } else {
+        row(&c, T("Name"), photoName(p->path), 2);
+        photoFolder(p->path, folder, sizeof(folder));
+        row(&c, T("Folder"), folder, 2);
+    }
     sizeRow(&c, p);
     if (shot && shot->loaded && shot->error == IMG_OK) {
         snprintf(text, sizeof(text), T("%d ms"), (int)shot->ms);

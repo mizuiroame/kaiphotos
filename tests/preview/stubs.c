@@ -163,9 +163,16 @@ bool loadTake(LoadKind kind, LoadDone *out)
 }
 
 // The scanner.
-bool photoScanStart(const char *root, const char *captures, const PhotoIndex *old)
+ScanMemory g_stub_memory;  // What the album service "said" in the last scan.
+
+void photoScanMemory(ScanMemory *out)
 {
-    (void)root, (void)captures, (void)old;
+    *out = g_stub_memory;
+}
+
+bool photoScanStart(const char *root, const char *captures, bool memory, const PhotoIndex *old)
+{
+    (void)root, (void)captures, (void)memory, (void)old;
     g_stub_calls++;
     if (g_scanning)
         return false;

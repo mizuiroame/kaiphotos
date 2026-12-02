@@ -12,7 +12,7 @@ UI_SRC  := ui_brand.c gfx.c gfx_tiles.c font.c ui.c ui_grid.c ui_photo.c ui_info
            ui_buttons.c ui_hit.c ui_notice.c util.c app.c app_grid.c app_viewer.c app_viewerinput.c app_menu.c \
            app_settings.c config.c settings.c theme.c background.c lang.c notice.c kinetic.c touch.c datetext.c civil.c \
            orient.c exif.c imgprobe.c imgscale.c imgdecode.c imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c fileio.c \
-           favorites.c photoindex.c timeline.c album.c gridlayout.c viewer.c slideshow.c thumbs.c capture.c \
+           favorites.c photoindex.c timeline.c album.c gridlayout.c viewer.c slideshow.c thumbs.c capture.c capsmem.c \
            update.c app_update.c
 EMBED   := about_icon_png brand_seal_png brand_word_png font_regular_ttf font_bold_ttf
 

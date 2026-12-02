@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "app.h"
+#include "capsmem.h"
 #include "capture.h"
 
 #define SCROLL_EASE_PER_S 16.0f
@@ -25,16 +26,24 @@ int appGridHeight(const App *app)
     return GRID_BOTTOM - appGridTop(app);
 }
 
+// Those in the console's memory only while Settings asks for them (the index can still have them).
+static bool memoryShown(const Photo *p, const App *a)
+{
+    return a->config.captures_memory || !capsMemIsPath(p->path);
+}
+
 static bool isFavorite(const Photo *p, const void *app)
 {
     const App *a = app;
-    return favoritesHas(&a->favorites, p->path) && (a->config.captures != CAPTURES_OFF || !captureIsPath(p->path));
+    return favoritesHas(&a->favorites, p->path) && (a->config.captures != CAPTURES_OFF || !captureIsPath(p->path)) &&
+           memoryShown(p, a);
 }
 
 // Photos: the console's captures too, if Settings says so.
 static bool inPhotos(const Photo *p, const void *app)
 {
-    return ((const App *)app)->config.captures == CAPTURES_EVERYWHERE || !captureIsPath(p->path);
+    const App *a = app;
+    return (a->config.captures == CAPTURES_EVERYWHERE || !captureIsPath(p->path)) && memoryShown(p, a);
 }
 
 // The photos' sections as the grid takes them, after specs[*n].

@@ -27,6 +27,10 @@ KaiPhotos is released under the [MIT License](../LICENSE). Copyright (c) 2026 Mi
 Parts of it come from KaiRadio, KaiVideo and KaiPlayer, also MIT, by the same author.
 The update check is KaiRadio's, with a rule of KaiCards' (by the same author, who
 licenses that part here under the MIT License too).
+Reading the captures in the console's memory (`source/capsmem.c`, `source/capsmem_switch.c`)
+follows [NXGallery](https://github.com/wowilookgood/NXGallery)'s Switch 2 build
+(2.0.0-switch2-1, by wowilookgood, on Jonathan Verbeek's NXGallery):
+[MIT](../third_party/NXGallery-LICENSE.txt), Copyright (c) 2020-2022 Jonathan Verbeek.
 
 In `third_party/` and `data/`:
 

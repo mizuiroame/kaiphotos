@@ -31,6 +31,7 @@ typedef struct {
     bool show_gps;              // The info panel says where a photo was taken.
     int cache_mb;               // The thumbnails' limit; 0 keeps none.
     int captures;               // CaptureShow (capture.h): where the console's captures show.
+    bool captures_memory;       // Also those in the console's memory (capsmem.h); off by default.
     bool update_check;          // Look for a new version once a day.
     int64_t update_checked;     // When it last looked (seconds since 1970), 0 never.
     char update_tag[32];        // The newer version it found ("v0.2.0"), "" none.

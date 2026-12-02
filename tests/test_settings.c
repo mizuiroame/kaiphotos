@@ -28,12 +28,13 @@ static void testConfig(void)
     configLoad(&c, FOLDER);
     CHECK(c.clock_24h && c.cache_mb == 512 && c.show_seconds == 5 && !c.library[0] && !c.show_gps);
     CHECK(c.update_check && c.update_checked == 0 && !c.update_tag[0] && c.captures == CAPTURES_EVERYWHERE);
+    CHECK(!c.captures_memory);  // The console's memory: off until tried on the console.
     snprintf(c.library, sizeof(c.library), "sdmc:/photos/my trip = 2");
     c.accent = 3, c.order = 1, c.group = 2, c.grid_size = 0, c.show_seconds = 30, c.show_order = 1, c.show_transition = 1;
     c.show_landscape = c.show_gps = true, c.clock_24h = false, c.quality = 1, c.cache_mb = 1024;
     snprintf(c.language, sizeof(c.language), "es");
     snprintf(c.background, sizeof(c.background), "sea.jpg");
-    c.captures = CAPTURES_OFF, c.update_check = false, c.update_checked = 1795365403;
+    c.captures = CAPTURES_OFF, c.captures_memory = true, c.update_check = false, c.update_checked = 1795365403;
     snprintf(c.update_tag, sizeof(c.update_tag), "v0.3.0");
     CHECK(configSave(&c, FOLDER));
     configLoad(&d, FOLDER);
@@ -82,6 +83,8 @@ static void testPages(void)
     CHECK(settingsRowLabel(SETTING_COUNT)[0] == '\0' && settingsRowHelp((SettingRow)-1)[0] == '\0');
     CHECK(settingsOrderName(99)[0] && settingsGroupName(1)[0] && settingsGridName(-1)[0] && settingsShowOrderName(1)[0] &&
           settingsTransitionName(0)[0] && settingsQualityName(1)[0] && settingsCapturesName(9)[0]);
+    CHECK(settingsPageRows(SETTINGS_PAGE_LIBRARY, rows) > 2 && rows[1] == SETTING_CAPTURES &&
+          rows[2] == SETTING_CAPTURES_MEMORY && settingsRowEditable(SETTING_CAPTURES_MEMORY));
     CHECK(settingsRowEditable(SETTING_CAPTURES) && settingsRowEditable(SETTING_UPDATE_AUTO) &&
           !settingsRowEditable(SETTING_UPDATE_NOW) && !settingsRowEditable(SETTING_CREDITS));
     CHECK(themeAccentColor(-1) == themeAccentColor(0) && themeAccentName(99)[0]);

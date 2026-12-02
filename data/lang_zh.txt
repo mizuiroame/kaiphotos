@@ -263,8 +263,8 @@ Folder
 Folders
 文件夹
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa.
-字体：Noto Sans (SIL OFL 1.1)。另有 zlib、curl、cJSON、libounce 和 Mesa。
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
+字体：Noto Sans (SIL OFL 1.1)。另有 zlib、curl、cJSON、NXGallery、libounce 和 Mesa。
 
 GitHub couldn't be reached.
 无法连接到 GitHub。
@@ -530,8 +530,8 @@ Screen
 Screen: photos are read at the screen's size. Best: bigger, for a sharper start of a zoom; it takes longer and more memory. Zoomed in, photos show all their detail either way.
 屏幕：按屏幕大小读取照片。最佳：读取更大，开始缩放时更清晰，但更耗时、耗内存。放大后两者都会显示全部细节。
 
-Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos and captures in the console's memory aren't shown.
-主机保存在 microSD 上的截图 (Nintendo/Album)：显示在照片和单独的相册中、仅在相册中，或不查找。不显示视频和主机内存中的截图。
+Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos aren't shown.
+主机保存在 microSD 上的截图 (Nintendo/Album)：显示在照片和单独的相册中、仅在相册中，或不查找。不显示视频。
 
 Sep
 9月
@@ -706,3 +706,18 @@ Your photos, on this console. None of them is sent anywhere.
 
 {month} {year}
 {year}年{m}月
+
+Captures in the console's memory
+主机内存中的截图
+
+Also the screenshots kept in the console's memory, read through the system's album service. Off at first: no other Kai app asks that service, and if the console stops responding it has to be restarted.
+也显示保存在主机内存中的截图，通过系统的相册服务读取。默认关闭：其他 Kai 应用都不使用该服务；如果主机停止响应，需要重新启动。
+
+The captures in the console's memory couldn't be read (%s). The microSD's are shown.
+无法读取主机内存中的截图 (%s)。显示 microSD 上的截图。
+
+no memory
+内存不足
+
+Console memory
+主机内存

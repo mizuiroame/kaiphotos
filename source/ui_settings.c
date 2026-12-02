@@ -89,7 +89,7 @@ void uiDrawAbout(void)
         N_("Only the update check goes out: GitHub is asked for the latest version, at most daily."),
         N_("Pictures: libjpeg-turbo (IJG and BSD), libpng, libwebp (BSD), stb."),
         N_("This software is based in part on the work of the Independent JPEG Group."),
-        N_("Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, libounce and Mesa."),
+        N_("Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa."),
         "",
         N_("KaiPhotos is open source under the MIT License. Copyright (c) 2026 Mizuiro."),
         N_("Show only photos you have the right to show. No warranty."),

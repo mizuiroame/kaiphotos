@@ -8,6 +8,7 @@
 #include "app.h"
 #include "approot.h"
 #include "background.h"
+#include "capsmem.h"
 #include "buttons.h"
 #include "font.h"
 #include "gfx.h"
@@ -150,6 +151,7 @@ int main(int argc, char **argv)
     appStopUpdates();  // Its download cancelled, its thread joined.
     appFree(&app);
     loadExit();
+    capsMemClose();  // The album service, if the captures in the console's memory were read.
     sysinfoExit();
     fontExit();
     gfxExit();
