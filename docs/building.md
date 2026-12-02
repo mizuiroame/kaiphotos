@@ -13,6 +13,8 @@ The NRO:
 
 The link map (build/KaiPhotos.map) must take libjpeg, libpng16 and libwebp from
 `portlibs/switch2`, not from `portlibs/switch` (old versions with known bugs).
+libcurl (the update check) is devkitPro's, as in KaiRadio; cJSON is built from
+`third_party/`.
 
 Tests (ASan on the decoders too needs `--security-opt seccomp=unconfined`, as they run
 without address randomization):
@@ -21,6 +23,7 @@ without address randomization):
     make -C tests coverage             # the same, with line coverage per file
     make -C tests fuzz FUZZ_N=1000000 FUZZ_FORMAT=jpeg FUZZ_SEED=7
     make -C tests/preview              # screens, touch targets and flows, in every language
+    make -C tests/preview CJK_JA=... CJK_KO=... CJK_ZH=...   # with fonts for Japanese, Korean, Chinese
     make -C tests/preview english      # only in English
     make -C tests/preview shots        # the pictures of docs/screenshots (build/shots)
     make -C tests speed SPEED_FILES="a.jpg b.png"

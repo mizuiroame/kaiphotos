@@ -2,8 +2,10 @@
 
 An **open-source homebrew photo viewer** for **Switch 2** running
 [kaiHEN](https://github.com/ouncebrew/kaihen). Copy your photos to the microSD
-card and KaiPhotos shows them by date, album and folder. It only reads: no photo
-is ever changed, moved or deleted, and nothing leaves the console.
+card and KaiPhotos shows them by date, album and folder, with the console's own
+screenshots too. It only reads: no photo is ever changed, moved or deleted, and no
+photo leaves the console. The only thing it sends is a daily question to GitHub
+for its latest version, which you can turn off.
 
 | Photos | Albums | Folders |
 |--------|--------|---------|
@@ -25,6 +27,10 @@ The photos in these pictures are drawn by a program, not real ones.
   [Formats and limits](docs/formats.md)
 - **A timeline** by month or day, with the years at the side to jump to.
 - **Albums** (the folders that have photos), **favorites** of its own, and folders.
+- **The console's captures**: the screenshots the console saved on the microSD
+  (`Nintendo/Album`) are an album of their own, **Captures**, and are in the timeline
+  by the date in their names. Settings > Library > Console captures shows them
+  there, only in their album, or not at all.
 - **Zoom to every pixel**: the part on the screen is read again at full detail.
 - **A slideshow**, in order or shuffled, with a fade, and only wide photos if you like.
 - **The photo's details**: camera, exposure and size. Where it was taken stays hidden
@@ -32,15 +38,20 @@ The photos in these pictures are drawn by a program, not real ones.
 - **Buttons and touch** for every control. [Controls](docs/controls.md)
 - **In nine languages**: English, Spanish, French, Italian, Portuguese, German,
   Japanese, Chinese and Korean, and any other you add as a text file.
+- **Tells you when there is a new version** (Settings > About), and installs it
+  itself when it runs from `sdmc:/switch/`. See [Updates](#updates).
 
 ## Not in this version
 
 - **Photos on the microSD card only**: no network folders, WebDAV or photo servers.
-- **No videos**, and the pictures of an animation don't move.
+- **No videos**, and the pictures of an animation don't move. The console's video
+  captures (`.mp4`) are not listed anywhere.
+- **Only the captures on the microSD card**: captures kept in the console's own
+  memory aren't shown. KaiPhotos reads the files on the card and asks no system
+  service for them.
 - **No HEIC or AVIF**: they are listed, with a message. Many iPhone photos are HEIC.
 - **No editing, copying or deleting**, on purpose.
 - Colors are shown as sRGB: color profiles (Display P3, Adobe RGB) and HDR are ignored.
-- It doesn't check for new versions: it has no network code at all.
 
 ## Install
 
@@ -53,7 +64,20 @@ The photos in these pictures are drawn by a program, not real ones.
 5. Open hbmenu (launch a game while holding **R**) and select **KaiPhotos**. The first
    time it asks where your photos are: `sdmc:/photos`, or another folder.
 
-To update, replace `KaiPhotos.nro` with the new one.
+## Updates
+
+Once a day at most (Settings > About > Check once a day, on at first), KaiPhotos asks
+GitHub's API for its latest release: one HTTPS request to `api.github.com`, with
+nothing about you or your photos. **Look for an update** asks at once.
+
+- Installed from **Brewstore** (`sdmc:/brewstore/apps/...`): it only says a new version
+  is out; Brewstore updates it.
+- In **`sdmc:/switch/`** as `KaiPhotos.nro`: A on Look for an update downloads the new
+  `KaiPhotos.nro` from the release, checks its size and SHA-256 against GitHub's, and
+  puts it in place of the old one. It never replaces another file.
+- Anywhere else, or under another name: it only says a new version is out.
+
+Or replace `KaiPhotos.nro` with the new one by hand.
 
 > **Don't take the microSD card out while kaiHEN is running.** Removing it means
 > restarting the console, and kaiHEN has to be started again after that.

@@ -8,7 +8,12 @@ photo that shows it (or how to make one like it: don't send private photos).
 
 In scope: KaiPhotos' own code and how it uses its libraries. For instance, a photo, its
 EXIF data or a damaged index that can crash it, make it run code, or read or write files
-it shouldn't. Out of scope: kaiHEN, the console's system software, and bugs of a bundled
+it shouldn't, or an update that installs something other than KaiPhotos' own
+release. Out of scope: kaiHEN, the console's system software, and bugs of a bundled
 library alone (please report those upstream too).
 
-How it keeps that small: docs/privacy.md and docs/formats.md.
+How it keeps that small: docs/privacy.md and docs/formats.md. Its only network use is
+the update check (once a day at most, off in Settings > About): one HTTPS request to
+GitHub's API, and, if you install, the release's `KaiPhotos.nro`, accepted only from
+`github.com/mizuiroame/kaiphotos/releases/download/...` with GitHub's SHA-256, and put
+only in place of `sdmc:/switch/.../KaiPhotos.nro`.
