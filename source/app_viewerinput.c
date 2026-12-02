@@ -41,22 +41,23 @@ static void showButtons(App *app, uint64_t pressed, uint64_t now_ns)
 }
 
 // The d-pad and the left stick: changing photos and zooming at fit; moving when zoomed in
-// (the stick then moves it smoothly, in appViewerSticks).
+// (the stick then moves it smoothly, in appViewerSticks). The right stick's sides do as the d-pad's
+// (its up and down zoom, in appViewerSticks).
 static void moveButtons(App *app, uint64_t pressed)
 {
     Viewer *v = &app->viewer;
     if (!viewZoomed(&v->view)) {
-        if (pressed & BUTTONS_LEFT)
+        if (pressed & (BUTTONS_LEFT | HidNpadButton_StickRLeft))
             appViewerGo(app, -1);
-        if (pressed & BUTTONS_RIGHT)
+        if (pressed & (BUTTONS_RIGHT | HidNpadButton_StickRRight))
             appViewerGo(app, 1);
         if (pressed & BUTTONS_UP)
             viewZoom(&v->view, ZOOM_STEP, MIDDLE_X, MIDDLE_Y, false);
         return;
     }
-    if (pressed & HidNpadButton_Left)
+    if (pressed & (HidNpadButton_Left | HidNpadButton_StickRLeft))
         viewPan(&v->view, PAN_STEP, 0);
-    if (pressed & HidNpadButton_Right)
+    if (pressed & (HidNpadButton_Right | HidNpadButton_StickRRight))
         viewPan(&v->view, -PAN_STEP, 0);
     if (pressed & HidNpadButton_Up)
         viewPan(&v->view, 0, PAN_STEP);

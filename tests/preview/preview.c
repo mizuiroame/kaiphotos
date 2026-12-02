@@ -347,6 +347,10 @@ static void gridScenes(App *app)
     press(app, HidNpadButton_Right);
     press(app, HidNpadButton_Down);
     expect(g->cursor == 7, "the d-pad moves the cursor");
+    press(app, HidNpadButton_StickRRight);
+    expect(g->cursor == 8, "the right stick's right moves it too");
+    press(app, HidNpadButton_StickRLeft);
+    expect(g->cursor == 7, "and its left");
     press(app, HidNpadButton_Y);
     expect(app->favorites.count == 1, "Y makes a favorite");
     render("photos_favorite", app);
@@ -554,6 +558,11 @@ static void viewerScenes(App *app)
     settle(app);
     render("photo_tall", app);
     press(app, HidNpadButton_Left);
+    press(app, HidNpadButton_StickRRight);
+    expect(v->at == 8, "the right stick's right shows the next photo too");
+    press(app, HidNpadButton_StickRLeft);
+    expect(v->at == 7, "and its left, the one before");
+    settle(app);
     expect(tap(app, HIT_PHOTO_NEXT, 0) && v->at == 8, "a tap at the right side shows the next");
     expect(tap(app, HIT_PHOTO_PREV, 0) && v->at == 7, "and at the left, the one before");
     settle(app);

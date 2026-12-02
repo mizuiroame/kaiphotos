@@ -44,4 +44,6 @@ enum {
 #define BUTTONS_STICKS (HidNpadButton_StickLLeft | HidNpadButton_StickLUp | HidNpadButton_StickLRight | \
                         HidNpadButton_StickLDown | HidNpadButton_StickRLeft | HidNpadButton_StickRUp | \
                         HidNpadButton_StickRRight | HidNpadButton_StickRDown)
-#define BUTTONS_REPEATING (BUTTONS_UP | BUTTONS_DOWN | BUTTONS_PAGE_UP | BUTTONS_PAGE_DOWN)
+// The right stick's sides, as the d-pad's where it has nothing of its own (as in KaiPlayer and KaiRadio).
+#define BUTTONS_R_SIDES (HidNpadButton_StickRLeft | HidNpadButton_StickRRight)
+#define BUTTONS_REPEATING (BUTTONS_UP | BUTTONS_DOWN | BUTTONS_PAGE_UP | BUTTONS_PAGE_DOWN | BUTTONS_R_SIDES)

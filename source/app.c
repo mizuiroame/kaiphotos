@@ -271,9 +271,9 @@ static void gridMoves(App *app, uint64_t pressed)
         appGridMove(app, 0, -1);
     if (pressed & BUTTONS_DOWN)
         appGridMove(app, 0, 1);
-    if (pressed & BUTTONS_LEFT)
+    if (pressed & (BUTTONS_LEFT | HidNpadButton_StickRLeft))
         appGridMove(app, -1, 0);
-    if (pressed & BUTTONS_RIGHT)
+    if (pressed & (BUTTONS_RIGHT | HidNpadButton_StickRRight))
         appGridMove(app, 1, 0);
     if (pressed & HidNpadButton_StickRUp)
         appGridPage(app, -1);
