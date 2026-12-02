@@ -17,6 +17,14 @@ typedef enum {
     SETTING_RESCAN,
     SETTING_CACHE_LIMIT,
     SETTING_CACHE_CLEAR,
+    // The network folder (dav.h): its page's opener on the main page, then its rows.
+    SETTING_OPEN_NETWORK,
+    SETTING_NET_ADDRESS,
+    SETTING_NET_ACCOUNT,
+    SETTING_NET_NEXTCLOUD,  // Signs in to Nextcloud (nclogin.h).
+    SETTING_NET_TEST,
+    SETTING_NET_UNSIGNED,
+    SETTING_NET_FORGET,
     // Slideshow.
     SETTING_SHOW_SECONDS,
     SETTING_SHOW_ORDER,
@@ -43,6 +51,7 @@ typedef enum {
     SETTINGS_PAGE_SHOW,
     SETTINGS_PAGE_DISPLAY,
     SETTINGS_PAGE_ABOUT,
+    SETTINGS_PAGE_NETWORK,
     SETTINGS_PAGE_COUNT,
 } SettingsPage;
 

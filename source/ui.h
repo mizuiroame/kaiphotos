@@ -21,6 +21,8 @@ void uiDrawPicker(const App *app);
 // ui_settings.c: Settings and About.
 void uiDrawSettings(const App *app);
 void uiDrawAbout(void);
+// ui_nextcloud.c
+void uiDrawNextcloud(void);
 // A panel over the view, which takes no taps; one beside the panel closes it, if out.
 void uiDrawBackdrop(int x, int y, int w, int h, bool out);
 // The picked row of a panel.

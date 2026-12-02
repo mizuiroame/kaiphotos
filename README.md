@@ -2,10 +2,11 @@
 
 An **open-source homebrew photo viewer** for **Switch 2** running
 [kaiHEN](https://github.com/ouncebrew/kaihen). Copy your photos to the microSD
-card and KaiPhotos shows them by date, album and folder, with the console's own
-screenshots too. It only reads: no photo is ever changed, moved or deleted, and no
-photo leaves the console. The only thing it sends is a daily question to GitHub
-for its latest version, which you can turn off.
+card, or share a folder on your home network, and KaiPhotos shows them by date,
+album and folder, with the console's own screenshots too. It only reads: no photo is
+ever changed, moved or deleted, and no photo leaves the console. Besides the network
+folder you set, the only thing it asks is a daily question to GitHub for its latest
+version, which you can turn off.
 
 | Photos | Albums | Folders |
 |--------|--------|---------|
@@ -34,6 +35,13 @@ The photos in these pictures are drawn by a program, not real ones.
   join them if you turn that row on (off at first): they are read through the
   system's album service, the way NXGallery's Switch 2 build reads them, and a
   capture both in the memory and on the card shows once.
+- **A network folder**, read only: a Windows shared folder or Samba (SMB), or a
+  WebDAV folder (a NAS, Nextcloud). Settings > Network folder; **Sign in to Nextcloud**
+  shows a code to open on your phone, and keeps only an app password that Nextcloud
+  can revoke. Its photos join the
+  timeline and its folders are albums. A shared folder's password is kept on the card
+  as its NT hash; a WebDAV one is only encoded, so use a user that can only read.
+  [Privacy](docs/privacy.md)
 - **Zoom to every pixel**: the part on the screen is read again at full detail.
 - **A slideshow**, in order or shuffled, with a fade, and only wide photos if you like.
 - **The photo's details**: camera, exposure and size. Where it was taken stays hidden
@@ -46,7 +54,7 @@ The photos in these pictures are drawn by a program, not real ones.
 
 ## Not in this version
 
-- **Photos on the microSD card only**: no network folders, WebDAV or photo servers.
+- **No photo servers** (Immich, Google Photos, iCloud): only shared and WebDAV folders.
 - **No videos**, and the pictures of an animation don't move. The console's video
   captures (`.mp4`) are not listed anywhere.
 - **No HEIC or AVIF**: they are listed, with a message. Many iPhone photos are HEIC.

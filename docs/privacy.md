@@ -1,6 +1,6 @@
 # Privacy
 
-- **No photo leaves the console.** The one thing KaiPhotos sends is the update
+- **No photo leaves the console.** Besides the network folder you set (below), the one thing KaiPhotos sends is the update
   check: at most once a day (Settings > About > Check once a day, on at first; off
   stops it), and when you choose **Look for an update**, an HTTPS request to GitHub's
   API (`api.github.com/repos/mizuiroame/kaiphotos/releases/latest`) with KaiPhotos'
@@ -8,6 +8,18 @@
   comes from GitHub's download hosts. Nothing else: no accounts, no statistics.
   GitHub sees the request like any web request (your address, the time). The
   network is started only for this, and not at all while the check is off.
+- **The network folder** (Settings > Network folder) is only read: KaiPhotos lists
+  its folders and reads its photos, over SMB (signed, unless you allow servers that
+  don't sign) or WebDAV (HTTP or HTTPS; HTTPS certificates are always checked). Its
+  address, user and password are in `config/network.txt`: a shared folder's password
+  as its NT hash (it opens that share as the password does, but isn't the password),
+  a WebDAV one only encoded (base64), because WebDAV's Basic sign-in needs the password
+  itself. Use a user that can only read the photos. **Sign in to Nextcloud** asks
+  your server (`/index.php/login/v2`) for a sign-in page, shows it as a QR code, and
+  asks the server every 2 seconds, for up to 20 minutes, whether you allowed it; then
+  it keeps the app password Nextcloud made (revoke it in Nextcloud's Security
+  settings), never your own password. Forget the network folder removes
+  them. Its photos' thumbnails are copies on the card like any other's (below).
 - **The console's captures** are read from `sdmc:/Nintendo/Album` on the card, as
   files, like your photos. Those in the console's memory are read only if Settings >
   Library > Captures in the console's memory is on (off at first), through the

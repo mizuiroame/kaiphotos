@@ -49,10 +49,16 @@ Linked into the `.nro` from the devkit image (their licenses are in `third_party
 | [libpng](http://www.libpng.org/) 1.6.59 | PNG | [PNG Reference Library License v2](../third_party/libpng-LICENSE.txt) |
 | [libwebp](https://developers.google.com/speed/webp) 1.6.0 | WebP | [BSD-3-Clause](../third_party/libwebp-COPYING.txt) ([patent grant](../third_party/libwebp-PATENTS.txt)) |
 | [zlib](https://zlib.net/) 1.3.1 | Used by libpng | [zlib](../third_party/zlib-LICENSE.txt) |
-| [curl](https://curl.se/) (devkitPro's `switch-curl`) | The update check | [curl](../third_party/curl-LICENSE.txt) |
+| [curl](https://curl.se/) (devkitPro's `switch-curl`) | The update check, WebDAV folders | [curl](../third_party/curl-LICENSE.txt) |
+| [QR Code generator](https://github.com/nayuki/QR-Code-generator) 1.8.0, by Project Nayuki | Nextcloud's sign-in code | MIT ([its notice](../third_party/qrcodegen.h)) |
+| [libsmb2](https://github.com/sahlberg/libsmb2) 6.0.0 | Network folders over SMB | [LGPL 2.1](../third_party/libsmb2-LGPL-2.1.txt) ([its notice](../third_party/libsmb2-COPYING.txt)) |
 | [OunceVK](https://github.com/ouncebrew/ouncevk) (Mesa) | Drawing on the GPU (EGL and OpenGL ES) | [MIT](../third_party/Mesa-MIT.txt) ([Mesa's notes](../third_party/Mesa-license.rst)) |
 | [libounce](https://github.com/ouncebrew/libounce) (a libnx fork, with mimalloc) | The Switch 2 system library | ISC: [libounce](../third_party/libounce-ISC.txt), [libnx](../third_party/libnx-ISC.txt); [MIT](../third_party/mimalloc-MIT.txt) (mimalloc) |
 | [newlib](https://sourceware.org/newlib/) | The C library | [BSD and similar](../third_party/newlib-COPYING.txt) |
+
+libsmb2 is linked statically under the LGPL 2.1: the script that builds it is in
+`devkit/smb.Dockerfile` (KaiVideo's), and the rest of KaiPhotos' source is here, so
+KaiPhotos can be rebuilt with a changed libsmb2 and relinked.
 
 GCC's runtime (libgcc, libstdc++) is under the GPL 3 with its Runtime Library Exception.
 

@@ -128,7 +128,13 @@ void uiDrawInfo(const App *app, const Photo *p, const Shot *shot)
     } else {
         row(&c, T("Name"), photoName(p->path), 2);
         photoFolder(p->path, folder, sizeof(folder));
-        row(&c, T("Folder"), folder, 2);
+        if (strncmp(folder, "dav:", 4) == 0) {  // The network folder's: "Network folder/Trips".
+            char shown[sizeof(folder) + 64];
+            snprintf(shown, sizeof(shown), "%s%s", T("Network folder"), folder + 4);
+            row(&c, T("Folder"), shown, 2);
+        } else {
+            row(&c, T("Folder"), folder, 2);
+        }
     }
     sizeRow(&c, p);
     if (shot && shot->loaded && shot->error == IMG_OK) {

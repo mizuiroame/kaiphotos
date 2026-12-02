@@ -25,3 +25,7 @@ void updateScenes(App *app);
 void captureScenes(App *app);
 // Those in the console's memory: Settings > Library's row, their album and details, and a failed read.
 void memoryScenes(App *app);
+
+// preview_network.c
+// The network folder: Settings > Network folder's rows, its photos' album and details, a scan that failed.
+void networkScenes(App *app);

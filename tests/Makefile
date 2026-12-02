@@ -17,10 +17,10 @@ CORE    := util.c approot.c kinetic.c lang.c notice.c civil.c orient.c exif.c im
            imgpng.c imgwebp.c imggif.c
 TESTED  := $(CORE) fileio.c favorites.c thumbstore.c photoindex.c photoscan.c timeline.c album.c gridlayout.c viewer.c \
            slideshow.c imgload.c worker.c gfx_tiles.c config.c settings.c theme.c background.c gfx.c datetext.c \
-           capture.c capsmem.c update.c updaterelease.c
+           capture.c capsmem.c update.c updaterelease.c dav.c md4.c nclogin.c
 CORE_TESTS := test_main.c test_approot.c test_kinetic.c test_lang.c test_notice.c test_meta.c test_img.c
 TESTS   := $(CORE_TESTS) test_stores.c test_index.c test_timeline.c test_grid.c test_viewer.c test_load.c test_settings.c \
-           test_capture.c test_capsmem.c test_update.c test_updaterelease.c console_fs.c
+           test_capture.c test_capsmem.c test_netscan.c test_dav.c test_nclogin.c test_update.c test_updaterelease.c console_fs.c
 # The console's file system as far as the app could trip on it (console_fs.c).
 WRAP    := -Wl,--wrap=fopen,--wrap=fclose,--wrap=readdir,--wrap=rename
 
@@ -85,7 +85,7 @@ tsan: $(OBJDIR)/fixtures/base.jpg
 # What the scanner finds in a folder.
 $(OBJDIR)/scandump: scandump.c
 	$(CC) $(DEFS) -std=gnu11 -O1 -fwrapv -pthread -I$(SRC) -I../third_party -I/opt/plain/include scandump.c \
-		$(addprefix $(SRC)/,photoscan.c capture.c capsmem.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c imgscale.c imgdecode.c \
+		$(addprefix $(SRC)/,photoscan.c capture.c capsmem.c dav.c md4.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c imgscale.c imgdecode.c \
 		imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c datetext.c lang.c worker.c) -o $@ $(PLAIN)
 
 # A test copy, as the app will find it on the card: COPY is what goes in sdmc:/switch.
@@ -93,6 +93,6 @@ COPY ?= ../testcopy
 copycheck:
 	@mkdir -p $(OBJDIR)
 	$(CC) $(DEFS) -std=gnu11 -O1 -fwrapv -pthread -I$(SRC) -I../third_party -I/opt/plain/include copycheck.c \
-		$(addprefix $(SRC)/,approot.c config.c theme.c photoscan.c capture.c capsmem.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c \
+		$(addprefix $(SRC)/,approot.c config.c theme.c photoscan.c capture.c capsmem.c dav.c md4.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c \
 		imgscale.c imgdecode.c imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c lang.c worker.c) -o $(OBJDIR)/copycheck $(PLAIN)
 	./$(OBJDIR)/copycheck $(COPY) kaiphotos-test/KaiPhotos.nro

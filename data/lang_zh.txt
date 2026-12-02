@@ -263,8 +263,8 @@ Folder
 Folders
 文件夹
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
-字体：Noto Sans (SIL OFL 1.1)。另有 zlib、curl、cJSON、NXGallery、libounce 和 Mesa。
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, libsmb2 (LGPL 2.1), cJSON, NXGallery, libounce and Mesa.
+字体：Noto Sans (SIL OFL 1.1)。另有 zlib、curl、libsmb2 (LGPL 2.1)、cJSON、NXGallery、libounce 和 Mesa。
 
 GitHub couldn't be reached.
 无法连接到 GitHub。
@@ -458,8 +458,8 @@ Oldest first
 On
 开
 
-Only the update check goes out: GitHub is asked for the latest version, at most daily.
-只有检查更新会联网：最多每天一次向 GitHub 询问最新版本。
+Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
+只有检查更新（GitHub，最多每天一次）和对你的网络文件夹的请求会联网。
 
 Only wide photos
 仅横向照片
@@ -563,8 +563,8 @@ Slideshow
 Small
 小
 
-Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
-照片的小副本（未加密），存放在 KaiPhotos 的文件夹中，使网格快速显示。超过上限时，最少使用的会被删除。
+Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
+照片（包括网络文件夹中的）的小副本（未加密），存放在 KaiPhotos 的文件夹中，使网格快速显示。超过上限时，最少使用的会被删除。
 
 Taken
 拍摄
@@ -721,3 +721,192 @@ no memory
 
 Console memory
 主机内存
+
+Address
+地址
+
+Enter the folder's address first.
+请先输入文件夹地址。
+
+Network folder
+网络文件夹
+
+Not signed: someone on your network could change what's read. Use it only for an old NAS.
+未签名：你网络中的人可能篡改读取的内容。仅用于旧 NAS。
+
+Nothing answered at that address and port. Is the server on, and is the port right?
+该地址和端口没有响应。服务器是否已开启？端口是否正确？
+
+Nothing answered at that address. Is the computer on, and is the folder shared?
+该地址没有响应。电脑是否已开启？文件夹是否已共享？
+
+Out of memory.
+内存不足。
+
+Password
+密码
+
+Saved on the card as its hash, which opens this share just as the password does.
+已以哈希形式存到卡上；这个哈希和密码一样能打开此共享。
+
+Set up the network folder in Settings first.
+请先在“设置”中设置网络文件夹。
+
+Signing is only for shared folders (SMB).
+签名仅适用于共享文件夹（SMB）。
+
+Test the connection
+测试连接
+
+Testing the connection...
+正在测试连接...
+
+That address answers, but it isn't a WebDAV folder. Check the path after the port.
+该地址有响应，但不是WebDAV文件夹。请检查端口后面的路径。
+
+That folder isn't on the server.
+服务器上没有该文件夹。
+
+That folder's name is too long.
+该文件夹名称过长。
+
+That isn't a network folder's address.
+这不是网络文件夹地址。
+
+That password can't be used.
+无法使用该密码。
+
+That shared folder isn't on the computer. Check the share's name after the computer's.
+电脑上没有该共享文件夹。请检查电脑名称后面的共享名称。
+
+The connection failed. Check the address and the network.
+连接失败。请检查地址和网络。
+
+The connection is signed again.
+连接重新启用签名。
+
+The file couldn't be read.
+无法读取该文件。
+
+The keyboard couldn't open.
+无法打开键盘。
+
+The name in the address couldn't be found. Check it, or use the server's IP address.
+找不到地址中的名称。请检查地址，或使用服务器的IP地址。
+
+The network folder is forgotten.
+已忘记网络文件夹。
+
+The secure connection failed. Does the server use https on that port?
+安全连接失败。服务器在该端口上是否使用https？
+
+The server answered %ld.
+服务器返回了%ld。
+
+The server didn't answer in time. Is the console on the same network as the server?
+服务器未及时响应。主机和服务器是否在同一网络中？
+
+The server doesn't let this user see that folder.
+服务器不允许此用户查看该文件夹。
+
+The server doesn't sign the connection (an old NAS, or a folder open to guests). If you trust your home network, turn on Allow without signing on this page.
+服务器不对连接签名（旧 NAS，或对访客开放的文件夹）。如果你信任家里的网络，请在此页面打开“允许不签名”。
+
+The server's certificate isn't trusted.
+服务器证书不受信任。
+
+The shared folder couldn't be opened (%d: %s).
+无法打开共享文件夹（%d: %s）。
+
+User and password
+用户名和密码
+
+User name (empty: none; DOMAIN\user for a domain)
+用户名（留空表示无；域用户请用 DOMAIN\user）
+
+Wrong user name or password.
+用户名或密码错误。
+
+Address: \\PC\Photos (shared folder) or 192.168.0.10:8080 (WebDAV)
+地址：\\PC\Photos（共享文件夹）或 192.168.0.10:8080（WebDAV）
+
+Asks the folder what's at its top, and says what it answered.
+询问文件夹顶层有什么，并显示它的回答。
+
+Forget the network folder
+忘记网络文件夹
+
+Forgets the address, the user and the password. The thumbnails stay until they're cleared.
+忘记地址、用户名和密码。缩略图会保留，直到被清除。
+
+If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
+如果文件夹需要。共享文件夹的密码以哈希保存；WebDAV 的密码只做编码：请使用只能读取的用户。
+
+Network folder set: its photos are looked for now.
+网络文件夹已设置：正在查找其中的照片。
+
+Nextcloud's answer couldn't be read.
+无法读取 Nextcloud 的回应。
+
+No Nextcloud answered at that address.
+该地址没有 Nextcloud 回应。
+
+Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as Nextcloud's.
+家庭网络中电脑或 NAS 上的照片，只读：共享文件夹（SMB）或 WebDAV，例如 Nextcloud 的。
+
+Saved: the password is only encoded on the card. Use a user that can only read the photos.
+已保存：密码在存储卡上只做了编码。请使用只能读取照片的用户。
+
+Servers that don't sign (SMB)
+不签名的服务器（SMB）
+
+Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer.
+共享文件夹：也使用不对连接签名的服务器，例如一些旧 NAS。关闭更安全。
+
+smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed.
+Windows 共享文件夹或 Samba 用 smb://PC/Photos，或填写 WebDAV 文件夹的地址。其中的照片会加入“照片”和“相册”；里面的内容绝不会被更改。
+
+That isn't a network folder's address: \\PC\Photos, smb://, http:// or https://.
+这不是网络文件夹的地址：\\PC\Photos、smb://、http:// 或 https://。
+
+That isn't a Nextcloud server's address.
+这不是 Nextcloud 服务器的地址。
+
+The network folder answers. At its top: folders %d, photos %d.
+网络文件夹有回应。顶层：文件夹 %d，照片 %d。
+
+The network folder couldn't be read: %s Its photos are shown as they were.
+无法读取网络文件夹：%s 其中的照片按之前的样子显示。
+
+The network folder's password isn't remembered: type it in Settings.
+网络文件夹的密码未保存：请在设置中输入。
+
+1. Scan the code with your phone, or open the address below in a browser.
+1. 用手机扫描二维码，或在浏览器中打开下面的地址。
+
+2. Sign in to Nextcloud and allow KaiPhotos.
+2. 登录 Nextcloud 并允许 KaiPhotos。
+
+[B] stop
+[B] 停止
+
+Asking the server...
+正在询问服务器...
+
+KaiPhotos waits here, and then reads your files as the network folder. B stops.
+KaiPhotos 在此等待，然后把你的文件作为网络文件夹读取。按 B 停止。
+
+Nextcloud wasn't allowed in time.
+未在时限内在 Nextcloud 中允许。
+
+Nextcloud's address (cloud.example.com)
+Nextcloud 地址 (cloud.example.com)
+
+Sign in to Nextcloud
+登录 Nextcloud
+
+Signed in to Nextcloud as %s: its files are the network folder.
+已以 %s 登录 Nextcloud：其文件即为网络文件夹。
+
+Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app password is kept, which Nextcloud can revoke.
+输入你的 Nextcloud 地址，然后在手机上打开二维码并允许 KaiPhotos。只保存一个应用密码，Nextcloud 可以将其撤销。

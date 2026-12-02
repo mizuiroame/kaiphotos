@@ -170,9 +170,9 @@ void photoScanMemory(ScanMemory *out)
     *out = g_stub_memory;
 }
 
-bool photoScanStart(const char *root, const char *captures, bool memory, const PhotoIndex *old)
+bool photoScanStart(const char *root, const char *captures, bool memory, bool network, const PhotoIndex *old)
 {
-    (void)root, (void)captures, (void)memory, (void)old;
+    (void)root, (void)captures, (void)memory, (void)network, (void)old;
     g_stub_calls++;
     if (g_scanning)
         return false;

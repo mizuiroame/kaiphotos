@@ -204,11 +204,11 @@ static void testThread(void)
     bool ok = false;
     size_t found;
     CHECK(!photoScanTake(&index, &ok));
-    CHECK(photoScanStart(ROOT, NULL, false, &none) && !photoScanStart(ROOT, NULL, false, &none));
+    CHECK(photoScanStart(ROOT, NULL, false, false, &none) && !photoScanStart(ROOT, NULL, false, false, &none));
     for (int i = 0; i < 500 && photoScanBusy(&found); i++)
         usleep(10000);
     CHECK(photoScanTake(&index, &ok) && ok && index.count == 7);
-    CHECK(photoScanStart(ROOT, NULL, false, &index));
+    CHECK(photoScanStart(ROOT, NULL, false, false, &index));
     photoScanStop();
     CHECK(!photoScanTake(&none, &ok));
     photoIndexFree(&index);

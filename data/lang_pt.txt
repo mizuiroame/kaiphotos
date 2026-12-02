@@ -263,8 +263,8 @@ Pasta
 Folders
 Pastas
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
-Fontes: Noto Sans (SIL OFL 1.1). Também zlib, curl, cJSON, NXGallery, libounce e Mesa.
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, libsmb2 (LGPL 2.1), cJSON, NXGallery, libounce and Mesa.
+Fontes: Noto Sans (SIL OFL 1.1). Também zlib, curl, libsmb2 (LGPL 2.1), cJSON, NXGallery, libounce e Mesa.
 
 GitHub couldn't be reached.
 Não foi possível acessar o GitHub.
@@ -458,8 +458,8 @@ Mais antigas primeiro
 On
 Sim
 
-Only the update check goes out: GitHub is asked for the latest version, at most daily.
-Só a busca de atualização sai: o GitHub é consultado sobre a versão mais recente, no máximo por dia.
+Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
+Nada sai além da busca de atualização (GitHub, no máximo por dia) e dos pedidos à sua pasta de rede.
 
 Only wide photos
 Só fotos horizontais
@@ -563,8 +563,8 @@ Apresentação
 Small
 Pequeno
 
-Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
-Cópias pequenas das suas fotos, sem criptografia, na pasta do KaiPhotos, para as grades abrirem rápido. Acima disso, saem as menos usadas.
+Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
+Cópias pequenas das suas fotos (as da pasta de rede também), sem criptografia, na pasta do KaiPhotos, para as grades abrirem rápido. Acima disso, saem as menos usadas.
 
 Taken
 Tirada
@@ -721,3 +721,192 @@ sem memória
 
 Console memory
 Memória do console
+
+Address
+Endereço
+
+Enter the folder's address first.
+Primeiro digite o endereço da pasta.
+
+Network folder
+Pasta de rede
+
+Not signed: someone on your network could change what's read. Use it only for an old NAS.
+Sem assinatura: alguém na sua rede poderia alterar o que é lido. Use só com um NAS antigo.
+
+Nothing answered at that address and port. Is the server on, and is the port right?
+Nada respondeu nesse endereço e porta. O servidor está ligado e a porta está certa?
+
+Nothing answered at that address. Is the computer on, and is the folder shared?
+Nada respondeu nesse endereço. O computador está ligado e a pasta está compartilhada?
+
+Out of memory.
+Sem memória.
+
+Password
+Senha
+
+Saved on the card as its hash, which opens this share just as the password does.
+Salva no cartão como hash, que abre esta pasta assim como a senha.
+
+Set up the network folder in Settings first.
+Primeiro configure a pasta de rede em Configurações.
+
+Signing is only for shared folders (SMB).
+A assinatura é só para pastas compartilhadas (SMB).
+
+Test the connection
+Testar a conexão
+
+Testing the connection...
+Testando a conexão...
+
+That address answers, but it isn't a WebDAV folder. Check the path after the port.
+Esse endereço responde, mas não é uma pasta WebDAV. Verifique o caminho depois da porta.
+
+That folder isn't on the server.
+Essa pasta não está no servidor.
+
+That folder's name is too long.
+O nome dessa pasta é longo demais.
+
+That isn't a network folder's address.
+Esse não é o endereço de uma pasta de rede.
+
+That password can't be used.
+Essa senha não pode ser usada.
+
+That shared folder isn't on the computer. Check the share's name after the computer's.
+Essa pasta compartilhada não está no computador. Verifique o nome do compartilhamento depois do nome do computador.
+
+The connection failed. Check the address and the network.
+A conexão falhou. Verifique o endereço e a rede.
+
+The connection is signed again.
+A conexão volta a ser assinada.
+
+The file couldn't be read.
+Não foi possível ler o arquivo.
+
+The keyboard couldn't open.
+Não foi possível abrir o teclado.
+
+The name in the address couldn't be found. Check it, or use the server's IP address.
+O nome no endereço não foi encontrado. Verifique-o, ou use o endereço IP do servidor.
+
+The network folder is forgotten.
+A pasta de rede foi esquecida.
+
+The secure connection failed. Does the server use https on that port?
+A conexão segura falhou. O servidor usa https nessa porta?
+
+The server answered %ld.
+O servidor respondeu %ld.
+
+The server didn't answer in time. Is the console on the same network as the server?
+O servidor não respondeu a tempo. O console está na mesma rede que o servidor?
+
+The server doesn't let this user see that folder.
+O servidor não deixa este usuário ver essa pasta.
+
+The server doesn't sign the connection (an old NAS, or a folder open to guests). If you trust your home network, turn on Allow without signing on this page.
+O servidor não assina a conexão (um NAS antigo, ou uma pasta aberta a convidados). Se você confia na sua rede de casa, ative Permitir sem assinatura nesta página.
+
+The server's certificate isn't trusted.
+O certificado do servidor não é confiável.
+
+The shared folder couldn't be opened (%d: %s).
+Não foi possível abrir a pasta compartilhada (%d: %s).
+
+User and password
+Usuário e senha
+
+User name (empty: none; DOMAIN\user for a domain)
+Usuário (vazio: nenhum; DOMÍNIO\usuário para um domínio)
+
+Wrong user name or password.
+Usuário ou senha incorretos.
+
+Address: \\PC\Photos (shared folder) or 192.168.0.10:8080 (WebDAV)
+Endereço: \\PC\Photos (pasta compartilhada) ou 192.168.0.10:8080 (WebDAV)
+
+Asks the folder what's at its top, and says what it answered.
+Pergunta à pasta o que há no topo e diz o que ela respondeu.
+
+Forget the network folder
+Esquecer a pasta de rede
+
+Forgets the address, the user and the password. The thumbnails stay until they're cleared.
+Esquece o endereço, o usuário e a senha. As miniaturas ficam até serem apagadas.
+
+If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
+Se a pasta pedir. A senha de uma pasta compartilhada fica guardada como hash; a de WebDAV só codificada: use um usuário que só possa ler.
+
+Network folder set: its photos are looked for now.
+Pasta de rede definida: as fotos dela estão sendo procuradas.
+
+Nextcloud's answer couldn't be read.
+Não foi possível ler a resposta do Nextcloud.
+
+No Nextcloud answered at that address.
+Nenhum Nextcloud respondeu nesse endereço.
+
+Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as Nextcloud's.
+Fotos num computador ou NAS da sua rede de casa, só leitura: uma pasta compartilhada (SMB) ou WebDAV, como a do Nextcloud.
+
+Saved: the password is only encoded on the card. Use a user that can only read the photos.
+Salvo: a senha fica só codificada no cartão. Use um usuário que só possa ler as fotos.
+
+Servers that don't sign (SMB)
+Servidores que não assinam (SMB)
+
+Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer.
+Pastas compartilhadas: também um servidor que não assina a conexão, como alguns NAS antigos. Desligado é mais seguro.
+
+smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed.
+smb://PC/Photos para uma pasta compartilhada do Windows ou Samba, ou o endereço de uma pasta WebDAV. As fotos entram em Fotos e Álbuns; nada nela é alterado.
+
+That isn't a network folder's address: \\PC\Photos, smb://, http:// or https://.
+Esse não é o endereço de uma pasta de rede: \\PC\Photos, smb://, http:// ou https://.
+
+That isn't a Nextcloud server's address.
+Esse não é o endereço de um servidor Nextcloud.
+
+The network folder answers. At its top: folders %d, photos %d.
+A pasta de rede responde. No topo: pastas %d, fotos %d.
+
+The network folder couldn't be read: %s Its photos are shown as they were.
+Não foi possível ler a pasta de rede: %s As fotos dela aparecem como estavam.
+
+The network folder's password isn't remembered: type it in Settings.
+A senha da pasta de rede não está guardada: digite-a em Configurações.
+
+1. Scan the code with your phone, or open the address below in a browser.
+1. Leia o código com o celular, ou abra o endereço abaixo em um navegador.
+
+2. Sign in to Nextcloud and allow KaiPhotos.
+2. Entre no Nextcloud e permita o KaiPhotos.
+
+[B] stop
+[B] parar
+
+Asking the server...
+Consultando o servidor...
+
+KaiPhotos waits here, and then reads your files as the network folder. B stops.
+O KaiPhotos espera aqui e depois lê seus arquivos como pasta de rede. B para.
+
+Nextcloud wasn't allowed in time.
+O Nextcloud não foi permitido a tempo.
+
+Nextcloud's address (cloud.example.com)
+Endereço do Nextcloud (cloud.example.com)
+
+Sign in to Nextcloud
+Entrar no Nextcloud
+
+Signed in to Nextcloud as %s: its files are the network folder.
+Conectado ao Nextcloud como %s: os arquivos dele são a pasta de rede.
+
+Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app password is kept, which Nextcloud can revoke.
+Digite o endereço do seu Nextcloud, abra o código no celular e permita o KaiPhotos. Só uma senha de aplicativo é guardada, que o Nextcloud pode revogar.

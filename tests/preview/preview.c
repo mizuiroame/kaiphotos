@@ -783,6 +783,7 @@ int main(int argc, char **argv)
     menuScenes(&app);
     captureScenes(&app);
     memoryScenes(&app);
+    networkScenes(&app);
     viewerScenes(&app);
     showScenes(&app);
     errorScenes(&app);

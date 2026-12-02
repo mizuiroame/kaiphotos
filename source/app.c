@@ -8,6 +8,7 @@
 
 #include "buttons.h"
 #include "capture.h"
+#include "davnet.h"
 #include "gfx.h"
 #include "lang.h"
 #include "photoscan.h"
@@ -127,7 +128,7 @@ void appScan(App *app, bool asked, uint64_t now_ns)
     bool wanted = app->config.captures != CAPTURES_OFF;
     bool captures = wanted && captureScanBeside(app->config.library);
     app->scanning = photoScanStart(app->config.library, captures ? CAPTURE_ROOT : NULL,
-                                   wanted && app->config.captures_memory, &app->index);
+                                   wanted && app->config.captures_memory, davConfigured(), &app->index);
     app->scan_asked = asked;
     app->scan_found = 0;
 }
@@ -241,8 +242,10 @@ static void takeScan(App *app, uint64_t now_ns)
     else
         photoIndexFree(&fresh);
     scanMessage(app, ok, now_ns);
-    if (ok)
+    if (ok) {
         memoryMessage(app, now_ns);
+        appNetworkScanMessage(app, now_ns);
+    }
     app->scan_asked = false;
 }
 
@@ -256,6 +259,8 @@ void appUpdate(App *app, uint64_t now_ns)
     app->frame_ns = now_ns;
     takeScan(app, now_ns);
     appUpdatesTick(app, now_ns);
+    appNetworkTick(app, now_ns);
+    appNextcloudTick(app, now_ns);
     thumbsFrame(now_ns);
     appViewerUpdate(app, seconds, now_ns);
     if (!app->viewer.open)

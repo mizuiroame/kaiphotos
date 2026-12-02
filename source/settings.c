@@ -12,21 +12,26 @@ static const char *const ROW_LABELS[SETTING_COUNT] = {
     N_("Library"), N_("Slideshow"), N_("Display"), N_("About"),
     N_("Photos folder"), N_("Console captures"), N_("Captures in the console's memory"), N_("Look for photos again"), N_("Thumbnails kept, at most"),
     N_("Clear the thumbnails"),
+    N_("Network folder"), N_("Address"), N_("User and password"), N_("Sign in to Nextcloud"),
+    N_("Test the connection"),
+    N_("Servers that don't sign (SMB)"), N_("Forget the network folder"),
     N_("Time for each photo"), N_("Order of the slideshow"), N_("Transition"), N_("Only wide photos"),
     N_("Language"), N_("Accent color"), N_("Background"), N_("Background blur"), N_("Clock"), N_("Photo quality"),
     N_("Show where photos were taken"), N_("Credits and licenses"), N_("Check once a day"), N_("Look for an update"),
 };
 // Each page's rows, ended by SETTING_COUNT.
 static const SettingRow PAGE_ROWS[SETTINGS_PAGE_COUNT][SETTINGS_PAGE_MAX_ROWS] = {
-    {SETTING_OPEN_LIBRARY, SETTING_OPEN_SHOW, SETTING_OPEN_DISPLAY, SETTING_ABOUT, SETTING_COUNT},
+    {SETTING_OPEN_LIBRARY, SETTING_OPEN_NETWORK, SETTING_OPEN_SHOW, SETTING_OPEN_DISPLAY, SETTING_ABOUT, SETTING_COUNT},
     {SETTING_FOLDER, SETTING_CAPTURES, SETTING_CAPTURES_MEMORY, SETTING_RESCAN, SETTING_CACHE_LIMIT, SETTING_CACHE_CLEAR, SETTING_COUNT},
     {SETTING_SHOW_SECONDS, SETTING_SHOW_ORDER, SETTING_SHOW_TRANSITION, SETTING_SHOW_LANDSCAPE, SETTING_COUNT},
     {SETTING_LANGUAGE, SETTING_ACCENT, SETTING_BACKGROUND, SETTING_BLUR, SETTING_CLOCK, SETTING_QUALITY, SETTING_GPS,
      SETTING_COUNT},
     {SETTING_CREDITS, SETTING_UPDATE_AUTO, SETTING_UPDATE_NOW, SETTING_COUNT},
+    {SETTING_NET_ADDRESS, SETTING_NET_ACCOUNT, SETTING_NET_NEXTCLOUD, SETTING_NET_TEST, SETTING_NET_UNSIGNED, SETTING_NET_FORGET, SETTING_COUNT},
 };
 static const char *const PAGE_TITLES[SETTINGS_PAGE_COUNT] = {N_("Settings"), N_("Library"), N_("Slideshow"),
-                                                              N_("Display"), N_("About")};
+                                                              N_("Display"), N_("About"),
+                                                              N_("Network folder")};
 
 int settingsPageRows(SettingsPage page, SettingRow rows[SETTINGS_PAGE_MAX_ROWS])
 {
@@ -52,6 +57,7 @@ bool settingOpensPage(SettingRow row, SettingsPage *page)
     case SETTING_OPEN_SHOW: *page = SETTINGS_PAGE_SHOW; return true;
     case SETTING_OPEN_DISPLAY: *page = SETTINGS_PAGE_DISPLAY; return true;
     case SETTING_ABOUT: *page = SETTINGS_PAGE_ABOUT; return true;
+    case SETTING_OPEN_NETWORK: *page = SETTINGS_PAGE_NETWORK; return true;
     default: return false;
     }
 }
@@ -61,6 +67,7 @@ SettingRow settingPageOpener(SettingsPage page)
     return page == SETTINGS_PAGE_DISPLAY ? SETTING_OPEN_DISPLAY
            : page == SETTINGS_PAGE_SHOW  ? SETTING_OPEN_SHOW
            : page == SETTINGS_PAGE_ABOUT ? SETTING_ABOUT
+           : page == SETTINGS_PAGE_NETWORK ? SETTING_OPEN_NETWORK
                                          : SETTING_OPEN_LIBRARY;
 }
 
@@ -82,9 +89,20 @@ const char *settingsRowHelp(SettingRow row)
         N_("Also the screenshots kept in the console's memory, read through the system's album service. Off at "
            "first: no other Kai app asks that service, and if the console stops responding it has to be restarted."),
         N_("Looks for new, changed and removed photos. Photos already known aren't read again."),
-        N_("Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over "
-           "this, the ones used least go."),
+        N_("Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so "
+           "the grids come quickly. Over this, the ones used least go."),
         N_("Removes the small copies from the card. Your photos stay as they are."),
+        N_("Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as "
+           "Nextcloud's."),
+        N_("smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join "
+           "Photos and Albums; nothing in it is ever changed."),
+        N_("If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only "
+           "encoded: use a user that can only read."),
+        N_("Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app "
+           "password is kept, which Nextcloud can revoke."),
+        N_("Asks the folder what's at its top, and says what it answered."),
+        N_("Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer."),
+        N_("Forgets the address, the user and the password. The thumbnails stay until they're cleared."),
         N_("How long each photo stays on the screen."),
         N_("As the photos are shown, or shuffled."),
         N_("How a photo gives way to the next."),
@@ -110,7 +128,7 @@ const char *settingsRowHelp(SettingRow row)
 bool settingsRowEditable(SettingRow row)
 {
     return row == SETTING_CACHE_LIMIT || row == SETTING_CAPTURES || row == SETTING_CAPTURES_MEMORY ||
-           row == SETTING_UPDATE_AUTO ||
+           row == SETTING_UPDATE_AUTO || row == SETTING_NET_UNSIGNED ||
            (row >= SETTING_SHOW_SECONDS && row <= SETTING_GPS);
 }
 

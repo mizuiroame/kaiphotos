@@ -6,6 +6,7 @@
 #include <sys/stat.h>
 
 #include "capsmem.h"
+#include "dav.h"
 
 #define PATH_LEN 768
 
@@ -56,11 +57,39 @@ static uint8_t *memoryRead(const char *path, size_t max, size_t *size, FileError
     return data;
 }
 
+static FileNetReader g_net_reader;
+
+void fileSetNetReader(FileNetReader reader)
+{
+    __atomic_store_n(&g_net_reader, reader, __ATOMIC_RELEASE);
+}
+
+static bool isNetPath(const char *path)
+{
+    return strncmp(path, DAV_PREFIX, sizeof(DAV_PREFIX) - 1) == 0;
+}
+
+// A network folder's photo, whole (fileRead) or its start (fileReadStart).
+static uint8_t *netRead(const char *path, size_t max, bool whole, size_t *size, uint64_t *total, FileError *error)
+{
+    FileNetReader reader = __atomic_load_n(&g_net_reader, __ATOMIC_ACQUIRE);
+    char why[160];
+    uint8_t *data = reader ? reader(path, max, whole, size, total, why, sizeof(why)) : NULL;
+    *error = data ? FILE_OK : !reader ? FILE_MISSING : whole && *total > max ? FILE_TOO_BIG : FILE_READ_FAILED;
+    if (!data)
+        *size = 0;
+    return data;
+}
+
 uint8_t *fileRead(const char *path, size_t max, size_t *size, FileError *error)
 {
     *size = 0;
     if (capsMemIsPath(path))
         return memoryRead(path, max, size, error);
+    if (isNetPath(path)) {
+        uint64_t total = 0;
+        return netRead(path, max, true, size, &total, error);
+    }
     FILE *f = fopen(path, "rb");
     if (!f) {
         *error = FILE_MISSING;
@@ -87,6 +116,10 @@ uint8_t *fileReadStart(const char *path, size_t max, size_t *size, uint64_t *tot
     if (capsMemIsPath(path)) {
         uint32_t result;
         return capsMemRead(path, max, size, total, &result);
+    }
+    if (isNetPath(path)) {
+        FileError error;
+        return netRead(path, max, false, size, total, &error);
     }
     FILE *f = fopen(path, "rb");
     if (!f)

@@ -263,8 +263,8 @@ Folder
 Folders
 フォルダー
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
-フォント: Noto Sans (SIL OFL 1.1)。ほかに zlib、curl、cJSON、NXGallery、libounce、Mesa。
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, libsmb2 (LGPL 2.1), cJSON, NXGallery, libounce and Mesa.
+フォント: Noto Sans (SIL OFL 1.1)。ほかに zlib、curl、libsmb2 (LGPL 2.1)、cJSON、NXGallery、libounce、Mesa。
 
 GitHub couldn't be reached.
 GitHubに接続できませんでした。
@@ -458,8 +458,8 @@ Oldest first
 On
 オン
 
-Only the update check goes out: GitHub is asked for the latest version, at most daily.
-外に出るのはアップデートの確認だけです。最新バージョンを GitHub に1日1回まで問い合わせます。
+Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
+外に出るのはアップデートの確認 (GitHub、1日1回まで) と、ネットワークフォルダーへの要求だけです。
 
 Only wide photos
 横長の写真だけ
@@ -563,8 +563,8 @@ Slideshow
 Small
 小
 
-Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
-一覧を速く表示するための、写真の小さなコピー (暗号化なし)。KaiPhotos のフォルダーに置かれます。上限を超えると、あまり使わないものから消えます。
+Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
+一覧を速く表示するための、写真 (ネットワークフォルダーのものも) の小さなコピー (暗号化なし)。KaiPhotos のフォルダーに置かれます。上限を超えると、あまり使わないものから消えます。
 
 Taken
 撮影
@@ -721,3 +721,192 @@ no memory
 
 Console memory
 本体保存メモリー
+
+Address
+アドレス
+
+Enter the folder's address first.
+先にフォルダーのアドレスを入力してください。
+
+Network folder
+ネットワークフォルダー
+
+Not signed: someone on your network could change what's read. Use it only for an old NAS.
+署名なし：ネットワーク上の誰かが読み込む内容を書き換えられます。古いNASの場合だけ使ってください。
+
+Nothing answered at that address and port. Is the server on, and is the port right?
+そのアドレスとポートから応答がありません。サーバーは起動していますか？ポートは正しいですか？
+
+Nothing answered at that address. Is the computer on, and is the folder shared?
+そのアドレスから応答がありません。パソコンは起動していますか？フォルダーは共有されていますか？
+
+Out of memory.
+メモリーが足りません。
+
+Password
+パスワード
+
+Saved on the card as its hash, which opens this share just as the password does.
+ハッシュとしてカードに保存しました。このハッシュでもパスワードと同じように共有フォルダーを開けます。
+
+Set up the network folder in Settings first.
+先に「設定」でネットワークフォルダーを設定してください。
+
+Signing is only for shared folders (SMB).
+署名は共有フォルダー（SMB）だけのものです。
+
+Test the connection
+接続をテスト
+
+Testing the connection...
+接続をテストしています...
+
+That address answers, but it isn't a WebDAV folder. Check the path after the port.
+そのアドレスは応答しましたが、WebDAV フォルダーではありません。ポートのあとのパスを確認してください。
+
+That folder isn't on the server.
+そのフォルダーはサーバーにありません。
+
+That folder's name is too long.
+そのフォルダーの名前が長すぎます。
+
+That isn't a network folder's address.
+ネットワークフォルダーのアドレスではありません。
+
+That password can't be used.
+そのパスワードは使えません。
+
+That shared folder isn't on the computer. Check the share's name after the computer's.
+その共有フォルダーはパソコンにありません。パソコン名のあとの共有名を確認してください。
+
+The connection failed. Check the address and the network.
+接続できませんでした。アドレスとネットワークを確認してください。
+
+The connection is signed again.
+接続は再び署名されます。
+
+The file couldn't be read.
+ファイルを読み取れませんでした。
+
+The keyboard couldn't open.
+キーボードを開けませんでした。
+
+The name in the address couldn't be found. Check it, or use the server's IP address.
+アドレスの名前が見つかりませんでした。確認するか、サーバーのIPアドレスを使ってください。
+
+The network folder is forgotten.
+ネットワークフォルダーの登録を解除しました。
+
+The secure connection failed. Does the server use https on that port?
+安全な接続ができませんでした。サーバーはそのポートで https を使っていますか？
+
+The server answered %ld.
+サーバーの応答: %ld。
+
+The server didn't answer in time. Is the console on the same network as the server?
+サーバーが時間内に応答しませんでした。本体はサーバーと同じネットワークにありますか？
+
+The server doesn't let this user see that folder.
+このユーザーはサーバーでそのフォルダーを見る権限がありません。
+
+The server doesn't sign the connection (an old NAS, or a folder open to guests). If you trust your home network, turn on Allow without signing on this page.
+サーバーが接続に署名しません（古いNAS、またはゲストに公開されたフォルダー）。家のネットワークを信頼できるなら、このページで「署名なしを許可」をオンにしてください。
+
+The server's certificate isn't trusted.
+サーバーの証明書は信頼されていません。
+
+The shared folder couldn't be opened (%d: %s).
+共有フォルダーを開けませんでした（%d: %s）。
+
+User and password
+ユーザー名とパスワード
+
+User name (empty: none; DOMAIN\user for a domain)
+ユーザー名（空欄: なし、ドメインは DOMAIN\user）
+
+Wrong user name or password.
+ユーザー名またはパスワードが違います。
+
+Address: \\PC\Photos (shared folder) or 192.168.0.10:8080 (WebDAV)
+アドレス: \\PC\Photos (共有フォルダー) または 192.168.0.10:8080 (WebDAV)
+
+Asks the folder what's at its top, and says what it answered.
+フォルダーの一番上に何があるかを尋ね、その答えを表示します。
+
+Forget the network folder
+ネットワークフォルダーを削除
+
+Forgets the address, the user and the password. The thumbnails stay until they're cleared.
+アドレス、ユーザー名、パスワードを削除します。サムネイルは消去するまで残ります。
+
+If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
+フォルダーが求める場合に入力します。共有フォルダーのパスワードはハッシュで保存され、WebDAV のものはエンコードされるだけです。読み取り専用のユーザーを使ってください。
+
+Network folder set: its photos are looked for now.
+ネットワークフォルダーを設定しました。写真を探しています。
+
+Nextcloud's answer couldn't be read.
+Nextcloud の応答を読み取れませんでした。
+
+No Nextcloud answered at that address.
+そのアドレスで Nextcloud が応答しませんでした。
+
+Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as Nextcloud's.
+家のネットワークにあるパソコンや NAS の写真を読み取り専用で表示します。共有フォルダー (SMB) か、Nextcloud などの WebDAV です。
+
+Saved: the password is only encoded on the card. Use a user that can only read the photos.
+保存しました。パスワードはカードにエンコードされるだけです。写真を読むことしかできないユーザーを使ってください。
+
+Servers that don't sign (SMB)
+署名しないサーバー (SMB)
+
+Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer.
+共有フォルダー: 古い NAS のように接続に署名しないサーバーも使います。オフのほうが安全です。
+
+smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed.
+Windows の共有フォルダーや Samba なら smb://PC/Photos、または WebDAV フォルダーのアドレス。写真は「写真」と「アルバム」に加わり、中身は一切変更されません。
+
+That isn't a network folder's address: \\PC\Photos, smb://, http:// or https://.
+ネットワークフォルダーのアドレスではありません: \\PC\Photos、smb://、http://、https://。
+
+That isn't a Nextcloud server's address.
+Nextcloud サーバーのアドレスではありません。
+
+The network folder answers. At its top: folders %d, photos %d.
+ネットワークフォルダーが応答しました。一番上: フォルダー %d、写真 %d。
+
+The network folder couldn't be read: %s Its photos are shown as they were.
+ネットワークフォルダーを読み取れませんでした: %s 写真は前のまま表示しています。
+
+The network folder's password isn't remembered: type it in Settings.
+ネットワークフォルダーのパスワードが保存されていません。設定で入力してください。
+
+1. Scan the code with your phone, or open the address below in a browser.
+1. スマートフォンでコードを読み取るか、下のアドレスをブラウザーで開きます。
+
+2. Sign in to Nextcloud and allow KaiPhotos.
+2. Nextcloud にログインし、KaiPhotos を許可します。
+
+[B] stop
+[B] 中止
+
+Asking the server...
+サーバーに問い合わせています...
+
+KaiPhotos waits here, and then reads your files as the network folder. B stops.
+KaiPhotos はここで待ち、その後ファイルをネットワークフォルダーとして読みます。B で中止。
+
+Nextcloud wasn't allowed in time.
+時間内に Nextcloud で許可されませんでした。
+
+Nextcloud's address (cloud.example.com)
+Nextcloud のアドレス (cloud.example.com)
+
+Sign in to Nextcloud
+Nextcloud にログイン
+
+Signed in to Nextcloud as %s: its files are the network folder.
+%s として Nextcloud にログインしました。そのファイルがネットワークフォルダーになります。
+
+Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app password is kept, which Nextcloud can revoke.
+Nextcloud のアドレスを入力し、スマートフォンでコードを開いて KaiPhotos を許可します。保存されるのはアプリパスワードだけで、Nextcloud で取り消せます。

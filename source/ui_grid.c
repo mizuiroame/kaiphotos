@@ -87,7 +87,9 @@ static void drawAlbumCell(const App *app, const GridView *g, size_t cell, int x,
     }
     char text[64];
     snprintf(text, sizeof(text), a->count == 1 ? T("%d photo") : T("%d photos"), (int)a->count);
-    const char *name = captureIsRoot(a->path) ? T("Captures") : a->name;
+    const char *name = captureIsRoot(a->path)       ? T("Captures")
+                       : strcmp(a->path, "dav:") == 0 ? T("Network folder")  // Its top (dav.h).
+                                                      : a->name;
     fontDrawClipped(picked ? FONT_BOLD : FONT_REGULAR, 18, x + 2, y + cover_h + 6, w - 4, name, COLOR_TEXT);
     fontDrawClipped(FONT_REGULAR, 15, x + 2, y + cover_h + 30, w - 4, text, COLOR_DIM);
 }

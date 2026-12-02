@@ -30,6 +30,9 @@ void testTiles(void);
 void testSettings(void);
 void testCapture(void);
 void testCapsMem(void);
+void testNetScan(void);
+void testDav(void);
+void testNcLogin(void);
 void testUpdate(void);
 void testUpdateRelease(void);
 #endif
@@ -81,7 +84,8 @@ static const struct {
 #ifndef TESTS_CORE_ONLY
     {"stores", testStores}, {"index", testIndex}, {"scan", testScan}, {"timeline", testTimeline}, {"grid", testGrid},
     {"viewer", testViewer}, {"show", testShow}, {"load", testLoad}, {"tiles", testTiles}, {"settings", testSettings},
-    {"capture", testCapture}, {"capsmem", testCapsMem}, {"update", testUpdate}, {"release", testUpdateRelease},
+    {"capture", testCapture}, {"capsmem", testCapsMem}, {"netscan", testNetScan}, {"dav", testDav}, {"nclogin", testNcLogin},
+    {"update", testUpdate}, {"release", testUpdateRelease},
 #endif
 };
 

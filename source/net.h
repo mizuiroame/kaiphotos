@@ -1,6 +1,7 @@
-// HTTP(S) with libcurl, for the update check only (updatefetch.c): the one
-// thing KaiPhotos asks of the network. On the console curl uses the system's
-// TLS service and its certificates. One thread uses a client at a time.
+// HTTP(S) with libcurl: the update check (updatefetch.c), the network folder
+// over WebDAV (davnet.c) and Nextcloud's sign-in (nclogin.c). On the console
+// curl uses the system's TLS service and its certificates, always checked.
+// One thread uses a client at a time.
 #pragma once
 
 #include <stdbool.h>
@@ -27,7 +28,26 @@ typedef struct {
     long timeout_s;               // For the whole transfer; 0: as long as data keeps coming.
     long stall_s;                 // Gives up with no data after this; 0: the usual.
     bool accept_json;
+    bool plain_http;              // http:// may be used too (a folder on the home network); else https only.
+    const char *authorization;    // The Authorization header, or NULL.
+    const char *custom_method;    // "PROPFIND" and the like, instead of GET or POST.
+    const char *depth;            // WebDAV's Depth header ("1"), or NULL.
+    const char *range;            // "0-262143"; NULL for everything.
+    const char *post_form;        // POSTs this, form-encoded ("" for an empty POST); NULL for a GET.
+    long long *total_size;        // If not NULL, gets the whole file's size from a range's answer (-1 if none).
 } NetRequest;
+
+// What went wrong with a request, in the steps a connection takes.
+typedef enum {
+    NET_OK,           // An answer came (see the status for what it says).
+    NET_NO_NAME,      // The address's name couldn't be looked up.
+    NET_NO_CONNECT,   // Nothing took the connection at that address and port.
+    NET_TIMEOUT,      // No answer in time.
+    NET_SECURE,       // The https handshake failed.
+    NET_CERTIFICATE,  // The server's certificate isn't trusted.
+    NET_STATUS,       // It answered, with a status other than 2xx.
+    NET_OTHER,
+} NetProblem;
 
 // Takes a piece of the answer. False stops the transfer, which then counts as fine.
 typedef bool (*NetSink)(const void *data, size_t size, void *user);
@@ -40,6 +60,7 @@ typedef struct {
     char *data;  // NUL-terminated; free with netResponseFree.
     size_t size;
     long status;
+    NetProblem problem;
     char error[NET_ERROR_MAX];
 } NetResponse;
 

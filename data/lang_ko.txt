@@ -263,8 +263,8 @@ Folder
 Folders
 폴더
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
-글꼴: Noto Sans (SIL OFL 1.1). 그 외 zlib, curl, cJSON, NXGallery, libounce, Mesa.
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, libsmb2 (LGPL 2.1), cJSON, NXGallery, libounce and Mesa.
+글꼴: Noto Sans (SIL OFL 1.1). 그 외 zlib, curl, libsmb2 (LGPL 2.1), cJSON, NXGallery, libounce, Mesa.
 
 GitHub couldn't be reached.
 GitHub에 연결할 수 없었습니다.
@@ -458,8 +458,8 @@ Oldest first
 On
 켬
 
-Only the update check goes out: GitHub is asked for the latest version, at most daily.
-밖으로 나가는 것은 업데이트 확인뿐입니다. 최신 버전을 GitHub에 하루에 한 번까지 묻습니다.
+Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
+밖으로 나가는 것은 업데이트 확인(GitHub, 하루 한 번까지)과 네트워크 폴더에 대한 요청뿐입니다.
 
 Only wide photos
 가로 사진만
@@ -563,8 +563,8 @@ Slideshow
 Small
 작게
 
-Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
-목록을 빠르게 보여 주기 위해 KaiPhotos 폴더에 두는, 암호화되지 않은 작은 사진 사본입니다. 한도를 넘으면 가장 덜 쓴 것부터 사라집니다.
+Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
+목록을 빠르게 보여 주기 위해 KaiPhotos 폴더에 두는, 암호화되지 않은 작은 사진 사본입니다 (네트워크 폴더의 사진도). 한도를 넘으면 가장 덜 쓴 것부터 사라집니다.
 
 Taken
 촬영
@@ -721,3 +721,192 @@ no memory
 
 Console memory
 본체 저장 메모리
+
+Address
+주소
+
+Enter the folder's address first.
+먼저 폴더 주소를 입력하세요.
+
+Network folder
+네트워크 폴더
+
+Not signed: someone on your network could change what's read. Use it only for an old NAS.
+서명 없음: 네트워크의 누군가가 읽는 내용을 바꿀 수 있습니다. 오래된 NAS에만 사용하세요.
+
+Nothing answered at that address and port. Is the server on, and is the port right?
+해당 주소와 포트에서 응답이 없습니다. 서버가 켜져 있고 포트가 맞는지 확인하세요.
+
+Nothing answered at that address. Is the computer on, and is the folder shared?
+해당 주소에서 응답이 없습니다. 컴퓨터가 켜져 있고 폴더가 공유되어 있는지 확인하세요.
+
+Out of memory.
+메모리가 부족합니다.
+
+Password
+비밀번호
+
+Saved on the card as its hash, which opens this share just as the password does.
+해시로 카드에 저장했습니다. 이 해시로도 비밀번호처럼 이 공유 폴더를 열 수 있습니다.
+
+Set up the network folder in Settings first.
+먼저 설정에서 네트워크 폴더를 설정하세요.
+
+Signing is only for shared folders (SMB).
+서명은 공유 폴더(SMB)에만 해당합니다.
+
+Test the connection
+연결 테스트
+
+Testing the connection...
+연결을 테스트하는 중...
+
+That address answers, but it isn't a WebDAV folder. Check the path after the port.
+이 주소에서 응답이 있지만 WebDAV 폴더가 아닙니다. 포트 뒤의 경로를 확인하세요.
+
+That folder isn't on the server.
+서버에 이 폴더가 없습니다.
+
+That folder's name is too long.
+폴더 이름이 너무 깁니다.
+
+That isn't a network folder's address.
+네트워크 폴더 주소가 아닙니다.
+
+That password can't be used.
+그 비밀번호는 사용할 수 없습니다.
+
+That shared folder isn't on the computer. Check the share's name after the computer's.
+컴퓨터에 해당 공유 폴더가 없습니다. 컴퓨터 이름 뒤의 공유 이름을 확인하세요.
+
+The connection failed. Check the address and the network.
+연결에 실패했습니다. 주소와 네트워크를 확인하세요.
+
+The connection is signed again.
+연결이 다시 서명됩니다.
+
+The file couldn't be read.
+파일을 읽을 수 없습니다.
+
+The keyboard couldn't open.
+키보드를 열 수 없었습니다.
+
+The name in the address couldn't be found. Check it, or use the server's IP address.
+주소의 이름을 찾을 수 없습니다. 주소를 확인하거나 서버의 IP 주소를 사용하세요.
+
+The network folder is forgotten.
+네트워크 폴더 설정을 삭제했습니다.
+
+The secure connection failed. Does the server use https on that port?
+보안 연결에 실패했습니다. 서버가 이 포트에서 https를 사용하는지 확인하세요.
+
+The server answered %ld.
+서버 응답: %ld
+
+The server didn't answer in time. Is the console on the same network as the server?
+서버가 제시간에 응답하지 않았습니다. 본체가 서버와 같은 네트워크에 있는지 확인하세요.
+
+The server doesn't let this user see that folder.
+이 사용자는 서버에서 해당 폴더를 볼 수 없습니다.
+
+The server doesn't sign the connection (an old NAS, or a folder open to guests). If you trust your home network, turn on Allow without signing on this page.
+서버가 연결에 서명하지 않습니다(오래된 NAS 또는 게스트에게 열린 폴더). 집 네트워크를 신뢰한다면 이 페이지에서 서명 없이 허용을 켜세요.
+
+The server's certificate isn't trusted.
+서버의 인증서를 신뢰할 수 없습니다.
+
+The shared folder couldn't be opened (%d: %s).
+공유 폴더를 열 수 없었습니다 (%d: %s).
+
+User and password
+사용자 이름과 비밀번호
+
+User name (empty: none; DOMAIN\user for a domain)
+사용자 이름 (비워 두면 없음, 도메인은 DOMAIN\user)
+
+Wrong user name or password.
+사용자 이름 또는 비밀번호가 올바르지 않습니다.
+
+Address: \\PC\Photos (shared folder) or 192.168.0.10:8080 (WebDAV)
+주소: \\PC\Photos (공유 폴더) 또는 192.168.0.10:8080 (WebDAV)
+
+Asks the folder what's at its top, and says what it answered.
+폴더 맨 위에 무엇이 있는지 묻고, 그 대답을 보여 줍니다.
+
+Forget the network folder
+네트워크 폴더 지우기
+
+Forgets the address, the user and the password. The thumbnails stay until they're cleared.
+주소, 사용자, 비밀번호를 지웁니다. 미리보기는 지울 때까지 남습니다.
+
+If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
+폴더가 요구할 때 입력합니다. 공유 폴더의 비밀번호는 해시로 저장되고, WebDAV 비밀번호는 인코딩만 됩니다. 읽기만 할 수 있는 사용자를 쓰세요.
+
+Network folder set: its photos are looked for now.
+네트워크 폴더를 설정했습니다. 지금 사진을 찾습니다.
+
+Nextcloud's answer couldn't be read.
+Nextcloud의 응답을 읽을 수 없습니다.
+
+No Nextcloud answered at that address.
+그 주소에서 Nextcloud가 응답하지 않았습니다.
+
+Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as Nextcloud's.
+집 네트워크의 컴퓨터나 NAS에 있는 사진을 읽기 전용으로 봅니다: 공유 폴더(SMB) 또는 Nextcloud 같은 WebDAV.
+
+Saved: the password is only encoded on the card. Use a user that can only read the photos.
+저장했습니다: 비밀번호는 카드에 인코딩만 됩니다. 사진을 읽기만 할 수 있는 사용자를 쓰세요.
+
+Servers that don't sign (SMB)
+서명하지 않는 서버(SMB)
+
+Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer.
+공유 폴더: 오래된 NAS처럼 연결에 서명하지 않는 서버도 씁니다. 끄는 것이 더 안전합니다.
+
+smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed.
+Windows 공유 폴더나 Samba는 smb://PC/Photos, 또는 WebDAV 폴더의 주소. 사진이 사진과 앨범에 더해지며, 그 안의 것은 절대 바뀌지 않습니다.
+
+That isn't a network folder's address: \\PC\Photos, smb://, http:// or https://.
+네트워크 폴더 주소가 아닙니다: \\PC\Photos, smb://, http:// 또는 https://.
+
+That isn't a Nextcloud server's address.
+Nextcloud 서버 주소가 아닙니다.
+
+The network folder answers. At its top: folders %d, photos %d.
+네트워크 폴더가 응답합니다. 맨 위: 폴더 %d, 사진 %d.
+
+The network folder couldn't be read: %s Its photos are shown as they were.
+네트워크 폴더를 읽을 수 없습니다: %s 사진은 이전 그대로 보여 줍니다.
+
+The network folder's password isn't remembered: type it in Settings.
+네트워크 폴더의 비밀번호가 저장되어 있지 않습니다: 설정에서 입력하세요.
+
+1. Scan the code with your phone, or open the address below in a browser.
+1. 휴대폰으로 코드를 스캔하거나, 아래 주소를 브라우저에서 여세요.
+
+2. Sign in to Nextcloud and allow KaiPhotos.
+2. Nextcloud에 로그인하고 KaiPhotos를 허용하세요.
+
+[B] stop
+[B] 중지
+
+Asking the server...
+서버에 묻는 중...
+
+KaiPhotos waits here, and then reads your files as the network folder. B stops.
+KaiPhotos가 여기서 기다린 뒤 파일을 네트워크 폴더로 읽습니다. B로 중지.
+
+Nextcloud wasn't allowed in time.
+시간 안에 Nextcloud에서 허용되지 않았습니다.
+
+Nextcloud's address (cloud.example.com)
+Nextcloud 주소 (cloud.example.com)
+
+Sign in to Nextcloud
+Nextcloud에 로그인
+
+Signed in to Nextcloud as %s: its files are the network folder.
+%s(으)로 Nextcloud에 로그인했습니다. 그 파일이 네트워크 폴더입니다.
+
+Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app password is kept, which Nextcloud can revoke.
+Nextcloud 주소를 입력한 뒤 휴대폰에서 코드를 열고 KaiPhotos를 허용하세요. 앱 비밀번호만 저장되며, Nextcloud에서 취소할 수 있습니다.

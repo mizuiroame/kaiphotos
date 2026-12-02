@@ -8,6 +8,7 @@
 #include "album.h"
 #include "background.h"
 #include "config.h"
+#include "dav.h"
 #include "favorites.h"
 #include "gfx_tiles.h"
 #include "gridlayout.h"
@@ -43,6 +44,7 @@ typedef enum {
     OVERLAY_SETTINGS,
     OVERLAY_ABOUT,
     OVERLAY_PICKER,    // Choosing the photos' folder.
+    OVERLAY_NEXTCLOUD, // Signing in to Nextcloud: its page as a QR code (app_nextcloud.c).
 } Overlay;
 
 typedef enum { MENU_PAGE_MAIN, MENU_PAGE_SHOW, MENU_PAGE_VIEW, MENU_PAGE_EXIT, MENU_PAGE_COUNT } MenuPage;
@@ -255,6 +257,31 @@ void appSettingsButtons(App *app, uint64_t pressed, uint64_t now_ns);
 void appChangeSetting(App *app, int row, int delta, uint64_t now_ns);
 void appActivateSetting(App *app, int row, uint64_t now_ns);
 void appSettingValue(const App *app, int row, char *out, size_t size);
+
+// app_network.c: the network folder (dav.h). Start reads its account (before the first scan).
+void appNetworkStart(App *app);
+void appNetworkExit(void);
+// Its Settings rows. False for another row.
+bool appNetworkActivate(App *app, int row, uint64_t now_ns);
+void appNetworkValue(int row, char *out, size_t size);
+// Once per frame: a test's answer.
+void appNetworkTick(App *app, uint64_t now_ns);
+// After a scan: says if the folder couldn't be read.
+void appNetworkScanMessage(App *app, uint64_t now_ns);
+
+// Puts a new account in use (written, and looked in): Nextcloud's sign-in.
+void appNetworkUse(App *app, const DavAccount *a, uint64_t now_ns);
+
+// app_nextcloud.c: Settings > Network folder > Sign in to Nextcloud.
+typedef enum { NC_PHASE_IDLE, NC_PHASE_STARTING, NC_PHASE_WAITING, NC_PHASE_DONE, NC_PHASE_FAILED } NcPhase;
+// Types the server's address and starts; the panel opens.
+void appNextcloudBegin(App *app, uint64_t now_ns);
+void appNextcloudCancel(App *app);
+// Where it is, and the page to open on the phone (once waiting).
+NcPhase appNextcloudView(char *login, size_t size);
+// Once per frame: the account once allowed, or why not.
+void appNextcloudTick(App *app, uint64_t now_ns);
+void appNextcloudExit(void);
 
 // app_update.c: Settings > About's updates. Started with argv[0]; nothing
 // touches the network before the first check (netInit, in updatefetch.c).

@@ -280,7 +280,7 @@ static void testScan(void)
     volatile bool cancel = false;
     volatile size_t found;
     ScanMemory report;
-    CHECK(photoScanRunWith(LIB, ALBUM, true, &none, &index, &cancel, &found, &report));
+    CHECK(photoScanRunWith(LIB, ALBUM, true, false, &none, &index, &cancel, &found, &report, NULL));
     CHECK(report.status == CAPS_MEM_OK && report.listed == 3 && report.added == 2);
     CHECK(index.count == 4 && countMemory(&index) == 2);
     Civil c = {2025, 6, 16, 18, 30, 21};
@@ -296,20 +296,20 @@ static void testScan(void)
     // Known and unchanged: not read again.
     int loads = g_fake.loads;
     PhotoIndex again;
-    CHECK(photoScanRunWith(LIB, ALBUM, true, &index, &again, &cancel, &found, &report) && again.count == 4);
+    CHECK(photoScanRunWith(LIB, ALBUM, true, false, &index, &again, &cancel, &found, &report, NULL) && again.count == 4);
     CHECK(g_fake.loads == loads);
     photoIndexFree(&again);
 
     // The service fails: the microSD's, and why.
     fakeReset();
     g_fake.open_result = 0x2CE;
-    CHECK(photoScanRunWith(LIB, ALBUM, true, &index, &again, &cancel, &found, &report));
+    CHECK(photoScanRunWith(LIB, ALBUM, true, false, &index, &again, &cancel, &found, &report, NULL));
     CHECK(report.status == CAPS_MEM_OPEN_FAILED && report.result == 0x2CE && again.count == 2 && !countMemory(&again));
     photoIndexFree(&again);
 
     // Off: never asked.
     fakeReset();
-    CHECK(photoScanRunWith(LIB, ALBUM, false, &index, &again, &cancel, &found, &report));
+    CHECK(photoScanRunWith(LIB, ALBUM, false, false, &index, &again, &cancel, &found, &report, NULL));
     CHECK(g_fake.opens == 0 && again.count == 2 && report.status == CAPS_MEM_OK && report.listed == 0);
     photoIndexFree(&again);
     photoIndexFree(&index);

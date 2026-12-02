@@ -104,6 +104,7 @@ static const char *overlayHelp(const App *app)
                                                 : T("[^v] choose  [A] select  [B] back  [+] exit");
     case OVERLAY_PICKER: return T("[A] open the folder  [B] folder above  [Y] use this folder  [-] cancel");
     case OVERLAY_ABOUT: return T("[B] back");
+    case OVERLAY_NEXTCLOUD: return T("[B] stop");
     default: return T("[^v] choose  [<>] change  [A] select  [B] back  [+] close");
     }
 }
@@ -132,6 +133,7 @@ static void drawOverlay(const App *app)
     case OVERLAY_EXIT: uiDrawMenu(app); break;
     case OVERLAY_SETTINGS: uiDrawSettings(app); break;
     case OVERLAY_ABOUT: uiDrawAbout(); break;
+    case OVERLAY_NEXTCLOUD: uiDrawNextcloud(); break;
     case OVERLAY_PICKER: uiDrawPicker(app); break;
     default: break;
     }

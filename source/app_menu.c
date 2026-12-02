@@ -320,6 +320,7 @@ void appOverlayOut(App *app)
     case OVERLAY_WELCOME: break;
     case OVERLAY_PICKER: appPickerCancel(app); break;
     case OVERLAY_ABOUT: app->overlay = OVERLAY_SETTINGS; break;
+    case OVERLAY_NEXTCLOUD: appNextcloudCancel(app); break;
     case OVERLAY_EXIT: app->overlay = app->config.library[0] ? OVERLAY_NONE : OVERLAY_WELCOME; break;
     default: app->overlay = OVERLAY_NONE; break;
     }
@@ -334,6 +335,10 @@ void appHandleOverlay(App *app, uint64_t pressed, uint64_t now_ns)
     case OVERLAY_PICKER: pickerButtons(app, pressed, now_ns); break;
     case OVERLAY_ABOUT:
         if (pressed & (HidNpadButton_A | HidNpadButton_B | HidNpadButton_Plus))
+            appOverlayOut(app);
+        break;
+    case OVERLAY_NEXTCLOUD:
+        if (pressed & (HidNpadButton_B | HidNpadButton_Plus))
             appOverlayOut(app);
         break;
     default: appSettingsButtons(app, pressed, now_ns); break;

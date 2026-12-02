@@ -143,6 +143,7 @@ int main(int argc, char **argv)
     if (app.config.background[0] &&
         !backgroundLoad(g_folder, app.config.background, app.config.background_blur))
         appNotify(&app, NOTICE_ERROR, T("The background image couldn't be opened."), nowNs());
+    appNetworkStart(&app);  // The network folder's account, before the first scan looks in it.
     appScan(&app, false, nowNs());
     appStartUpdates(&app, argc > 0 ? argv[0] : NULL);  // The network starts only if a check is due.
 
@@ -151,6 +152,8 @@ int main(int argc, char **argv)
     appStopUpdates();  // Its download cancelled, its thread joined.
     appFree(&app);
     loadExit();
+    appNextcloudExit();  // A sign-in under way stops.
+    appNetworkExit();  // After the loaders: none reads the folder any more.
     capsMemClose();  // The album service, if the captures in the console's memory were read.
     sysinfoExit();
     fontExit();

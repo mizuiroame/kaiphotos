@@ -137,6 +137,7 @@ void appChangeSetting(App *app, int row, int delta, uint64_t now_ns)
     case SETTING_GPS: c->show_gps = !c->show_gps; break;
     case SETTING_CAPTURES: changeCaptures(app, delta, now_ns); break;
     case SETTING_CAPTURES_MEMORY: changeCapturesMemory(app, now_ns); break;
+    case SETTING_NET_UNSIGNED: appNetworkActivate(app, row, now_ns); return;  // Saved there.
     case SETTING_UPDATE_AUTO: appUpdatesToggle(app, now_ns); return;  // Saved there.
     case SETTING_SHOW_SECONDS: c->show_seconds = configShowSecondsStep(c->show_seconds, delta); break;
     case SETTING_SHOW_ORDER: c->show_order = wrap(c->show_order, delta, SHOW_ORDER_COUNT); break;
@@ -156,6 +157,8 @@ void appActivateSetting(App *app, int row, uint64_t now_ns)
     SettingsPage page;
     if (settingOpensPage((SettingRow)row, &page)) {
         openPage(app, page);
+    } else if (appNetworkActivate(app, row, now_ns)) {
+        // Its rows: typed, tested or forgotten there.
     } else if (row == SETTING_CREDITS) {
         app->overlay = OVERLAY_ABOUT;
     } else if (row == SETTING_UPDATE_NOW) {
@@ -206,6 +209,10 @@ void appSettingValue(const App *app, int row, char *out, size_t size)
     case SETTING_GPS: snprintf(out, size, "%s", c->show_gps ? T("On") : T("Off")); break;
     case SETTING_CAPTURES: snprintf(out, size, "%s", settingsCapturesName(c->captures)); break;
     case SETTING_CAPTURES_MEMORY: snprintf(out, size, "%s", c->captures_memory ? T("On") : T("Off")); break;
+    case SETTING_OPEN_NETWORK:
+    case SETTING_NET_ADDRESS:
+    case SETTING_NET_ACCOUNT:
+    case SETTING_NET_UNSIGNED: appNetworkValue(row, out, size); break;
     case SETTING_UPDATE_AUTO: snprintf(out, size, "%s", c->update_check ? T("On") : T("Off")); break;
     case SETTING_UPDATE_NOW: appUpdatesValue(app, out, size); break;
     case SETTING_SHOW_SECONDS: snprintf(out, size, T("%d seconds"), c->show_seconds); break;

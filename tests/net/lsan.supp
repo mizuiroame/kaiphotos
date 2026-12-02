@@ -1,0 +1,3 @@
+# libsmb2 6.0.0 leaks the UTF-16 copy of the password hash in each NTLM sign-in
+# (ntlm_convert_password_hash): its own, 68 bytes a connection. Not KaiPhotos.
+leak:ntlm_convert_password_hash

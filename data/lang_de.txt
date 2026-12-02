@@ -263,8 +263,8 @@ Ordner
 Folders
 Ordner
 
-Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, cJSON, NXGallery, libounce and Mesa.
-Schriften: Noto Sans (SIL OFL 1.1). Außerdem zlib, curl, cJSON, NXGallery, libounce und Mesa.
+Fonts: Noto Sans (SIL OFL 1.1). Also zlib, curl, libsmb2 (LGPL 2.1), cJSON, NXGallery, libounce and Mesa.
+Schriften: Noto Sans (SIL OFL 1.1). Außerdem zlib, curl, libsmb2 (LGPL 2.1), cJSON, NXGallery, libounce und Mesa.
 
 GitHub couldn't be reached.
 GitHub ist nicht erreichbar.
@@ -458,8 +458,8 @@ Oldest first
 On
 An
 
-Only the update check goes out: GitHub is asked for the latest version, at most daily.
-Nur die Update-Suche geht hinaus: GitHub wird höchstens täglich nach der neuesten Version gefragt.
+Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
+Nichts geht hinaus außer der Update-Suche (GitHub, höchstens täglich) und den Anfragen an deinen Netzwerkordner.
 
 Only wide photos
 Nur Fotos im Querformat
@@ -563,8 +563,8 @@ Diashow
 Small
 Klein
 
-Small copies of your photos, not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
-Kleine, unverschlüsselte Kopien deiner Fotos im Ordner von KaiPhotos, damit die Übersichten schnell erscheinen. Darüber gehen die am wenigsten benutzten.
+Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
+Kleine, unverschlüsselte Kopien deiner Fotos (auch die des Netzwerkordners) im Ordner von KaiPhotos, damit die Übersichten schnell erscheinen. Darüber gehen die am wenigsten benutzten.
 
 Taken
 Aufgenommen
@@ -721,3 +721,192 @@ kein Speicher frei
 
 Console memory
 Speicher der Konsole
+
+Address
+Adresse
+
+Enter the folder's address first.
+Gib zuerst die Adresse des Ordners ein.
+
+Network folder
+Netzwerkordner
+
+Not signed: someone on your network could change what's read. Use it only for an old NAS.
+Nicht signiert: Jemand in deinem Netzwerk könnte ändern, was gelesen wird. Nur für einen alten NAS verwenden.
+
+Nothing answered at that address and port. Is the server on, and is the port right?
+Unter dieser Adresse und diesem Port hat nichts geantwortet. Ist der Server an und stimmt der Port?
+
+Nothing answered at that address. Is the computer on, and is the folder shared?
+Unter dieser Adresse hat nichts geantwortet. Ist der Computer an und der Ordner freigegeben?
+
+Out of memory.
+Kein Speicher mehr.
+
+Password
+Passwort
+
+Saved on the card as its hash, which opens this share just as the password does.
+Auf der Karte als Hash gespeichert, der diese Freigabe genauso öffnet wie das Passwort.
+
+Set up the network folder in Settings first.
+Richte zuerst den Netzwerkordner in den Einstellungen ein.
+
+Signing is only for shared folders (SMB).
+Die Signierung gibt es nur für freigegebene Ordner (SMB).
+
+Test the connection
+Verbindung testen
+
+Testing the connection...
+Verbindung wird getestet...
+
+That address answers, but it isn't a WebDAV folder. Check the path after the port.
+Diese Adresse antwortet, ist aber kein WebDAV-Ordner. Prüfe den Pfad nach dem Port.
+
+That folder isn't on the server.
+Dieser Ordner ist nicht auf dem Server.
+
+That folder's name is too long.
+Der Name dieses Ordners ist zu lang.
+
+That isn't a network folder's address.
+Das ist keine Netzwerkordner-Adresse.
+
+That password can't be used.
+Dieses Passwort kann nicht verwendet werden.
+
+That shared folder isn't on the computer. Check the share's name after the computer's.
+Dieser freigegebene Ordner ist nicht auf dem Computer. Prüfe den Freigabenamen nach dem Computernamen.
+
+The connection failed. Check the address and the network.
+Die Verbindung ist fehlgeschlagen. Prüfe die Adresse und das Netzwerk.
+
+The connection is signed again.
+Die Verbindung wird wieder signiert.
+
+The file couldn't be read.
+Die Datei konnte nicht gelesen werden.
+
+The keyboard couldn't open.
+Die Tastatur konnte nicht geöffnet werden.
+
+The name in the address couldn't be found. Check it, or use the server's IP address.
+Der Name in der Adresse wurde nicht gefunden. Prüfe ihn oder nutze die IP-Adresse des Servers.
+
+The network folder is forgotten.
+Der Netzwerkordner wurde vergessen.
+
+The secure connection failed. Does the server use https on that port?
+Die sichere Verbindung ist fehlgeschlagen. Nutzt der Server https auf diesem Port?
+
+The server answered %ld.
+Der Server hat %ld geantwortet.
+
+The server didn't answer in time. Is the console on the same network as the server?
+Der Server hat nicht rechtzeitig geantwortet. Ist die Konsole im selben Netzwerk wie der Server?
+
+The server doesn't let this user see that folder.
+Der Server lässt diesen Benutzer den Ordner nicht sehen.
+
+The server doesn't sign the connection (an old NAS, or a folder open to guests). If you trust your home network, turn on Allow without signing on this page.
+Der Server signiert die Verbindung nicht (ein alter NAS oder ein Ordner für Gäste). Wenn du deinem Heimnetz vertraust, schalte auf dieser Seite „Ohne Signierung erlauben“ ein.
+
+The server's certificate isn't trusted.
+Dem Zertifikat des Servers wird nicht vertraut.
+
+The shared folder couldn't be opened (%d: %s).
+Der freigegebene Ordner konnte nicht geöffnet werden (%d: %s).
+
+User and password
+Benutzer und Passwort
+
+User name (empty: none; DOMAIN\user for a domain)
+Benutzername (leer: keiner; DOMÄNE\Benutzer für eine Domäne)
+
+Wrong user name or password.
+Falscher Benutzername oder falsches Passwort.
+
+Address: \\PC\Photos (shared folder) or 192.168.0.10:8080 (WebDAV)
+Adresse: \\PC\Photos (freigegebener Ordner) oder 192.168.0.10:8080 (WebDAV)
+
+Asks the folder what's at its top, and says what it answered.
+Fragt den Ordner, was ganz oben liegt, und sagt, was er geantwortet hat.
+
+Forget the network folder
+Netzwerkordner vergessen
+
+Forgets the address, the user and the password. The thumbnails stay until they're cleared.
+Vergisst Adresse, Benutzer und Passwort. Die Vorschaubilder bleiben, bis sie gelöscht werden.
+
+If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
+Falls der Ordner sie verlangt. Das Passwort eines freigegebenen Ordners wird als Hash gespeichert, das eines WebDAV-Ordners nur kodiert: nimm einen Benutzer, der nur lesen darf.
+
+Network folder set: its photos are looked for now.
+Netzwerkordner eingerichtet: Seine Fotos werden jetzt gesucht.
+
+Nextcloud's answer couldn't be read.
+Die Antwort von Nextcloud konnte nicht gelesen werden.
+
+No Nextcloud answered at that address.
+Unter dieser Adresse hat keine Nextcloud geantwortet.
+
+Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as Nextcloud's.
+Fotos auf einem Computer oder NAS in deinem Heimnetz, nur lesend: ein freigegebener Ordner (SMB) oder WebDAV, etwa von Nextcloud.
+
+Saved: the password is only encoded on the card. Use a user that can only read the photos.
+Gespeichert: Das Passwort ist auf der Karte nur kodiert. Nimm einen Benutzer, der die Fotos nur lesen darf.
+
+Servers that don't sign (SMB)
+Server ohne Signierung (SMB)
+
+Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer.
+Freigegebene Ordner: auch ein Server, der die Verbindung nicht signiert, wie manche alte NAS. Aus ist sicherer.
+
+smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed.
+smb://PC/Photos für einen freigegebenen Windows-Ordner oder Samba, oder die Adresse eines WebDAV-Ordners. Seine Fotos kommen zu Fotos und Alben; darin wird nie etwas geändert.
+
+That isn't a network folder's address: \\PC\Photos, smb://, http:// or https://.
+Das ist keine Adresse eines Netzwerkordners: \\PC\Photos, smb://, http:// oder https://.
+
+That isn't a Nextcloud server's address.
+Das ist keine Adresse eines Nextcloud-Servers.
+
+The network folder answers. At its top: folders %d, photos %d.
+Der Netzwerkordner antwortet. Ganz oben: Ordner %d, Fotos %d.
+
+The network folder couldn't be read: %s Its photos are shown as they were.
+Der Netzwerkordner konnte nicht gelesen werden: %s Seine Fotos werden gezeigt, wie sie waren.
+
+The network folder's password isn't remembered: type it in Settings.
+Das Passwort des Netzwerkordners ist nicht gespeichert: Gib es in den Einstellungen ein.
+
+1. Scan the code with your phone, or open the address below in a browser.
+1. Scanne den Code mit deinem Handy oder öffne die Adresse unten in einem Browser.
+
+2. Sign in to Nextcloud and allow KaiPhotos.
+2. Melde dich bei Nextcloud an und erlaube KaiPhotos.
+
+[B] stop
+[B] abbrechen
+
+Asking the server...
+Server wird gefragt...
+
+KaiPhotos waits here, and then reads your files as the network folder. B stops.
+KaiPhotos wartet hier und liest dann deine Dateien als Netzwerkordner. B bricht ab.
+
+Nextcloud wasn't allowed in time.
+Nextcloud wurde nicht rechtzeitig erlaubt.
+
+Nextcloud's address (cloud.example.com)
+Adresse deiner Nextcloud (cloud.example.com)
+
+Sign in to Nextcloud
+Bei Nextcloud anmelden
+
+Signed in to Nextcloud as %s: its files are the network folder.
+Bei Nextcloud als %s angemeldet: Ihre Dateien sind der Netzwerkordner.
+
+Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app password is kept, which Nextcloud can revoke.
+Gib die Adresse deiner Nextcloud ein, öffne dann den Code auf dem Handy und erlaube KaiPhotos. Nur ein App-Passwort wird gespeichert, das Nextcloud widerrufen kann.

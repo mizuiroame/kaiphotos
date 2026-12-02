@@ -38,3 +38,10 @@ In a slideshow, A, B, ZR or a tap pause it; ← / → and L / R change photo.
 
 + opens it: look for photos again, Slideshow, View (order, groups, size), Settings
 and Exit. + again asks to exit, and + once more exits.
+
+## Settings
+
+↑ / ↓ choose a row, ← / → change it, A opens or does it; a tap picks a row and a tap on
+the picked one does it. B or Back goes back to the first page, + closes Settings.
+Network folder > Sign in to Nextcloud shows a QR code: B, + or a tap beside the panel
+stops waiting, and choosing the row again picks it up where it was.
