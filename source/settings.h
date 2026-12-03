@@ -12,6 +12,7 @@ typedef enum {
     SETTING_ABOUT,        // Its page; shows the version.
     // Library.
     SETTING_FOLDER,
+    SETTING_COPY_FOLDER,  // Where copies go (app_send.c).
     SETTING_CAPTURES,
     SETTING_CAPTURES_MEMORY,
     SETTING_RESCAN,

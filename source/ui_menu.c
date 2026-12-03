@@ -13,6 +13,9 @@
 #define PANEL_W 760
 #define ROW_H 48
 #define PAD 32
+#define HELP_PX 16
+#define HELP_LINE_H 24
+#define HELP_LINES 4
 
 void uiDrawBackdrop(int x, int y, int w, int h, bool out)
 {
@@ -39,6 +42,7 @@ static const char *menuTitle(const App *app)
     switch (app->menu_page) {
     case MENU_PAGE_SHOW: return T("Slideshow");
     case MENU_PAGE_VIEW: return T("View");
+    case MENU_PAGE_SEND: return T("Copy and share");
     default: return T("Exit KaiPhotos?");
     }
 }
@@ -63,10 +67,19 @@ static void drawMenuRow(const App *app, MenuItem item, bool picked, int x, int y
     uiHitAdd(x + 16, y, w, h, HIT_MENU_ITEM, item);
 }
 
+// Copy and share: what the row picked does, and where, under the rows.
+static void drawSendHelp(const App *app, MenuItem item, int x, int y)
+{
+    char text[NOTICE_TEXT_MAX];
+    appSendHelp(app, item, text, sizeof(text));
+    uiDrawWrapped(FONT_REGULAR, HELP_PX, x + PAD, y, MENU_W - 2 * PAD, HELP_LINE_H, HELP_LINES, text, COLOR_DIM);
+}
+
 void uiDrawMenu(const App *app)
 {
     MenuItem rows[MENU_MAX_ROWS];
-    int count = appMenuRows(app, rows), h = 76 + count * ROW_H + 20;
+    bool send = app->menu_page == MENU_PAGE_SEND;
+    int count = appMenuRows(app, rows), h = 76 + count * ROW_H + 20 + (send ? HELP_LINES * HELP_LINE_H + 8 : 0);
     int x = (GFX_WIDTH - MENU_W) / 2, y = (GFX_HEIGHT - h) / 2 - 20;
     uiDrawBackdrop(x, y, MENU_W, h, true);
     if (app->menu_page == MENU_PAGE_MAIN) {
@@ -83,6 +96,8 @@ void uiDrawMenu(const App *app)
     }
     for (int i = 0; i < count; i++)
         drawMenuRow(app, rows[i], app->menu_cursor == i, x, y + 76 + i * ROW_H);
+    if (send && app->menu_cursor < count)
+        drawSendHelp(app, rows[app->menu_cursor], x, y + 76 + count * ROW_H + 8);
 }
 
 void uiDrawWelcome(const App *app)
@@ -149,7 +164,8 @@ void uiDrawPicker(const App *app)
     int start = up ? -1 : 0, total = app->picker_count - start;
     int h = 110 + PICKER_ROWS * ROW_H + 60, x = (GFX_WIDTH - PANEL_W) / 2, y = (GFX_HEIGHT - h) / 2 - 24;
     uiDrawBackdrop(x, y, PANEL_W, h, true);
-    fontDraw(FONT_BOLD, 24, x + PAD, y + 18, T("Photos folder"), COLOR_TEXT);
+    fontDraw(FONT_BOLD, 24, x + PAD, y + 18, app->picker_copies ? T("Folder for copies") : T("Photos folder"),
+             COLOR_TEXT);
     fontDrawClipped(FONT_BOLD, 18, x + PAD, y + 58, PANEL_W - 2 * PAD, app->picker_path, COLOR_ACCENT);
     int at = app->picker_cursor - start, first = at - PICKER_ROWS / 2;
     if (first > total - PICKER_ROWS)

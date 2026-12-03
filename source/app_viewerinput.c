@@ -225,6 +225,7 @@ bool appViewerTap(App *app, int kind, int arg, int x, int y, uint64_t now_ns)
     case HIT_PHOTO_INFO: v->info = !v->info; break;
     case HIT_PHOTO_TURN: turnPhoto(app); break;
     case HIT_PHOTO_SHOW: appShowToggle(app, now_ns); break;
+    case HIT_PHOTO_SEND: appOpenSendPage(app); break;
     case HIT_SHOW_PAUSE: pauseShow(app, now_ns); break;
     default: return false;
     }

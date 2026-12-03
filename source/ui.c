@@ -100,11 +100,14 @@ static const char *overlayHelp(const App *app)
     case OVERLAY_WELCOME: return T("[^v] choose  [A] select  [+] exit");
     case OVERLAY_EXIT: return T("[^v] choose  [A] select  [B] back  [+] exit");
     case OVERLAY_MENU:
-        return app->menu_page == MENU_PAGE_VIEW ? T("[^v] choose  [<>] change  [B] back  [+] exit")
-                                                : T("[^v] choose  [A] select  [B] back  [+] exit");
+        return app->menu_page == MENU_PAGE_VIEW   ? T("[^v] choose  [<>] change  [B] back  [+] exit")
+               : app->menu_page == MENU_PAGE_SEND ? T("[^v] choose  [<>] change  [A] select  [B] back  [+] exit")
+                                                  : T("[^v] choose  [A] select  [B] back  [+] exit");
     case OVERLAY_PICKER: return T("[A] open the folder  [B] folder above  [Y] use this folder  [-] cancel");
     case OVERLAY_ABOUT: return T("[B] back");
-    case OVERLAY_NEXTCLOUD: return T("[B] stop");
+    case OVERLAY_NEXTCLOUD:
+    case OVERLAY_TRANSFER:
+    case OVERLAY_SHARE: return T("[B] stop");
     default: return T("[^v] choose  [<>] change  [A] select  [B] back  [+] close");
     }
 }
@@ -135,6 +138,8 @@ static void drawOverlay(const App *app)
     case OVERLAY_ABOUT: uiDrawAbout(); break;
     case OVERLAY_NEXTCLOUD: uiDrawNextcloud(); break;
     case OVERLAY_PICKER: uiDrawPicker(app); break;
+    case OVERLAY_TRANSFER: uiDrawTransfer(app); break;
+    case OVERLAY_SHARE: uiDrawShare(app); break;
     default: break;
     }
 }

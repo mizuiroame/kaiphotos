@@ -112,7 +112,7 @@ void settle(App *app)
 // What a tap could change, to tell whether it did anything.
 typedef struct {
     int view, overlay, menu_page, menu_cursor, settings_page, settings_cursor, welcome, picker_cursor, scroll, cursor;
-    int turn, show, info, bars, tap_waiting, quit, calls, folders, album, scanning;
+    int turn, show, info, bars, tap_waiting, quit, calls, folders, album, scanning, send, stopping, copies;
     size_t at, favorites;
     uint64_t notices;
     Config config;
@@ -131,6 +131,7 @@ static Snapshot snapshot(App *app)
     s.turn = app->viewer.turn, s.show = app->viewer.show.running, s.info = app->viewer.info, s.bars = app->viewer.bars;
     s.tap_waiting = app->viewer.tap_waiting, s.at = app->viewer.at, s.open = app->viewer.open;
     s.favorites = app->favorites.count, s.scanning = app->scan_asked;
+    s.send = app->send_what, s.stopping = g_stub_transfer.stopping, s.copies = app->picker_copies;
     s.config = app->config;
     for (int i = 0; i < app->notices.count; i++)
         s.notices += app->notices.items[i].length_ns + app->notices.items[i].id * 7;
@@ -461,7 +462,7 @@ static void menuScenes(App *app)
     press(app, HidNpadButton_B);
     expect(app->overlay == OVERLAY_NONE, "B closes the question");
     press(app, HidNpadButton_Plus);
-    app->menu_cursor = 3;
+    app->menu_cursor = 4;
     press(app, HidNpadButton_A);
     expect(app->overlay == OVERLAY_SETTINGS, "the menu opens Settings");
     render("settings", app);
@@ -784,6 +785,7 @@ int main(int argc, char **argv)
     captureScenes(&app);
     memoryScenes(&app);
     networkScenes(&app);
+    sendScenes(&app);
     viewerScenes(&app);
     showScenes(&app);
     errorScenes(&app);

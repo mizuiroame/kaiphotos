@@ -28,6 +28,9 @@ typedef enum {
     HIT_PICKER_ROW,     // arg: a folder; -1: the one above.
     HIT_PICKER_USE,     // This folder.
     HIT_PICKER_CANCEL,
+    HIT_TRANSFER_STOP,  // Stops copying or sending.
+    HIT_SHARE_STOP,     // Stops sharing on the local network.
+    HIT_PHOTO_SEND,     // The viewer's Copy and share.
     HIT_PHOTO,          // The photo: bars on and off; twice: zoom.
     HIT_PHOTO_PREV,     // The screen's sides.
     HIT_PHOTO_NEXT,

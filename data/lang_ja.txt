@@ -8,6 +8,9 @@ language = 日本語
 %d ms
 %d ミリ秒
 
+%d of %d
+%d / %d
+
 %d photo
 写真 %d 枚
 
@@ -58,6 +61,9 @@ language = 日本語
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] close
 [^v] 選ぶ  [<>] 変更  [A] 決定  [B] 戻る  [+] 閉じる
+
+[^v] choose  [<>] change  [A] select  [B] back  [+] exit
+[^v] 選ぶ  [<>] 変更  [A] 決定  [B] 戻る  [+] 終了
 
 [^v] choose  [<>] change  [B] back  [+] exit
 [^v] 選ぶ  [<>] 変更  [B] 戻る  [+] 終了
@@ -200,8 +206,26 @@ Close KaiPhotos and open it again to use the new version.
 Console captures
 本体のキャプチャー
 
+Copies made: %d, in %s.
+コピーしました：%d 枚（%s）。
+
+Copies on the microSD
+microSD へのコピー先
+
+Copies those from the console's memory and the network folder into %s, as new files. Photos already on the microSD are left out.
+本体保存メモリーとネットワークフォルダーの写真を、新しいファイルとして %s にコピーします。すでに microSD にある写真はコピーしません。
+
+Copy and share
+コピーと共有
+
+Copy to the microSD
+microSD にコピー
+
 Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
 microSD の %s に写真をコピーしてください。名前にアクセント記号、ñ、日本語を含むファイルは本体に表示されません。KaiDrop なら簡単な名前でコピーできます。
+
+Copying to the microSD
+microSD にコピー中
 
 Couldn't look: A tries again
 確認できませんでした：Aで再試行
@@ -233,6 +257,12 @@ Display
 Downloading %s... %d%%
 %s をダウンロード中... %d%%
 
+Each copy is a new file there. Nothing on the microSD is changed or removed.
+コピーはそこに新しいファイルとして作られます。microSD の中のものは変更も削除もされません。
+
+Each photo is written as a new file in the folder KaiPhotos at the network folder's top. Nothing there is changed or removed.
+写真はネットワークフォルダーの最上位にある KaiPhotos フォルダーに新しいファイルとして書き込まれます。そこにあるものは変更も削除もされません。
+
 Exit
 終了
 
@@ -251,6 +281,9 @@ Fade
 Favorites
 お気に入り
 
+Favorites (%d)
+お気に入り（%d）
+
 Feb
 2月
 
@@ -259,6 +292,9 @@ February
 
 Folder
 フォルダー
+
+Folder for copies
+コピー先のフォルダー
 
 Folders
 フォルダー
@@ -362,6 +398,12 @@ Language, colors, background, clock, and how photos are shown.
 Large
 大
 
+Left out, already in the network folder: %d.
+ネットワークフォルダーにすでにあるため除外：%d 枚。
+
+Left out, already on the microSD: %d.
+microSD にすでにあるため除外：%d 枚。
+
 Lens
 レンズ
 
@@ -425,17 +467,26 @@ No favorites yet
 No folders in this one.
 このフォルダーの中にフォルダーはありません。
 
+No free name for the copy.
+コピーに使える名前がありません。
+
 No photos here yet
 ここにはまだ写真がありません
 
 None
 なし
 
+Not copied: %d. %s
+コピーできなかった写真：%d 枚。%s
+
 Not grouped
 グループなし
 
 Not installed: A tries again
 インストールできませんでした：Aで再試行
+
+Not sent: %d. %s
+送れなかった写真：%d 枚。%s
 
 Nov
 11月
@@ -485,6 +536,12 @@ Photos
 Photos folder
 写真フォルダー
 
+Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos.
+家庭内ネットワークのパソコンや NAS にある写真：共有フォルダー（SMB）または Nextcloud などの WebDAV。KaiPhotos がそこに書き込むのは写真を送るときだけです：KaiPhotos フォルダーに新しいファイルを作ります。
+
+Pick a photo first.
+先に写真を選んでください。
+
 Pictures: libjpeg-turbo (IJG and BSD), libpng, libwebp (BSD), stb.
 画像: libjpeg-turbo (IJG と BSD)、libpng、libwebp (BSD)、stb。
 
@@ -533,6 +590,15 @@ Screen: photos are read at the screen's size. Best: bigger, for a sharper start 
 Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos aren't shown.
 本体が microSD に保存した画面写真 (Nintendo/Album): 写真とアルバムに表示、アルバムのみ、または探さない。動画は表示されません。
 
+Send to the network folder
+ネットワークフォルダーに送る
+
+Sending to the network folder
+ネットワークフォルダーに送信中
+
+Sent: %d, to %s.
+送りました：%d 枚（%s）。
+
 Sep
 9月
 
@@ -541,6 +607,9 @@ September
 
 Settings
 設定
+
+Share on the local network
+ローカルネットワークで共有
 
 Show only photos you have the right to show. No warranty.
 表示する権利のある写真だけを表示してください。無保証です。
@@ -566,6 +635,18 @@ Small
 Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
 一覧を速く表示するための、写真 (ネットワークフォルダーのものも) の小さなコピー (暗号化なし)。KaiPhotos のフォルダーに置かれます。上限を超えると、あまり使わないものから消えます。
 
+smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed or removed.
+Windows の共有フォルダーや Samba なら smb://PC/Photos、または WebDAV フォルダーのアドレス。写真は「写真」と「アルバム」に加わります。中のものは変更も削除もされません。
+
+Stop
+中止
+
+Stopped.
+中止しました。
+
+Stopping after this photo...
+この写真のあとで中止します...
+
 Taken
 撮影
 
@@ -578,11 +659,23 @@ The background image couldn't be opened.
 The clock at the top right.
 右上の時計です。
 
+The copy couldn't be written in the network folder.
+ネットワークフォルダーにコピーを書き込めませんでした。
+
+The copy couldn't be written on the microSD. Is it full?
+microSD にコピーを書き込めませんでした。空きはありますか？
+
+The copying couldn't start.
+コピーを始められませんでした。
+
 The download didn't match GitHub's checksum: nothing was changed.
 ダウンロードがGitHubのチェックサムと一致しませんでした：何も変更していません。
 
 The favorites couldn't be saved on the card.
 お気に入りをカードに保存できませんでした。
+
+The folder %s can't be made on the microSD.
+microSD にフォルダー %s を作れません。
 
 The folder %s can't be opened.
 フォルダー %s を開けません。
@@ -599,17 +692,26 @@ KaiPhotos の表示言語。KaiPhotos の config フォルダーにある lang �
 The network can't be used.
 ネットワークを使用できません。
 
+The network folder is full.
+ネットワークフォルダーに空きがありません。
+
 The new version couldn't be downloaded.
 新しいバージョンをダウンロードできませんでした。
 
 The new version couldn't be written to the card: nothing was changed.
 新しいバージョンをSDカードに書き込めませんでした：何も変更していません。
 
+The photo is too large to copy.
+写真が大きすぎてコピーできません。
+
 The photos folder can't be opened
 写真フォルダーを開けません
 
 The photos' folder, and the thumbnails kept on the card.
 写真フォルダーと、カードに保存されたサムネイル。
+
+The server doesn't let this user write there.
+サーバーがこのユーザーの書き込みを許可していません。
 
 The settings couldn't be saved on the card.
 設定をSDカードに保存できませんでした。
@@ -626,6 +728,12 @@ There are no photos to show.
 There isn't enough memory to show this photo.
 メモリが足りず、この写真を表示できません。
 
+These photos are already in the network folder.
+これらの写真はすでにネットワークフォルダーにあります。
+
+These photos are already on the microSD.
+これらの写真はすでに microSD にあります。
+
 This is %s: A looks now
 現在は %s：Aで今すぐ確認
 
@@ -634,6 +742,9 @@ This is the small preview kept inside it.
 
 This kind of picture can't be shown.
 この種類の画像は表示できません。
+
+This photo
+この写真
 
 This photo can't be read from the card.
 カードからこの写真を読み込めません。
@@ -649,6 +760,9 @@ This photo takes too long to show.
 
 This software is based in part on the work of the Independent JPEG Group.
 このソフトウェアの一部は Independent JPEG Group の成果に基づいています。
+
+Those shown (%d)
+表示中の写真（%d）
 
 Thumbnails kept, at most
 サムネイルの上限
@@ -685,9 +799,6 @@ KaiPhotos へようこそ
 
 Where are your photos? KaiPhotos only reads them: it never changes, moves or deletes one.
 写真はどこにありますか？ KaiPhotos は読み込むだけで、変更・移動・削除はしません。
-
-Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
-KaiPhotos が写真を探す場所: microSD のこのフォルダーとその中のフォルダー。中身は決して変更しません。
 
 Who made KaiPhotos, and the licenses of what it uses.
 KaiPhotos の作者と、使っているもののライセンス。
@@ -851,9 +962,6 @@ Nextcloud の応答を読み取れませんでした。
 No Nextcloud answered at that address.
 そのアドレスで Nextcloud が応答しませんでした。
 
-Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as Nextcloud's.
-家のネットワークにあるパソコンや NAS の写真を読み取り専用で表示します。共有フォルダー (SMB) か、Nextcloud などの WebDAV です。
-
 Saved: the password is only encoded on the card. Use a user that can only read the photos.
 保存しました。パスワードはカードにエンコードされるだけです。写真を読むことしかできないユーザーを使ってください。
 
@@ -862,9 +970,6 @@ Servers that don't sign (SMB)
 
 Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer.
 共有フォルダー: 古い NAS のように接続に署名しないサーバーも使います。オフのほうが安全です。
-
-smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed.
-Windows の共有フォルダーや Samba なら smb://PC/Photos、または WebDAV フォルダーのアドレス。写真は「写真」と「アルバム」に加わり、中身は一切変更されません。
 
 That isn't a network folder's address: \\PC\Photos, smb://, http:// or https://.
 ネットワークフォルダーのアドレスではありません: \\PC\Photos、smb://、http://、https://。
@@ -910,3 +1015,21 @@ Signed in to Nextcloud as %s: its files are the network folder.
 
 Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app password is kept, which Nextcloud can revoke.
 Nextcloud のアドレスを入力し、スマートフォンでコードを開いて KaiPhotos を許可します。保存されるのはアプリパスワードだけで、Nextcloud で取り消せます。
+
+Up to %d photos at a time.
+一度に %d 枚までです。
+
+Where + > Copy and share puts copies of photos from the console's memory or the network folder, as new files. At first the folder KaiPhotos in the photos' folder, so the copies show here too.
+＋ > コピーと共有 で、本体保存メモリーやネットワークフォルダーの写真のコピーを新しいファイルとして置く場所。最初は写真フォルダーの中の KaiPhotos フォルダーなので、コピーはここにも表示されます。
+
+Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed: copies you make are new files.
+KaiPhotos が写真を探す場所: microSD のこのフォルダーとその中のフォルダー。中身は決して変更しません。作ったコピーは新しいファイルです。
+
+Which photos: the one picked, all those shown here (this album or tab), or your favorites. Left and right change it.
+どの写真か：選んだ写真、ここに表示中のすべて（このアルバムやタブ）、またはお気に入り。左右で変えられます。
+
+While its page is open, a phone or computer on the same Wi-Fi can see and download these photos in a browser. Nothing can be sent to the console.
+このページを開いている間、同じ Wi-Fi のスマートフォンやパソコンのブラウザーでこれらの写真を見てダウンロードできます。本体には何も送れません。
+
+Writes them as new files in %s. Nothing there is changed or removed. Photos already in the network folder are left out.
+新しいファイルとして %s に書き込みます。そこにあるものは変更も削除もされません。すでにネットワークフォルダーにある写真は送りません。

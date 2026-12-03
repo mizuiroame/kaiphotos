@@ -29,3 +29,8 @@ void memoryScenes(App *app);
 // preview_network.c
 // The network folder: Settings > Network folder's rows, its photos' album and details, a scan that failed.
 void networkScenes(App *app);
+
+// preview_send.c
+// + > Copy and share: its page by buttons and taps, the viewer's button, the
+// transfer panel and what an end says, and Settings > Library's copies' folder.
+void sendScenes(App *app);

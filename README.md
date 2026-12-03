@@ -3,10 +3,11 @@
 An **open-source homebrew photo viewer** for **Switch 2** running
 [kaiHEN](https://github.com/ouncebrew/kaihen). Copy your photos to the microSD
 card, or share a folder on your home network, and KaiPhotos shows them by date,
-album and folder, with the console's own screenshots too. It only reads: no photo is
-ever changed, moved or deleted, and no photo leaves the console. Besides the network
-folder you set, the only thing it asks is a daily question to GitHub for its latest
-version, which you can turn off.
+album and folder, with the console's own screenshots too. No photo is ever changed,
+moved or deleted. It writes only when you ask it to: copies on the microSD, or photos
+sent to your network folder, always as new files. Besides the network folder you set,
+the only thing it asks is a daily question to GitHub for its latest version, which you
+can turn off.
 
 | Photos | Albums | Folders |
 |--------|--------|---------|
@@ -35,13 +36,25 @@ The photos in these pictures are drawn by a program, not real ones.
   join them if you turn that row on (off at first): they are read through the
   system's album service, the way NXGallery's Switch 2 build reads them, and a
   capture both in the memory and on the card shows once.
-- **A network folder**, read only: a Windows shared folder or Samba (SMB), or a
+- **A network folder**: a Windows shared folder or Samba (SMB), or a
   WebDAV folder (a NAS, Nextcloud). Settings > Network folder; **Sign in to Nextcloud**
   shows a code to open on your phone, and keeps only an app password that Nextcloud
   can revoke. Its photos join the
   timeline and its folders are albums. A shared folder's password is kept on the card
-  as its NT hash; a WebDAV one is only encoded, so use a user that can only read.
+  as its NT hash; a WebDAV one is only encoded. KaiPhotos writes there only when you
+  send photos to it (below); if you never will, use a user that can only read.
   [Privacy](docs/privacy.md)
+- **Copy and share** (+ > Copy and share, or the arrow button over a photo): the photo
+  picked, all those shown (the album or tab), or the favorites.
+  - **Copy to the microSD**: photos from the console's memory or the network folder
+    are copied into `KaiPhotos` in your photos' folder (Settings > Library > Copies on
+    the microSD chooses another). Photos already on the card are left out.
+  - **Send to the network folder**: photos from the card or the console's memory are
+    written into the folder `KaiPhotos` at the network folder's top. Photos already
+    in the network folder are left out.
+  - Each copy is a new file with a plain name (accents dropped, as the console hides
+    other names); if the name is taken, `-2`, `-3`... is added. Nothing is ever
+    replaced, changed or deleted. A panel shows how far it is, with a Stop.
 - **Zoom to every pixel**: the part on the screen is read again at full detail.
 - **A slideshow**, in order or shuffled, with a fade, and only wide photos if you like.
 - **The photo's details**: camera, exposure and size. Where it was taken stays hidden
@@ -58,7 +71,7 @@ The photos in these pictures are drawn by a program, not real ones.
 - **No videos**, and the pictures of an animation don't move. The console's video
   captures (`.mp4`) are not listed anywhere.
 - **No HEIC or AVIF**: they are listed, with a message. Many iPhone photos are HEIC.
-- **No editing, copying or deleting**, on purpose.
+- **No editing, moving or deleting**, on purpose.
 - Colors are shown as sRGB: color profiles (Display P3, Adobe RGB) and HDR are ignored.
 
 ## Install

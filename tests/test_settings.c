@@ -83,8 +83,9 @@ static void testPages(void)
     CHECK(settingsRowLabel(SETTING_COUNT)[0] == '\0' && settingsRowHelp((SettingRow)-1)[0] == '\0');
     CHECK(settingsOrderName(99)[0] && settingsGroupName(1)[0] && settingsGridName(-1)[0] && settingsShowOrderName(1)[0] &&
           settingsTransitionName(0)[0] && settingsQualityName(1)[0] && settingsCapturesName(9)[0]);
-    CHECK(settingsPageRows(SETTINGS_PAGE_LIBRARY, rows) > 2 && rows[1] == SETTING_CAPTURES &&
-          rows[2] == SETTING_CAPTURES_MEMORY && settingsRowEditable(SETTING_CAPTURES_MEMORY));
+    CHECK(settingsPageRows(SETTINGS_PAGE_LIBRARY, rows) > 3 && rows[1] == SETTING_COPY_FOLDER &&
+          rows[2] == SETTING_CAPTURES && rows[3] == SETTING_CAPTURES_MEMORY &&
+          settingsRowEditable(SETTING_CAPTURES_MEMORY) && !settingsRowEditable(SETTING_COPY_FOLDER));
     CHECK(settingsRowEditable(SETTING_CAPTURES) && settingsRowEditable(SETTING_UPDATE_AUTO) &&
           !settingsRowEditable(SETTING_UPDATE_NOW) && !settingsRowEditable(SETTING_CREDITS));
     CHECK(themeAccentColor(-1) == themeAccentColor(0) && themeAccentName(99)[0]);

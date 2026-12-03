@@ -28,6 +28,7 @@ An empty grid: A looks again, X chooses the folder (or their buttons).
 | Slideshow | ZR | ▶ |
 | Turn (on the screen only) | right stick pressed | the turn button |
 | Favorite / details | Y / X | the star / i |
+| Copy and share | + > Copy and share | the arrow button |
 | Bars | − | tap the middle |
 | Back | B | ◀ |
 
@@ -36,8 +37,12 @@ In a slideshow, A, B, ZR or a tap pause it; ← / → and L / R change photo.
 
 ## Menu
 
-+ opens it: look for photos again, Slideshow, View (order, groups, size), Settings
-and Exit. + again asks to exit, and + once more exits.
++ opens it: look for photos again, Slideshow, View (order, groups, size), Copy and
+share, Settings and Exit. + again asks to exit, and + once more exits.
+
+Copy and share: ↑ / ↓ choose a row; on Photos, ← / → (or A, or a tap) change which
+photos; A or a tap on Copy to the microSD or Send to the network folder starts it.
+While it works, B or a tap on Stop stops it after the photo at work.
 
 ## Settings
 

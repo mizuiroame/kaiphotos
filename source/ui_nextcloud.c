@@ -34,16 +34,19 @@ static bool encode(const char *text)
     return g_qr_ok;
 }
 
-static void drawCode(int x, int y)
+bool uiDrawQr(const char *text, int x, int y, int size)
 {
+    if (!encode(text))
+        return false;
     int modules = qrcodegen_getSize(g_qr), cells = modules + 2 * QR_BORDER;
-    int cell = QR_SIZE / cells, side = cell * cells;
-    gfxFillRect(x, y, QR_SIZE, QR_SIZE, GFX_RGB(0xFF, 0xFF, 0xFF));
-    int origin_x = x + (QR_SIZE - side) / 2 + QR_BORDER * cell, origin_y = y + (QR_SIZE - side) / 2 + QR_BORDER * cell;
+    int cell = size / cells, side = cell * cells;
+    gfxFillRect(x, y, size, size, GFX_RGB(0xFF, 0xFF, 0xFF));
+    int origin_x = x + (size - side) / 2 + QR_BORDER * cell, origin_y = y + (size - side) / 2 + QR_BORDER * cell;
     for (int my = 0; my < modules; my++)
         for (int mx = 0; mx < modules; mx++)
             if (qrcodegen_getModule(g_qr, mx, my))
                 gfxFillRect(origin_x + mx * cell, origin_y + my * cell, cell, cell, GFX_RGB(0, 0, 0));
+    return true;
 }
 
 void uiDrawNextcloud(void)
@@ -55,11 +58,10 @@ void uiDrawNextcloud(void)
     uiHitAdd(PANEL_X, top, PANEL_W, PANEL_H, HIT_BLOCK, 0);
     fontDraw(FONT_BOLD, 28, x, y, T("Sign in to Nextcloud"), COLOR_TEXT);
     y += 64;
-    if (phase != NC_PHASE_WAITING || !encode(login)) {
+    if (phase != NC_PHASE_WAITING || !uiDrawQr(login, x, y, QR_SIZE)) {
         fontDraw(FONT_REGULAR, 20, x, y, T("Asking the server..."), COLOR_DIM);
         return;
     }
-    drawCode(x, y);
     int text_x = x + QR_SIZE + PAD, text_w = PANEL_X + PANEL_W - PAD - text_x;
     static const char *const STEPS[] = {
         N_("1. Scan the code with your phone, or open the address below in a browser."),

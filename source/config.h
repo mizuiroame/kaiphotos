@@ -14,6 +14,7 @@ typedef enum { QUALITY_SCREEN, QUALITY_BEST, QUALITY_COUNT } ViewQuality;
 
 typedef struct {
     char library[PHOTO_PATH_MAX];  // The photos' folder; "" until one is chosen.
+    char copy_folder[PHOTO_PATH_MAX];  // Where copies go on the card; "": KaiPhotos in the library.
     int accent;                 // Theme accent, see theme.h.
     char background[CONFIG_BACKGROUND_MAX];  // An image in the Backgrounds folder; empty for none.
     int background_blur;        // BackgroundBlur.

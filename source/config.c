@@ -93,6 +93,8 @@ static void applyLine(Config *c, char *line)
             *flags[i].value = strcmp(value, "0") != 0;
     if (strcmp(key, "library") == 0 && strlen(value) < sizeof(c->library))
         strcpy(c->library, value);
+    else if (strcmp(key, "copy_folder") == 0 && strlen(value) < sizeof(c->copy_folder))
+        strcpy(c->copy_folder, value);
     else if (strcmp(key, "background") == 0 && strlen(value) < sizeof(c->background) && !strchr(value, '/'))
         strcpy(c->background, value);
     else if (strcmp(key, "update_checked") == 0)
@@ -153,6 +155,8 @@ bool configSave(const Config *config, const char *folder)
     // A line break in a name would make another setting.
     if (c->library[0] && !strpbrk(c->library, "\r\n"))
         at += snprintf(text + at, sizeof(text) - (size_t)at, "library=%s\n", c->library);
+    if (c->copy_folder[0] && !strpbrk(c->copy_folder, "\r\n"))
+        at += snprintf(text + at, sizeof(text) - (size_t)at, "copy_folder=%s\n", c->copy_folder);
     if (c->language[0] && !strpbrk(c->language, "\r\n"))
         at += snprintf(text + at, sizeof(text) - (size_t)at, "language=%s\n", c->language);
     if (c->background[0] && !strpbrk(c->background, "\r\n/"))

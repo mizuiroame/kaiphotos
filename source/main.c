@@ -16,6 +16,7 @@
 #include "input.h"
 #include "lang.h"
 #include "sysinfo.h"
+#include "transfernet.h"
 #include "ui.h"
 
 #define SCREEN_W 1280
@@ -144,6 +145,7 @@ int main(int argc, char **argv)
         !backgroundLoad(g_folder, app.config.background, app.config.background_blur))
         appNotify(&app, NOTICE_ERROR, T("The background image couldn't be opened."), nowNs());
     appNetworkStart(&app);  // The network folder's account, before the first scan looks in it.
+    transferNetUse();       // Photos are sent there only when asked (+ > Copy and share).
     appScan(&app, false, nowNs());
     appStartUpdates(&app, argc > 0 ? argv[0] : NULL);  // The network starts only if a check is due.
 
@@ -153,6 +155,7 @@ int main(int argc, char **argv)
     appFree(&app);
     loadExit();
     appNextcloudExit();  // A sign-in under way stops.
+    transferNetExit();   // After appFree, which stopped a transfer.
     appNetworkExit();  // After the loaders: none reads the folder any more.
     capsMemClose();  // The album service, if the captures in the console's memory were read.
     sysinfoExit();

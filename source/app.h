@@ -45,16 +45,24 @@ typedef enum {
     OVERLAY_ABOUT,
     OVERLAY_PICKER,    // Choosing the photos' folder.
     OVERLAY_NEXTCLOUD, // Signing in to Nextcloud: its page as a QR code (app_nextcloud.c).
+    OVERLAY_TRANSFER,  // Copying to the microSD or sending to the network folder (app_send.c).
+    OVERLAY_SHARE,     // Sharing on the local network (app_share.c).
 } Overlay;
 
-typedef enum { MENU_PAGE_MAIN, MENU_PAGE_SHOW, MENU_PAGE_VIEW, MENU_PAGE_EXIT, MENU_PAGE_COUNT } MenuPage;
 typedef enum {
-    MENU_RESCAN, MENU_SHOW, MENU_VIEW, MENU_SETTINGS, MENU_EXIT,
+    MENU_PAGE_MAIN, MENU_PAGE_SHOW, MENU_PAGE_VIEW, MENU_PAGE_SEND, MENU_PAGE_EXIT, MENU_PAGE_COUNT
+} MenuPage;
+typedef enum {
+    MENU_RESCAN, MENU_SHOW, MENU_VIEW, MENU_SEND, MENU_SETTINGS, MENU_EXIT,
     MENU_SHOW_THESE, MENU_SHOW_SHUFFLED, MENU_SHOW_FAVORITES,
     MENU_ORDER, MENU_GROUP, MENU_GRID,
+    MENU_SEND_WHAT, MENU_SEND_CARD, MENU_SEND_NETWORK, MENU_SEND_SHARE,
     MENU_EXIT_YES, MENU_EXIT_NO,
     MENU_ITEM_COUNT,
 } MenuItem;
+
+// Which photos + > Copy and share copies, sends or shares.
+typedef enum { SEND_THIS, SEND_THESE, SEND_FAVORITES, SEND_WHAT_COUNT } SendWhat;
 #define MENU_MAX_ROWS 6
 
 // A grid as it shows: what's in its cells, in order.
@@ -158,6 +166,9 @@ typedef struct {
     uint64_t frame_ns;           // The last frame's time.
     bool keep_awake;             // A slideshow runs: main.c tells the console.
     unsigned update_seen;        // The update status last said (app_update.c).
+    SendWhat send_what;          // + > Copy and share's photos (app_send.c).
+    unsigned transfer_seen;      // The copying's end last said.
+    bool picker_copies;          // The folder picker chooses the copies' folder, not the photos'.
     bool update_manual;          // Asked from Settings: "up to date" and failures are said.
     bool quit;
 } App;
@@ -293,3 +304,34 @@ void appUpdatesTick(App *app, uint64_t now_ns);
 void appUpdatesActivate(App *app, uint64_t now_ns);
 void appUpdatesToggle(App *app, uint64_t now_ns);
 void appUpdatesValue(const App *app, char *out, size_t size);
+
+// app_send.c: + > Copy and share, and copying to the microSD or sending to the network folder (transfer.h).
+// Its page, from the menu or the viewer's button; the photo picked is chosen if there is one.
+void appOpenSendPage(App *app);
+void appSendWhatValue(const App *app, char *out, size_t size);
+void appSendChangeWhat(App *app, int delta);
+// Copy (MENU_SEND_CARD), send (MENU_SEND_NETWORK) or share (MENU_SEND_SHARE).
+void appSendChoose(App *app, MenuItem item, uint64_t now_ns);
+// What a row of the page does, for the line under it.
+void appSendHelp(const App *app, MenuItem item, char *out, size_t size);
+// Once per frame: the transfer's end is said, and the panel closes.
+void appSendTick(App *app, uint64_t now_ns);
+// The transfer panel's Stop.
+void appSendStop(App *app);
+// The copies' folder on the card: Settings', or KaiPhotos in the photos' folder.
+void appCopyFolder(const App *app, char *out, size_t size);
+// The folder picker, for the copies' folder (Settings > Library).
+void appOpenCopyPicker(App *app);
+// The photos the page would take now (index places, in *out to free); how many.
+size_t appSendPhotos(App *app, uint32_t **out);
+// At exit: stops a transfer.
+void appSendExit(void);
+#ifdef KAI_SHARE
+// Share on the local network (app_share.c): its page, open only while it shares.
+void appShareOpen(App *app, uint64_t now_ns);
+void appShareTick(App *app, uint64_t now_ns);
+void appShareClose(App *app);
+void appShareExit(App *app);
+#endif
+// A photo the Favorites tab shows (app_grid.c).
+bool appFavoriteShown(const App *app, const Photo *p);

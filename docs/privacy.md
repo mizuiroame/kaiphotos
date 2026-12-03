@@ -1,6 +1,8 @@
 # Privacy
 
-- **No photo leaves the console.** Besides the network folder you set (below), the one thing KaiPhotos sends is the update
+- **No photo leaves the console unless you send it.** + > Copy and share > Send to
+  the network folder writes the photos you chose into the folder `KaiPhotos` at the
+  top of your network folder (below), and only then. Besides that folder, the one thing KaiPhotos sends is the update
   check: at most once a day (Settings > About > Check once a day, on at first; off
   stops it), and when you choose **Look for an update**, an HTTPS request to GitHub's
   API (`api.github.com/repos/mizuiroame/kaiphotos/releases/latest`) with KaiPhotos'
@@ -8,13 +10,17 @@
   comes from GitHub's download hosts. Nothing else: no accounts, no statistics.
   GitHub sees the request like any web request (your address, the time). The
   network is started only for this, and not at all while the check is off.
-- **The network folder** (Settings > Network folder) is only read: KaiPhotos lists
-  its folders and reads its photos, over SMB (signed, unless you allow servers that
+- **The network folder** (Settings > Network folder) is read: KaiPhotos lists
+  its folders and reads its photos. It writes there only when you choose Send to the
+  network folder: it makes the folder `KaiPhotos` at its top if it isn't there, and
+  writes each photo as a new file (an SMB create that fails if the name exists, or a
+  WebDAV `PUT` with `If-None-Match: *`); nothing there is ever replaced, changed or
+  deleted. It talks to the server over SMB (signed, unless you allow servers that
   don't sign) or WebDAV (HTTP or HTTPS; HTTPS certificates are always checked). Its
   address, user and password are in `config/network.txt`: a shared folder's password
   as its NT hash (it opens that share as the password does, but isn't the password),
   a WebDAV one only encoded (base64), because WebDAV's Basic sign-in needs the password
-  itself. Use a user that can only read the photos. **Sign in to Nextcloud** asks
+  itself. If you won't send photos, use a user that can only read them. **Sign in to Nextcloud** asks
   your server (`/index.php/login/v2`) for a sign-in page, shows it as a QR code, and
   asks the server every 2 seconds, for up to 20 minutes, whether you allowed it; then
   it keeps the app password Nextcloud made (revoke it in Nextcloud's Security
@@ -28,8 +34,13 @@
   only asked to list and read screenshots. Their thumbnails are kept on the card like
   any photo's (below), so they are **copies outside the console's memory**.
 - **Photos are only read.** KaiPhotos writes in its own folder (`config`, next to the
-  NRO) and nowhere else, except for making `sdmc:/photos` if you choose it on the
-  first run and it isn't there.
+  NRO), makes `sdmc:/photos` if you choose it on the first run and it isn't there,
+  and, only when you choose + > Copy and share > Copy to the microSD, writes copies
+  as new files in the copies' folder (`KaiPhotos` in your photos' folder at first;
+  Settings > Library > Copies on the microSD), making it if needed. A copy is written
+  as a `.kaiphotos-part` file and then renamed; a name already taken is never
+  replaced. Copies of captures in the console's memory are copies outside it, like
+  their thumbnails.
 - **Thumbnails** are kept in `config/thumbs`: they are small copies of your photos,
   **not encrypted**. Settings > Library says how much they take, limits them (512 MB
   at first, or none) and clears them.

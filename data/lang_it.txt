@@ -8,6 +8,9 @@ language = Italiano
 %d ms
 %d ms
 
+%d of %d
+%d di %d
+
 %d photo
 %d foto
 
@@ -58,6 +61,9 @@ language = Italiano
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] close
 [^v] scegli  [<>] cambia  [A] seleziona  [B] indietro  [+] chiudi
+
+[^v] choose  [<>] change  [A] select  [B] back  [+] exit
+[^v] scegli  [<>] cambia  [A] seleziona  [B] indietro  [+] esci
 
 [^v] choose  [<>] change  [B] back  [+] exit
 [^v] scegli  [<>] cambia  [B] indietro  [+] esci
@@ -200,8 +206,26 @@ Chiudi KaiPhotos e riaprilo per usare la nuova versione.
 Console captures
 Acquisizioni della console
 
+Copies made: %d, in %s.
+Copie fatte: %d, in %s.
+
+Copies on the microSD
+Copie sulla microSD
+
+Copies those from the console's memory and the network folder into %s, as new files. Photos already on the microSD are left out.
+Copia quelle della memoria della console e della cartella di rete in %s, come nuovi file. Le foto già sulla microSD vengono saltate.
+
+Copy and share
+Copia e condividi
+
+Copy to the microSD
+Copia sulla microSD
+
 Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
 Copia le tue foto in %s sulla microSD. La console nasconde i file con accenti, ñ o giapponese nel nome: KaiDrop li copia con nomi semplici.
+
+Copying to the microSD
+Copia sulla microSD in corso
 
 Couldn't look: A tries again
 Impossibile cercare: A riprova
@@ -233,6 +257,12 @@ Schermo
 Downloading %s... %d%%
 Download della %s... %d%%
 
+Each copy is a new file there. Nothing on the microSD is changed or removed.
+Ogni copia è un nuovo file lì. Niente sulla microSD viene modificato o eliminato.
+
+Each photo is written as a new file in the folder KaiPhotos at the network folder's top. Nothing there is changed or removed.
+Ogni foto viene scritta come nuovo file nella cartella KaiPhotos, in cima alla cartella di rete. Niente di ciò che c'è viene modificato o eliminato.
+
 Exit
 Esci
 
@@ -251,6 +281,9 @@ Dissolvenza
 Favorites
 Preferiti
 
+Favorites (%d)
+Preferiti (%d)
+
 Feb
 feb
 
@@ -259,6 +292,9 @@ febbraio
 
 Folder
 Cartella
+
+Folder for copies
+Cartella per le copie
 
 Folders
 Cartelle
@@ -362,6 +398,12 @@ Lingua, colori, sfondo, orologio e come si vedono le foto.
 Large
 Grande
 
+Left out, already in the network folder: %d.
+Saltate, già nella cartella di rete: %d.
+
+Left out, already on the microSD: %d.
+Saltate, già sulla microSD: %d.
+
 Lens
 Obiettivo
 
@@ -425,17 +467,26 @@ Ancora nessun preferito
 No folders in this one.
 Nessuna cartella in questa.
 
+No free name for the copy.
+Nessun nome libero per la copia.
+
 No photos here yet
 Ancora nessuna foto qui
 
 None
 Nessuno
 
+Not copied: %d. %s
+Non copiate: %d. %s
+
 Not grouped
 Senza gruppi
 
 Not installed: A tries again
 Non installata: A riprova
+
+Not sent: %d. %s
+Non inviate: %d. %s
 
 Nov
 nov
@@ -485,6 +536,12 @@ Foto
 Photos folder
 Cartella delle foto
 
+Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos.
+Foto su un computer o un NAS della rete di casa: una cartella condivisa (SMB) o WebDAV, come quella di Nextcloud. KaiPhotos ci scrive solo quando invii foto: nuovi file nella sua cartella KaiPhotos.
+
+Pick a photo first.
+Prima scegli una foto.
+
 Pictures: libjpeg-turbo (IJG and BSD), libpng, libwebp (BSD), stb.
 Immagini: libjpeg-turbo (IJG e BSD), libpng, libwebp (BSD), stb.
 
@@ -533,6 +590,15 @@ Schermo: le foto si leggono alla misura dello schermo. Migliore: più grandi, pe
 Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos aren't shown.
 Gli screenshot che la console ha salvato sulla microSD (Nintendo/Album): in Foto e come album a sé, solo come album, o non cercati. I video non vengono mostrati.
 
+Send to the network folder
+Invia alla cartella di rete
+
+Sending to the network folder
+Invio alla cartella di rete
+
+Sent: %d, to %s.
+Inviate: %d, in %s.
+
 Sep
 set
 
@@ -541,6 +607,9 @@ settembre
 
 Settings
 Impostazioni
+
+Share on the local network
+Condividi nella rete locale
 
 Show only photos you have the right to show. No warranty.
 Mostra solo foto che hai il diritto di mostrare. Senza garanzia.
@@ -566,6 +635,18 @@ Piccola
 Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
 Piccole copie delle tue foto (anche quelle della cartella di rete), non cifrate, nella cartella di KaiPhotos, perché le griglie siano rapide. Oltre questo, vanno via le meno usate.
 
+smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed or removed.
+smb://PC/Photos per una cartella condivisa di Windows o Samba, o l'indirizzo di una cartella WebDAV. Le sue foto si aggiungono a Foto e Album; niente viene mai modificato o eliminato.
+
+Stop
+Ferma
+
+Stopped.
+Interrotto.
+
+Stopping after this photo...
+Si ferma dopo questa foto...
+
 Taken
 Scattata
 
@@ -578,11 +659,23 @@ Impossibile aprire l'immagine di sfondo.
 The clock at the top right.
 L'orologio in alto a destra.
 
+The copy couldn't be written in the network folder.
+Non è stato possibile scrivere la copia nella cartella di rete.
+
+The copy couldn't be written on the microSD. Is it full?
+Non è stato possibile scrivere la copia sulla microSD. È piena?
+
+The copying couldn't start.
+Non è stato possibile iniziare la copia.
+
 The download didn't match GitHub's checksum: nothing was changed.
 Il download non corrisponde al checksum di GitHub: non è stato cambiato nulla.
 
 The favorites couldn't be saved on the card.
 Non è stato possibile salvare i preferiti sulla scheda.
+
+The folder %s can't be made on the microSD.
+Non si può creare la cartella %s sulla microSD.
 
 The folder %s can't be opened.
 Non si può aprire la cartella %s.
@@ -599,17 +692,26 @@ La lingua di KaiPhotos. Se ne possono aggiungere altre come file nella cartella 
 The network can't be used.
 Impossibile usare la rete.
 
+The network folder is full.
+La cartella di rete è piena.
+
 The new version couldn't be downloaded.
 Impossibile scaricare la nuova versione.
 
 The new version couldn't be written to the card: nothing was changed.
 Impossibile scrivere la nuova versione sulla scheda: non è stato cambiato nulla.
 
+The photo is too large to copy.
+La foto è troppo grande da copiare.
+
 The photos folder can't be opened
 Non si può aprire la cartella delle foto
 
 The photos' folder, and the thumbnails kept on the card.
 La cartella delle foto e le miniature conservate sulla scheda.
+
+The server doesn't let this user write there.
+Il server non permette a questo utente di scrivere lì.
 
 The settings couldn't be saved on the card.
 Impossibile salvare le impostazioni sulla scheda.
@@ -626,6 +728,12 @@ Non ci sono foto da mostrare.
 There isn't enough memory to show this photo.
 Non c'è abbastanza memoria per mostrare questa foto.
 
+These photos are already in the network folder.
+Queste foto sono già nella cartella di rete.
+
+These photos are already on the microSD.
+Queste foto sono già sulla microSD.
+
 This is %s: A looks now
 Questa è la %s: A cerca ora
 
@@ -634,6 +742,9 @@ Questa è la piccola anteprima che contiene.
 
 This kind of picture can't be shown.
 Questo tipo di immagine non si può mostrare.
+
+This photo
+Questa foto
 
 This photo can't be read from the card.
 Non si può leggere questa foto dalla scheda.
@@ -649,6 +760,9 @@ Questa foto richiede troppo tempo.
 
 This software is based in part on the work of the Independent JPEG Group.
 Questo software si basa in parte sul lavoro dell'Independent JPEG Group.
+
+Those shown (%d)
+Quelle mostrate (%d)
 
 Thumbnails kept, at most
 Miniature conservate, al massimo
@@ -685,9 +799,6 @@ Benvenuto in KaiPhotos
 
 Where are your photos? KaiPhotos only reads them: it never changes, moves or deletes one.
 Dove sono le tue foto? KaiPhotos le legge soltanto: non ne cambia, sposta o cancella nessuna.
-
-Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
-Dove KaiPhotos cerca le foto: questa cartella della microSD e quelle al suo interno. Nulla viene mai cambiato.
 
 Who made KaiPhotos, and the licenses of what it uses.
 Chi ha fatto KaiPhotos, e le licenze di ciò che usa.
@@ -851,9 +962,6 @@ Non è stato possibile leggere la risposta di Nextcloud.
 No Nextcloud answered at that address.
 Nessun Nextcloud ha risposto a quell'indirizzo.
 
-Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as Nextcloud's.
-Foto su un computer o un NAS della rete di casa, in sola lettura: una cartella condivisa (SMB) o WebDAV, come quella di Nextcloud.
-
 Saved: the password is only encoded on the card. Use a user that can only read the photos.
 Salvato: la password è solo codificata sulla scheda. Usa un utente che possa solo leggere le foto.
 
@@ -862,9 +970,6 @@ Server che non firmano (SMB)
 
 Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer.
 Cartelle condivise: anche un server che non firma la connessione, come alcuni NAS vecchi. Disattivato è più sicuro.
-
-smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed.
-smb://PC/Photos per una cartella condivisa di Windows o Samba, o l'indirizzo di una cartella WebDAV. Le sue foto si uniscono a Foto e Album; non vi si cambia mai nulla.
 
 That isn't a network folder's address: \\PC\Photos, smb://, http:// or https://.
 Non è l'indirizzo di una cartella di rete: \\PC\Photos, smb://, http:// o https://.
@@ -910,3 +1015,21 @@ Accesso a Nextcloud come %s: i suoi file sono la cartella di rete.
 
 Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app password is kept, which Nextcloud can revoke.
 Scrivi l'indirizzo del tuo Nextcloud, apri il codice sul telefono e consenti KaiPhotos. Si conserva solo una password per app, che Nextcloud può revocare.
+
+Up to %d photos at a time.
+Fino a %d foto alla volta.
+
+Where + > Copy and share puts copies of photos from the console's memory or the network folder, as new files. At first the folder KaiPhotos in the photos' folder, so the copies show here too.
+Dove + > Copia e condividi mette le copie delle foto della memoria della console o della cartella di rete, come nuovi file. All'inizio la cartella KaiPhotos in quella delle foto, così le copie si vedono anche qui.
+
+Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed: copies you make are new files.
+Dove KaiPhotos cerca le foto: questa cartella della microSD e quelle al suo interno. Nulla viene mai cambiato. Le copie che fai sono nuovi file.
+
+Which photos: the one picked, all those shown here (this album or tab), or your favorites. Left and right change it.
+Quali foto: quella scelta, tutte quelle mostrate qui (questo album o scheda) o i preferiti. Sinistra e destra lo cambiano.
+
+While its page is open, a phone or computer on the same Wi-Fi can see and download these photos in a browser. Nothing can be sent to the console.
+Finché la sua pagina è aperta, un telefono o un computer sulla stessa Wi-Fi può vedere e scaricare queste foto in un browser. Non si può inviare nulla alla console.
+
+Writes them as new files in %s. Nothing there is changed or removed. Photos already in the network folder are left out.
+Le scrive come nuovi file in %s. Niente di ciò che c'è viene modificato o eliminato. Le foto già nella cartella di rete vengono saltate.

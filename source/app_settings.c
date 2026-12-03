@@ -165,6 +165,8 @@ void appActivateSetting(App *app, int row, uint64_t now_ns)
         appUpdatesActivate(app, now_ns);
     } else if (row == SETTING_FOLDER) {
         appOpenPicker(app, OVERLAY_SETTINGS);
+    } else if (row == SETTING_COPY_FOLDER) {
+        appOpenCopyPicker(app);
     } else if (row == SETTING_RESCAN) {
         app->overlay = OVERLAY_NONE;
         appScan(app, true, now_ns);
@@ -193,6 +195,7 @@ void appSettingValue(const App *app, int row, char *out, size_t size)
     switch (row) {
     case SETTING_ABOUT: snprintf(out, size, "KaiPhotos %s", KAIPHOTOS_VERSION); break;
     case SETTING_FOLDER: snprintf(out, size, "%s", c->library); break;
+    case SETTING_COPY_FOLDER: appCopyFolder(app, out, size); break;
     case SETTING_CACHE_LIMIT:
         if (c->cache_mb)
             snprintf(out, size, "%d MB", c->cache_mb);

@@ -32,11 +32,15 @@ static bool memoryShown(const Photo *p, const App *a)
     return a->config.captures_memory || !capsMemIsPath(p->path);
 }
 
-static bool isFavorite(const Photo *p, const void *app)
+bool appFavoriteShown(const App *a, const Photo *p)
 {
-    const App *a = app;
     return favoritesHas(&a->favorites, p->path) && (a->config.captures != CAPTURES_OFF || !captureIsPath(p->path)) &&
            memoryShown(p, a);
+}
+
+static bool isFavorite(const Photo *p, const void *app)
+{
+    return appFavoriteShown(app, p);
 }
 
 // Photos: the console's captures too, if Settings says so.

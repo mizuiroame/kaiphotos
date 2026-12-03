@@ -10,7 +10,7 @@
 
 static const char *const ROW_LABELS[SETTING_COUNT] = {
     N_("Library"), N_("Slideshow"), N_("Display"), N_("About"),
-    N_("Photos folder"), N_("Console captures"), N_("Captures in the console's memory"), N_("Look for photos again"), N_("Thumbnails kept, at most"),
+    N_("Photos folder"), N_("Copies on the microSD"), N_("Console captures"), N_("Captures in the console's memory"), N_("Look for photos again"), N_("Thumbnails kept, at most"),
     N_("Clear the thumbnails"),
     N_("Network folder"), N_("Address"), N_("User and password"), N_("Sign in to Nextcloud"),
     N_("Test the connection"),
@@ -22,7 +22,7 @@ static const char *const ROW_LABELS[SETTING_COUNT] = {
 // Each page's rows, ended by SETTING_COUNT.
 static const SettingRow PAGE_ROWS[SETTINGS_PAGE_COUNT][SETTINGS_PAGE_MAX_ROWS] = {
     {SETTING_OPEN_LIBRARY, SETTING_OPEN_NETWORK, SETTING_OPEN_SHOW, SETTING_OPEN_DISPLAY, SETTING_ABOUT, SETTING_COUNT},
-    {SETTING_FOLDER, SETTING_CAPTURES, SETTING_CAPTURES_MEMORY, SETTING_RESCAN, SETTING_CACHE_LIMIT, SETTING_CACHE_CLEAR, SETTING_COUNT},
+    {SETTING_FOLDER, SETTING_COPY_FOLDER, SETTING_CAPTURES, SETTING_CAPTURES_MEMORY, SETTING_RESCAN, SETTING_CACHE_LIMIT, SETTING_CACHE_CLEAR, SETTING_COUNT},
     {SETTING_SHOW_SECONDS, SETTING_SHOW_ORDER, SETTING_SHOW_TRANSITION, SETTING_SHOW_LANDSCAPE, SETTING_COUNT},
     {SETTING_LANGUAGE, SETTING_ACCENT, SETTING_BACKGROUND, SETTING_BLUR, SETTING_CLOCK, SETTING_QUALITY, SETTING_GPS,
      SETTING_COUNT},
@@ -83,7 +83,10 @@ const char *settingsRowHelp(SettingRow row)
         N_("How long each photo stays, their order, and how one follows another."),
         N_("Language, colors, background, clock, and how photos are shown."),
         N_("Version, credits and licenses, and updates."),
-        N_("Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed."),
+        N_("Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever "
+           "changed: copies you make are new files."),
+        N_("Where + > Copy and share puts copies of photos from the console's memory or the network folder, as new "
+           "files. At first the folder KaiPhotos in the photos' folder, so the copies show here too."),
         N_("Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only "
            "as the album, or not looked for. Videos aren't shown."),
         N_("Also the screenshots kept in the console's memory, read through the system's album service. Off at "
@@ -92,10 +95,10 @@ const char *settingsRowHelp(SettingRow row)
         N_("Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so "
            "the grids come quickly. Over this, the ones used least go."),
         N_("Removes the small copies from the card. Your photos stay as they are."),
-        N_("Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as "
-           "Nextcloud's."),
+        N_("Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as "
+           "Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos."),
         N_("smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join "
-           "Photos and Albums; nothing in it is ever changed."),
+           "Photos and Albums; nothing in it is ever changed or removed."),
         N_("If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only "
            "encoded: use a user that can only read."),
         N_("Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app "

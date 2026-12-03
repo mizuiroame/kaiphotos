@@ -23,6 +23,11 @@ void uiDrawSettings(const App *app);
 void uiDrawAbout(void);
 // ui_nextcloud.c
 void uiDrawNextcloud(void);
+// A QR code of text, side pixels wide with its white border, at (x, y). False if it can't be made.
+bool uiDrawQr(const char *text, int x, int y, int side);
+// ui_send.c: copying or sending (app_send.c), and sharing on the local network (app_share.c).
+void uiDrawTransfer(const App *app);
+void uiDrawShare(const App *app);
 // A panel over the view, which takes no taps; one beside the panel closes it, if out.
 void uiDrawBackdrop(int x, int y, int w, int h, bool out);
 // The picked row of a panel.

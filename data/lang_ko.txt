@@ -8,6 +8,9 @@ language = 한국어
 %d ms
 %d ms
 
+%d of %d
+%d / %d
+
 %d photo
 사진 %d장
 
@@ -58,6 +61,9 @@ language = 한국어
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] close
 [^v] 선택  [<>] 변경  [A] 결정  [B] 뒤로  [+] 닫기
+
+[^v] choose  [<>] change  [A] select  [B] back  [+] exit
+[^v] 선택  [<>] 변경  [A] 결정  [B] 뒤로  [+] 종료
 
 [^v] choose  [<>] change  [B] back  [+] exit
 [^v] 선택  [<>] 변경  [B] 뒤로  [+] 종료
@@ -200,8 +206,26 @@ Close KaiPhotos and open it again to use the new version.
 Console captures
 본체 캡처
 
+Copies made: %d, in %s.
+복사함: %d장, 위치 %s.
+
+Copies on the microSD
+microSD 복사 위치
+
+Copies those from the console's memory and the network folder into %s, as new files. Photos already on the microSD are left out.
+본체 메모리와 네트워크 폴더의 사진을 새 파일로 %s에 복사합니다. 이미 microSD에 있는 사진은 건너뜁니다.
+
+Copy and share
+복사 및 공유
+
+Copy to the microSD
+microSD에 복사
+
 Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
 microSD의 %s에 사진을 복사하세요. 이름에 악센트, ñ, 일본어 등이 있는 파일은 본체가 숨깁니다. KaiDrop은 단순한 이름으로 복사합니다.
+
+Copying to the microSD
+microSD에 복사 중
 
 Couldn't look: A tries again
 확인하지 못했습니다: A로 다시 시도
@@ -233,6 +257,12 @@ Display
 Downloading %s... %d%%
 %s 내려받는 중... %d%%
 
+Each copy is a new file there. Nothing on the microSD is changed or removed.
+복사본은 그곳에 새 파일로 만들어집니다. microSD의 어떤 것도 변경되거나 삭제되지 않습니다.
+
+Each photo is written as a new file in the folder KaiPhotos at the network folder's top. Nothing there is changed or removed.
+사진은 네트워크 폴더 맨 위의 KaiPhotos 폴더에 새 파일로 기록됩니다. 그곳의 어떤 것도 변경되거나 삭제되지 않습니다.
+
 Exit
 종료
 
@@ -251,6 +281,9 @@ Fade
 Favorites
 즐겨찾기
 
+Favorites (%d)
+즐겨찾기 (%d)
+
 Feb
 2월
 
@@ -259,6 +292,9 @@ February
 
 Folder
 폴더
+
+Folder for copies
+복사본 폴더
 
 Folders
 폴더
@@ -362,6 +398,12 @@ Language, colors, background, clock, and how photos are shown.
 Large
 크게
 
+Left out, already in the network folder: %d.
+이미 네트워크 폴더에 있어 건너뜀: %d장.
+
+Left out, already on the microSD: %d.
+이미 microSD에 있어 건너뜀: %d장.
+
 Lens
 렌즈
 
@@ -425,17 +467,26 @@ No favorites yet
 No folders in this one.
 이 폴더 안에는 폴더가 없습니다.
 
+No free name for the copy.
+복사본에 쓸 수 있는 이름이 없습니다.
+
 No photos here yet
 아직 사진이 없습니다
 
 None
 없음
 
+Not copied: %d. %s
+복사하지 못함: %d장. %s
+
 Not grouped
 묶지 않음
 
 Not installed: A tries again
 설치하지 못했습니다: A로 다시 시도
+
+Not sent: %d. %s
+보내지 못함: %d장. %s
 
 Nov
 11월
@@ -485,6 +536,12 @@ Photos
 Photos folder
 사진 폴더
 
+Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos.
+집 네트워크의 컴퓨터나 NAS에 있는 사진: 공유 폴더(SMB) 또는 Nextcloud 같은 WebDAV. KaiPhotos는 사진을 보낼 때만 그곳에 씁니다: KaiPhotos 폴더에 새 파일을 만듭니다.
+
+Pick a photo first.
+먼저 사진을 고르세요.
+
 Pictures: libjpeg-turbo (IJG and BSD), libpng, libwebp (BSD), stb.
 이미지: libjpeg-turbo (IJG, BSD), libpng, libwebp (BSD), stb.
 
@@ -533,6 +590,15 @@ Screen: photos are read at the screen's size. Best: bigger, for a sharper start 
 Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos aren't shown.
 본체가 microSD에 저장한 스크린샷 (Nintendo/Album): 사진과 앨범에 표시, 앨범에만, 또는 찾지 않음. 동영상은 표시되지 않습니다.
 
+Send to the network folder
+네트워크 폴더로 보내기
+
+Sending to the network folder
+네트워크 폴더로 보내는 중
+
+Sent: %d, to %s.
+보냄: %d장, 위치 %s.
+
 Sep
 9월
 
@@ -541,6 +607,9 @@ September
 
 Settings
 설정
+
+Share on the local network
+로컬 네트워크에서 공유
 
 Show only photos you have the right to show. No warranty.
 보여 줄 권리가 있는 사진만 표시하세요. 보증이 없습니다.
@@ -566,6 +635,18 @@ Small
 Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
 목록을 빠르게 보여 주기 위해 KaiPhotos 폴더에 두는, 암호화되지 않은 작은 사진 사본입니다 (네트워크 폴더의 사진도). 한도를 넘으면 가장 덜 쓴 것부터 사라집니다.
 
+smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed or removed.
+Windows 공유 폴더나 Samba는 smb://PC/Photos, 또는 WebDAV 폴더 주소. 그 사진은 사진과 앨범에 추가되며, 그 안의 어떤 것도 변경되거나 삭제되지 않습니다.
+
+Stop
+중지
+
+Stopped.
+중지했습니다.
+
+Stopping after this photo...
+이 사진 다음에 중지합니다...
+
 Taken
 촬영
 
@@ -578,11 +659,23 @@ The background image couldn't be opened.
 The clock at the top right.
 오른쪽 위에 표시되는 시계입니다.
 
+The copy couldn't be written in the network folder.
+네트워크 폴더에 복사본을 쓸 수 없습니다.
+
+The copy couldn't be written on the microSD. Is it full?
+microSD에 복사본을 쓸 수 없습니다. 가득 찼나요?
+
+The copying couldn't start.
+복사를 시작할 수 없습니다.
+
 The download didn't match GitHub's checksum: nothing was changed.
 내려받은 파일이 GitHub의 체크섬과 맞지 않습니다: 아무것도 바꾸지 않았습니다.
 
 The favorites couldn't be saved on the card.
 즐겨찾기를 카드에 저장할 수 없습니다.
+
+The folder %s can't be made on the microSD.
+microSD에 %s 폴더를 만들 수 없습니다.
 
 The folder %s can't be opened.
 %s 폴더를 열 수 없습니다.
@@ -599,17 +692,26 @@ KaiPhotos의 표시 언어. KaiPhotos의 config 폴더 안 lang 폴더에 파일
 The network can't be used.
 네트워크를 사용할 수 없습니다.
 
+The network folder is full.
+네트워크 폴더가 가득 찼습니다.
+
 The new version couldn't be downloaded.
 새 버전을 내려받을 수 없었습니다.
 
 The new version couldn't be written to the card: nothing was changed.
 새 버전을 SD 카드에 쓸 수 없었습니다: 아무것도 바꾸지 않았습니다.
 
+The photo is too large to copy.
+사진이 너무 커서 복사할 수 없습니다.
+
 The photos folder can't be opened
 사진 폴더를 열 수 없습니다
 
 The photos' folder, and the thumbnails kept on the card.
 사진 폴더와 카드에 저장된 썸네일.
+
+The server doesn't let this user write there.
+서버가 이 사용자의 쓰기를 허용하지 않습니다.
 
 The settings couldn't be saved on the card.
 설정을 SD 카드에 저장할 수 없었습니다.
@@ -626,6 +728,12 @@ There are no photos to show.
 There isn't enough memory to show this photo.
 메모리가 부족해 이 사진을 표시할 수 없습니다.
 
+These photos are already in the network folder.
+이 사진들은 이미 네트워크 폴더에 있습니다.
+
+These photos are already on the microSD.
+이 사진들은 이미 microSD에 있습니다.
+
 This is %s: A looks now
 현재 %s: A로 지금 확인
 
@@ -634,6 +742,9 @@ This is the small preview kept inside it.
 
 This kind of picture can't be shown.
 이 종류의 이미지는 표시할 수 없습니다.
+
+This photo
+이 사진
 
 This photo can't be read from the card.
 카드에서 이 사진을 읽을 수 없습니다.
@@ -649,6 +760,9 @@ This photo takes too long to show.
 
 This software is based in part on the work of the Independent JPEG Group.
 이 소프트웨어는 일부 Independent JPEG Group의 작업에 기반합니다.
+
+Those shown (%d)
+표시된 사진 (%d)
 
 Thumbnails kept, at most
 썸네일 저장 한도
@@ -685,9 +799,6 @@ KaiPhotos에 오신 것을 환영합니다
 
 Where are your photos? KaiPhotos only reads them: it never changes, moves or deletes one.
 사진은 어디에 있나요? KaiPhotos는 읽기만 하며 바꾸거나 옮기거나 지우지 않습니다.
-
-Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
-KaiPhotos가 사진을 찾는 곳: microSD의 이 폴더와 그 안의 폴더들. 내용은 절대 바꾸지 않습니다.
 
 Who made KaiPhotos, and the licenses of what it uses.
 KaiPhotos를 만든 사람과 사용하는 것들의 라이선스.
@@ -851,9 +962,6 @@ Nextcloud의 응답을 읽을 수 없습니다.
 No Nextcloud answered at that address.
 그 주소에서 Nextcloud가 응답하지 않았습니다.
 
-Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as Nextcloud's.
-집 네트워크의 컴퓨터나 NAS에 있는 사진을 읽기 전용으로 봅니다: 공유 폴더(SMB) 또는 Nextcloud 같은 WebDAV.
-
 Saved: the password is only encoded on the card. Use a user that can only read the photos.
 저장했습니다: 비밀번호는 카드에 인코딩만 됩니다. 사진을 읽기만 할 수 있는 사용자를 쓰세요.
 
@@ -862,9 +970,6 @@ Servers that don't sign (SMB)
 
 Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer.
 공유 폴더: 오래된 NAS처럼 연결에 서명하지 않는 서버도 씁니다. 끄는 것이 더 안전합니다.
-
-smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed.
-Windows 공유 폴더나 Samba는 smb://PC/Photos, 또는 WebDAV 폴더의 주소. 사진이 사진과 앨범에 더해지며, 그 안의 것은 절대 바뀌지 않습니다.
 
 That isn't a network folder's address: \\PC\Photos, smb://, http:// or https://.
 네트워크 폴더 주소가 아닙니다: \\PC\Photos, smb://, http:// 또는 https://.
@@ -910,3 +1015,21 @@ Signed in to Nextcloud as %s: its files are the network folder.
 
 Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app password is kept, which Nextcloud can revoke.
 Nextcloud 주소를 입력한 뒤 휴대폰에서 코드를 열고 KaiPhotos를 허용하세요. 앱 비밀번호만 저장되며, Nextcloud에서 취소할 수 있습니다.
+
+Up to %d photos at a time.
+한 번에 최대 %d장입니다.
+
+Where + > Copy and share puts copies of photos from the console's memory or the network folder, as new files. At first the folder KaiPhotos in the photos' folder, so the copies show here too.
++ > 복사 및 공유가 본체 메모리나 네트워크 폴더 사진의 복사본을 새 파일로 두는 곳. 처음에는 사진 폴더 안의 KaiPhotos 폴더라서 복사본이 여기에도 표시됩니다.
+
+Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed: copies you make are new files.
+KaiPhotos가 사진을 찾는 곳: microSD의 이 폴더와 그 안의 폴더들. 내용은 절대 바꾸지 않습니다. 만든 복사본은 새 파일입니다.
+
+Which photos: the one picked, all those shown here (this album or tab), or your favorites. Left and right change it.
+어떤 사진: 고른 사진, 여기 표시된 모든 사진(이 앨범이나 탭), 또는 즐겨찾기. 왼쪽과 오른쪽으로 바꿉니다.
+
+While its page is open, a phone or computer on the same Wi-Fi can see and download these photos in a browser. Nothing can be sent to the console.
+이 페이지가 열려 있는 동안 같은 Wi-Fi의 휴대폰이나 컴퓨터가 브라우저에서 이 사진들을 보고 내려받을 수 있습니다. 본체로는 아무것도 보낼 수 없습니다.
+
+Writes them as new files in %s. Nothing there is changed or removed. Photos already in the network folder are left out.
+새 파일로 %s에 씁니다. 그곳의 어떤 것도 변경되거나 삭제되지 않습니다. 이미 네트워크 폴더에 있는 사진은 건너뜁니다.

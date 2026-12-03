@@ -136,6 +136,16 @@ static void drawTurnIcon(float cx, float cy)
     gfxTriangle(cx + 1.0f, cy - 14.0f, cx + 1.0f, cy - 4.0f, cx + 8.0f, cy - 9.0f, COLOR_TEXT);
 }
 
+// Copy and share: an arrow up out of a tray.
+static void drawSendIcon(float cx, float cy)
+{
+    gfxFillRect((int)cx - 2, (int)cy - 6, 4, 13, COLOR_TEXT);
+    gfxTriangle(cx - 8.0f, cy - 5.0f, cx + 8.0f, cy - 5.0f, cx, cy - 14.0f, COLOR_TEXT);
+    gfxFillRect((int)cx - 11, (int)cy + 10, 22, 3, COLOR_TEXT);
+    gfxFillRect((int)cx - 11, (int)cy + 2, 3, 10, COLOR_TEXT);
+    gfxFillRect((int)cx + 8, (int)cy + 2, 3, 10, COLOR_TEXT);
+}
+
 // The date, or the name for a photo without one; and its place among the rest.
 static void drawTitle(const App *app, const Photo *p, int x, int max_w)
 {
@@ -169,6 +179,9 @@ static void drawTopBar(App *app, const Photo *p, uint32_t photo)
     drawRoundButton(x, y, HIT_PHOTO_STAR);
     bool on = appIsFavorite(app, photo);
     uiDrawStar((float)x + BUTTON / 2.0f, mid, 12.0f, on, on ? COLOR_STAR : COLOR_TEXT);
+    x -= BUTTON + 8;
+    drawRoundButton(x, y, HIT_PHOTO_SEND);
+    drawSendIcon((float)x + BUTTON / 2.0f, mid);
     drawTitle(app, p, MARGIN + 40, x - MARGIN - 60);
 }
 

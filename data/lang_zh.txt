@@ -8,6 +8,9 @@ language = 简体中文
 %d ms
 %d 毫秒
 
+%d of %d
+%d / %d
+
 %d photo
 %d 张照片
 
@@ -58,6 +61,9 @@ language = 简体中文
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] close
 [^v] 选择  [<>] 更改  [A] 确定  [B] 返回  [+] 关闭
+
+[^v] choose  [<>] change  [A] select  [B] back  [+] exit
+[^v] 选择  [<>] 更改  [A] 确定  [B] 返回  [+] 退出
 
 [^v] choose  [<>] change  [B] back  [+] exit
 [^v] 选择  [<>] 更改  [B] 返回  [+] 退出
@@ -200,8 +206,26 @@ Close KaiPhotos and open it again to use the new version.
 Console captures
 主机截图
 
+Copies made: %d, in %s.
+已复制：%d 张，位于 %s。
+
+Copies on the microSD
+microSD 上的副本
+
+Copies those from the console's memory and the network folder into %s, as new files. Photos already on the microSD are left out.
+将主机内存和网络文件夹中的照片作为新文件复制到 %s。已在 microSD 上的照片会被跳过。
+
+Copy and share
+复制和共享
+
+Copy to the microSD
+复制到 microSD
+
 Copy your photos to %s on the microSD. The console hides files with accents, ñ or Japanese in their names: KaiDrop copies them under plain names.
 请将照片复制到 microSD 的 %s。主机会隐藏文件名含重音符、ñ 或日文的文件：KaiDrop 会以简单的名称复制。
+
+Copying to the microSD
+正在复制到 microSD
 
 Couldn't look: A tries again
 无法检查：按 A 重试
@@ -233,6 +257,12 @@ Display
 Downloading %s... %d%%
 正在下载 %s... %d%%
 
+Each copy is a new file there. Nothing on the microSD is changed or removed.
+每个副本都是那里的新文件。microSD 上的任何内容都不会被更改或删除。
+
+Each photo is written as a new file in the folder KaiPhotos at the network folder's top. Nothing there is changed or removed.
+每张照片都会作为新文件写入网络文件夹顶层的 KaiPhotos 文件夹。那里的任何内容都不会被更改或删除。
+
 Exit
 退出
 
@@ -251,6 +281,9 @@ Fade
 Favorites
 收藏
 
+Favorites (%d)
+收藏（%d）
+
 Feb
 2月
 
@@ -259,6 +292,9 @@ February
 
 Folder
 文件夹
+
+Folder for copies
+副本文件夹
 
 Folders
 文件夹
@@ -362,6 +398,12 @@ Language, colors, background, clock, and how photos are shown.
 Large
 大
 
+Left out, already in the network folder: %d.
+已在网络文件夹中而跳过：%d 张。
+
+Left out, already on the microSD: %d.
+已在 microSD 上而跳过：%d 张。
+
 Lens
 镜头
 
@@ -425,17 +467,26 @@ No favorites yet
 No folders in this one.
 此文件夹中没有文件夹。
 
+No free name for the copy.
+没有可用于副本的名称。
+
 No photos here yet
 这里还没有照片
 
 None
 无
 
+Not copied: %d. %s
+未复制：%d 张。%s
+
 Not grouped
 不分组
 
 Not installed: A tries again
 未安装：按 A 重试
+
+Not sent: %d. %s
+未发送：%d 张。%s
 
 Nov
 11月
@@ -485,6 +536,12 @@ Photos
 Photos folder
 照片文件夹
 
+Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos.
+家庭网络中电脑或 NAS 上的照片：共享文件夹（SMB）或 WebDAV（如 Nextcloud）。KaiPhotos 只在你发送照片时才写入：在其 KaiPhotos 文件夹中创建新文件。
+
+Pick a photo first.
+请先选择一张照片。
+
 Pictures: libjpeg-turbo (IJG and BSD), libpng, libwebp (BSD), stb.
 图片：libjpeg-turbo（IJG 和 BSD）、libpng、libwebp (BSD)、stb。
 
@@ -533,6 +590,15 @@ Screen: photos are read at the screen's size. Best: bigger, for a sharper start 
 Screenshots the console saved on the microSD (Nintendo/Album): in Photos and as their own album, only as the album, or not looked for. Videos aren't shown.
 主机保存在 microSD 上的截图 (Nintendo/Album)：显示在照片和单独的相册中、仅在相册中，或不查找。不显示视频。
 
+Send to the network folder
+发送到网络文件夹
+
+Sending to the network folder
+正在发送到网络文件夹
+
+Sent: %d, to %s.
+已发送：%d 张，到 %s。
+
 Sep
 9月
 
@@ -541,6 +607,9 @@ September
 
 Settings
 设置
+
+Share on the local network
+在局域网中共享
 
 Show only photos you have the right to show. No warranty.
 请只显示您有权显示的照片。不提供担保。
@@ -566,6 +635,18 @@ Small
 Small copies of your photos (the network folder's too), not encrypted, in KaiPhotos' own folder, so the grids come quickly. Over this, the ones used least go.
 照片（包括网络文件夹中的）的小副本（未加密），存放在 KaiPhotos 的文件夹中，使网格快速显示。超过上限时，最少使用的会被删除。
 
+smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed or removed.
+Windows 共享文件夹或 Samba 用 smb://PC/Photos，或填写 WebDAV 文件夹的地址。其中的照片会加入“照片”和“相册”；其中的任何内容都不会被更改或删除。
+
+Stop
+停止
+
+Stopped.
+已停止。
+
+Stopping after this photo...
+此照片完成后停止...
+
 Taken
 拍摄
 
@@ -578,11 +659,23 @@ The background image couldn't be opened.
 The clock at the top right.
 右上角的时钟。
 
+The copy couldn't be written in the network folder.
+无法将副本写入网络文件夹。
+
+The copy couldn't be written on the microSD. Is it full?
+无法将副本写入 microSD。是否已满？
+
+The copying couldn't start.
+无法开始复制。
+
 The download didn't match GitHub's checksum: nothing was changed.
 下载内容与 GitHub 的校验和不符：未做任何更改。
 
 The favorites couldn't be saved on the card.
 无法将收藏保存到卡上。
+
+The folder %s can't be made on the microSD.
+无法在 microSD 上创建文件夹 %s。
 
 The folder %s can't be opened.
 无法打开文件夹 %s。
@@ -599,17 +692,26 @@ KaiPhotos 的显示语言。可在 KaiPhotos 的 config 文件夹中的 lang 文
 The network can't be used.
 无法使用网络。
 
+The network folder is full.
+网络文件夹已满。
+
 The new version couldn't be downloaded.
 无法下载新版本。
 
 The new version couldn't be written to the card: nothing was changed.
 无法将新版本写入SD卡：未做任何更改。
 
+The photo is too large to copy.
+照片太大，无法复制。
+
 The photos folder can't be opened
 无法打开照片文件夹
 
 The photos' folder, and the thumbnails kept on the card.
 照片文件夹，以及保存在卡上的缩略图。
+
+The server doesn't let this user write there.
+服务器不允许该用户在那里写入。
 
 The settings couldn't be saved on the card.
 无法将设置保存到SD卡。
@@ -626,6 +728,12 @@ There are no photos to show.
 There isn't enough memory to show this photo.
 内存不足，无法显示此照片。
 
+These photos are already in the network folder.
+这些照片已在网络文件夹中。
+
+These photos are already on the microSD.
+这些照片已在 microSD 上。
+
 This is %s: A looks now
 当前为 %s：按 A 立即检查
 
@@ -634,6 +742,9 @@ This is the small preview kept inside it.
 
 This kind of picture can't be shown.
 无法显示此类图片。
+
+This photo
+这张照片
 
 This photo can't be read from the card.
 无法从卡上读取此照片。
@@ -649,6 +760,9 @@ This photo takes too long to show.
 
 This software is based in part on the work of the Independent JPEG Group.
 本软件部分基于 Independent JPEG Group 的成果。
+
+Those shown (%d)
+显示的照片（%d）
 
 Thumbnails kept, at most
 缩略图上限
@@ -685,9 +799,6 @@ Welcome to KaiPhotos
 
 Where are your photos? KaiPhotos only reads them: it never changes, moves or deletes one.
 您的照片在哪里？KaiPhotos 只读取照片：绝不更改、移动或删除。
-
-Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed.
-KaiPhotos 查找照片的位置：microSD 上的此文件夹及其中的文件夹。其内容绝不会被更改。
 
 Who made KaiPhotos, and the licenses of what it uses.
 KaiPhotos 的作者，以及所用组件的许可证。
@@ -851,9 +962,6 @@ Nextcloud's answer couldn't be read.
 No Nextcloud answered at that address.
 该地址没有 Nextcloud 回应。
 
-Photos on a computer or a NAS of your home network, read only: a shared folder (SMB) or WebDAV, such as Nextcloud's.
-家庭网络中电脑或 NAS 上的照片，只读：共享文件夹（SMB）或 WebDAV，例如 Nextcloud 的。
-
 Saved: the password is only encoded on the card. Use a user that can only read the photos.
 已保存：密码在存储卡上只做了编码。请使用只能读取照片的用户。
 
@@ -862,9 +970,6 @@ Servers that don't sign (SMB)
 
 Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer.
 共享文件夹：也使用不对连接签名的服务器，例如一些旧 NAS。关闭更安全。
-
-smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed.
-Windows 共享文件夹或 Samba 用 smb://PC/Photos，或填写 WebDAV 文件夹的地址。其中的照片会加入“照片”和“相册”；里面的内容绝不会被更改。
 
 That isn't a network folder's address: \\PC\Photos, smb://, http:// or https://.
 这不是网络文件夹的地址：\\PC\Photos、smb://、http:// 或 https://。
@@ -910,3 +1015,21 @@ Signed in to Nextcloud as %s: its files are the network folder.
 
 Type your Nextcloud's address, then open the code on your phone and allow KaiPhotos. Only an app password is kept, which Nextcloud can revoke.
 输入你的 Nextcloud 地址，然后在手机上打开二维码并允许 KaiPhotos。只保存一个应用密码，Nextcloud 可以将其撤销。
+
+Up to %d photos at a time.
+一次最多 %d 张。
+
+Where + > Copy and share puts copies of photos from the console's memory or the network folder, as new files. At first the folder KaiPhotos in the photos' folder, so the copies show here too.
+“+ > 复制和共享”将主机内存或网络文件夹中照片的副本作为新文件放在这里。默认是照片文件夹中的 KaiPhotos 文件夹，因此副本也会显示在这里。
+
+Where KaiPhotos looks for photos: this folder of the microSD and the ones inside it. Nothing in it is ever changed: copies you make are new files.
+KaiPhotos 查找照片的位置：microSD 上的此文件夹及其中的文件夹。其内容绝不会被更改。你制作的副本是新文件。
+
+Which photos: the one picked, all those shown here (this album or tab), or your favorites. Left and right change it.
+哪些照片：选中的那张、这里显示的全部（此相册或标签页），或你的收藏。左右键可更改。
+
+While its page is open, a phone or computer on the same Wi-Fi can see and download these photos in a browser. Nothing can be sent to the console.
+此页面打开期间，同一 Wi-Fi 下的手机或电脑可以在浏览器中查看并下载这些照片。不能向主机发送任何内容。
+
+Writes them as new files in %s. Nothing there is changed or removed. Photos already in the network folder are left out.
+将它们作为新文件写入 %s。那里的任何内容都不会被更改或删除。已在网络文件夹中的照片会被跳过。

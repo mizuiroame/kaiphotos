@@ -74,6 +74,10 @@ static void freeGridView(GridView *g)
 
 void appFree(App *app)
 {
+    appSendExit();
+#ifdef KAI_SHARE
+    appShareExit(app);
+#endif
     photoScanStop();
     showStop(&app->viewer.show);
     appViewerDrop(app);
@@ -261,6 +265,10 @@ void appUpdate(App *app, uint64_t now_ns)
     appUpdatesTick(app, now_ns);
     appNetworkTick(app, now_ns);
     appNextcloudTick(app, now_ns);
+    appSendTick(app, now_ns);
+#ifdef KAI_SHARE
+    appShareTick(app, now_ns);
+#endif
     thumbsFrame(now_ns);
     appViewerUpdate(app, seconds, now_ns);
     if (!app->viewer.open)
@@ -398,6 +406,10 @@ bool appTap(App *app, int x, int y, uint64_t now_ns)
     case HIT_PICKER_ROW: appPickerOpen(app, hit->arg); break;
     case HIT_PICKER_USE: appPickerUse(app, now_ns); break;
     case HIT_PICKER_CANCEL: appPickerCancel(app); break;
+    case HIT_TRANSFER_STOP: appSendStop(app); break;
+#ifdef KAI_SHARE
+    case HIT_SHARE_STOP: appShareClose(app); break;
+#endif
     case HIT_GRID:
     case HIT_BLOCK: break;  // Only for drags, or against taps.
     default: return appViewerTap(app, hit->kind, hit->arg, x, y, now_ns);
