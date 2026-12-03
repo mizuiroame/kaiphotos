@@ -30,6 +30,15 @@ int64_t smbFileSize(const SmbFile *f);
 int64_t smbFileRead(SmbFile *f, int64_t offset, uint8_t *to, size_t size, const volatile bool *cancel);
 void smbFileClose(SmbFile *f);
 
+// Writing, only when the person sends photos (transfer.h), each on a connection of its own.
+typedef enum { SMB_WRITE_OK, SMB_WRITE_EXISTS, SMB_WRITE_FAILED } SmbWrite;
+// Makes a folder of the share (its parent must be there). True if it's there after.
+bool smbMakeFolder(const DavAccount *a, const char *location, char *why, size_t why_size);
+// Writes a new file; never over one (EXISTS, nothing written). A write that
+// fails removes the file it made.
+SmbWrite smbWriteNew(const DavAccount *a, const char *location, const uint8_t *data, size_t size, char *why,
+                     size_t why_size);
+
 // Drops the connection kept for listing (the account changed, or KaiVideo ends).
 void smbForget(void);
 // libsmb2's own words for the last failure ("" if none), for the log.

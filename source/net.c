@@ -130,6 +130,8 @@ static struct curl_slist *buildHeaders(const NetRequest *r)
         headers = addHeader(headers, "Authorization", r->authorization);
     if (r->depth)
         headers = addHeader(headers, "Depth", r->depth);
+    if (r->only_new)
+        headers = curl_slist_append(headers, "If-None-Match: *");
     return headers;
 }
 
@@ -157,10 +159,34 @@ static void limitProtocols(CURL *curl, const NetRequest *r)
     curl_easy_setopt(curl, CURLOPT_REDIR_PROTOCOLS, https ? (long)CURLPROTO_HTTPS : allowed);
 }
 
+// The upload's bytes, as curl asks for them.
+typedef struct {
+    const uint8_t *data;
+    size_t size, sent;
+} Upload;
+
+static size_t onUpload(char *to, size_t one, size_t count, void *user)
+{
+    Upload *u = user;
+    size_t room = one * count, left = u->size - u->sent, n = left < room ? left : room;
+    memcpy(to, u->data + u->sent, n);
+    u->sent += n;
+    return n;
+}
+
+static void setUpload(CURL *curl, const NetRequest *r, Upload *u)
+{
+    *u = (Upload){r->upload, r->upload_size, 0};
+    curl_easy_setopt(curl, CURLOPT_UPLOAD, 1L);
+    curl_easy_setopt(curl, CURLOPT_READFUNCTION, onUpload);
+    curl_easy_setopt(curl, CURLOPT_READDATA, u);
+    curl_easy_setopt(curl, CURLOPT_INFILESIZE_LARGE, (curl_off_t)r->upload_size);
+}
+
 static void setRequest(CURL *curl, const NetRequest *r)
 {
-    // A body (a sign-in's token) is never re-sent to wherever a redirect points.
-    curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, r->post_form ? 0L : 1L);
+    // A body (a sign-in's token, a photo) is never re-sent to wherever a redirect points.
+    curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, r->post_form || r->upload ? 0L : 1L);
     if (r->range)
         curl_easy_setopt(curl, CURLOPT_RANGE, r->range);
     if (r->post_form)
@@ -174,7 +200,8 @@ static void setRequest(CURL *curl, const NetRequest *r)
     }
 }
 
-static void setOptions(CURL *curl, const NetRequest *r, struct curl_slist *headers, Transfer *t, char *error)
+static void setOptions(CURL *curl, const NetRequest *r, struct curl_slist *headers, Transfer *t, Upload *u,
+                       char *error)
 {
     curl_easy_reset(curl);  // Keeps the connection.
     curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 1L);
@@ -196,6 +223,8 @@ static void setOptions(CURL *curl, const NetRequest *r, struct curl_slist *heade
     curl_easy_setopt(curl, CURLOPT_XFERINFOFUNCTION, onProgress);
     curl_easy_setopt(curl, CURLOPT_XFERINFODATA, (void *)r);
     setRequest(curl, r);
+    if (r->upload)
+        setUpload(curl, r, u);
 }
 
 static bool fetch(NetClient *c, const NetRequest *request, NetSink sink, void *user, long *status, NetProblem *problem,
@@ -203,8 +232,9 @@ static bool fetch(NetClient *c, const NetRequest *request, NetSink sink, void *u
 {
     char curl_error[CURL_ERROR_SIZE] = "";
     Transfer t = {sink, user, false};
+    Upload upload;
     struct curl_slist *headers = buildHeaders(request);
-    setOptions(c->curl, request, headers, &t, curl_error);
+    setOptions(c->curl, request, headers, &t, &upload, curl_error);
     CURLcode rc = curl_easy_perform(c->curl);
     long code = 0;
     curl_easy_getinfo(c->curl, CURLINFO_RESPONSE_CODE, &code);

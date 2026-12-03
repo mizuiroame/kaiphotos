@@ -1,5 +1,5 @@
 // The network folder against real servers (tests/net/run.sh starts them):
-//   nettest ADDRESS USER PASSWORD
+//   nettest ADDRESS USER PASSWORD [WRITABLE_ADDRESS]
 // Lists the folder, reads a photo's start and all of it, scans it into an
 // index as the app does, and checks a wrong password is told as one.
 #include <stdio.h>
@@ -12,6 +12,11 @@
 #include "net.h"
 #include "photoscan.h"
 #include "smbnet.h"
+#include "transfer.h"
+#include "transfernet.h"
+
+#include <sys/stat.h>
+#include <time.h>
 
 #define START 1000
 #define WHOLE_MAX (8u << 20)
@@ -114,6 +119,80 @@ static void testWrongPassword(const char *address, const char *user)
     CHECK(strstr(text, "password") != NULL);
 }
 
+// The read-only folder refuses writing, and says so.
+static void testReadOnly(void)
+{
+    char why[256] = "";
+    CHECK(!davMakeFolder(DAV_PREFIX TRANSFER_FOLDER, why, sizeof(why)));
+    printf("read only, make a folder: %s\n", why);
+    CHECK(strstr(why, "write") != NULL);
+    why[0] = '\0';
+    CHECK(davWriteNew("dav:/new.jpg", (const uint8_t *)"x", 1, why, sizeof(why)) == DAV_WRITE_FAILED);
+    printf("read only, write: %s\n", why);
+}
+
+static bool sameAs(const char *location, const char *text)
+{
+    size_t size;
+    uint64_t total;
+    char why[256];
+    uint8_t *data = davReadStart(location, 1 << 20, true, &size, &total, why, sizeof(why));
+    bool same = data && size == strlen(text) && !memcmp(data, text, size);
+    free(data);
+    return same;
+}
+
+static void waitTransfer(TransferStatus *s)
+{
+    for (int i = 0; i < 3000; i++) {
+        transferStatus(s);
+        if (!s->running)
+            return;
+        struct timespec t = {0, 10000000};
+        nanosleep(&t, NULL);
+    }
+}
+
+static void writeLocal(const char *path, const char *text)
+{
+    FILE *f = fopen(path, "wb");
+    CHECK(f && fputs(text, f) >= 0);
+    if (f)
+        fclose(f);
+}
+
+// A writable folder: a folder made once, a file never written over, and sending as the app does.
+static void testWrite(void)
+{
+    char why[256] = "";
+    CHECK(davMakeFolder(DAV_PREFIX TRANSFER_FOLDER, why, sizeof(why)));
+    CHECK(davMakeFolder(DAV_PREFIX TRANSFER_FOLDER, why, sizeof(why)));  // There already: fine.
+    CHECK(davWriteNew("dav:/KaiPhotos/w.jpg", (const uint8_t *)"first", 5, why, sizeof(why)) == DAV_WRITE_OK);
+    printf("first write: %s\n", why[0] ? why : "fine");
+    CHECK(davWriteNew("dav:/KaiPhotos/w.jpg", (const uint8_t *)"second", 6, why, sizeof(why)) == DAV_WRITE_EXISTS);
+    CHECK(sameAs("dav:/KaiPhotos/w.jpg", "first"));
+    CHECK(davWriteNew("dav:/Nowhere/w.jpg", (const uint8_t *)"x", 1, why, sizeof(why)) == DAV_WRITE_FAILED);
+    printf("no such folder: %s\n", why);
+
+    mkdir("/tmp/kaiphotos_send", 0777);
+    writeLocal("/tmp/kaiphotos_send/w.jpg", "mine");
+    writeLocal("/tmp/kaiphotos_send/Caf\xC3\xA9.jpg", "cafe");
+    char *paths[] = {"/tmp/kaiphotos_send/w.jpg", "/tmp/kaiphotos_send/Caf\xC3\xA9.jpg", "dav:/top.jpg"};
+    transferNetUse();
+    TransferStatus s;
+    for (int round = 0; round < 2; round++) {
+        CHECK(transferStart(TRANSFER_TO_NETWORK, "test/KaiPhotos", paths, 3));
+        waitTransfer(&s);
+        CHECK(s.copied == 2 && s.skipped == 1 && s.failed == 0);
+    }
+    CHECK(sameAs("dav:/KaiPhotos/w.jpg", "first") && sameAs("dav:/KaiPhotos/w-2.jpg", "mine"));
+    CHECK(sameAs("dav:/KaiPhotos/w-3.jpg", "mine") && sameAs("dav:/KaiPhotos/Cafe.jpg", "cafe"));
+    CHECK(sameAs("dav:/KaiPhotos/Cafe-2.jpg", "cafe"));
+    transferStop();
+    transferNetExit();
+    printf("sent: 2, then 2 more\n");
+}
+
 int main(int argc, char **argv)
 {
     if (argc < 4)
@@ -126,6 +205,11 @@ int main(int argc, char **argv)
     testListing();
     testRead();
     testScan();
+    testReadOnly();
+    if (argc > 4) {  // A writable folder of the same server.
+        CHECK(useAccount(argv[4], argv[2], argv[3]));
+        testWrite();
+    }
     testWrongPassword(argv[1], argv[2]);
     davForget();
     netExit();

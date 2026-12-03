@@ -35,5 +35,13 @@ bool davList(const char *location, DavEntry **out, size_t *count, char *why, siz
 uint8_t *davReadStart(const char *location, size_t max, bool whole, size_t *size, uint64_t *total, char *why,
                       size_t why_size);
 
+// Writing, only when the person sends photos (transfer.h, transfernet.c).
+typedef enum { DAV_WRITE_OK, DAV_WRITE_EXISTS, DAV_WRITE_FAILED } DavWrite;
+// Makes a folder ("dav:/KaiPhotos"; its parent must be there). True if it's there after: made, or already.
+bool davMakeFolder(const char *location, char *why, size_t why_size);
+// Writes a new file at location; never over one: EXISTS, with nothing written,
+// if the name is taken (WebDAV's If-None-Match: *, SMB's create-only open).
+DavWrite davWriteNew(const char *location, const uint8_t *data, size_t size, char *why, size_t why_size);
+
 // Asks the server for its top folder: what it says, as a sentence. True if it answered with a listing.
 bool davTest(char *out, size_t size);

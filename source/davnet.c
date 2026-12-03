@@ -25,6 +25,10 @@
 #define HTTP_FORBIDDEN 403
 #define HTTP_NOT_FOUND 404
 #define HTTP_NOT_ALLOWED 405
+#define HTTP_CONFLICT 409
+#define HTTP_PRECONDITION 412
+#define HTTP_FULL 507
+#define WRITE_STALL_S 20L
 #define URL_MAX 2048
 #define AUTH_MAX 512
 #define RANGE_MAX 48
@@ -290,6 +294,116 @@ uint8_t *davReadStart(const char *location, size_t max, bool whole, size_t *size
     }
     memset(&a, 0, sizeof(a));
     return data;
+}
+
+// --- Writing a photo sent there ---
+
+// Why a write was refused, for the person.
+static void explainWrite(const NetResponse *r, char *why, size_t size)
+{
+    if (r->problem == NET_STATUS && (r->status == HTTP_FORBIDDEN || r->status == HTTP_NOT_ALLOWED))
+        snprintf(why, size, "%s", T("The server doesn't let this user write there."));
+    else if (r->problem == NET_STATUS && r->status == HTTP_CONFLICT)  // Its folder isn't there.
+        snprintf(why, size, "%s", T("That folder isn't on the server."));
+    else if (r->problem == NET_STATUS && r->status == HTTP_FULL)
+        snprintf(why, size, "%s", T("The network folder is full."));
+    else
+        explain(r, why, size);
+}
+
+// A request without a body to read: what it came to in r (status, problem).
+static bool webAsk(NetRequest *request, NetResponse *r)
+{
+    NetClient *c = netClientOpen();
+    request->plain_http = true;
+    bool ok = c && netFetchText(c, request, NC_ANSWER_MAX, r);
+    if (!c) {
+        memset(r, 0, sizeof(*r));
+        r->problem = NET_OTHER;
+    }
+    netClientClose(c);
+    netResponseFree(r);
+    return ok;
+}
+
+static bool webMakeFolder(const char *location, char *why, size_t why_size)
+{
+    char url[URL_MAX], auth[AUTH_MAX];
+    if (!requestOf(location, url, auth, why, why_size))
+        return false;
+    size_t length = strlen(url);
+    if (length + 1 < URL_MAX && url[length - 1] != '/')
+        strcat(url, "/");
+    NetRequest request = {.url = url, .authorization = auth, .custom_method = "MKCOL", .stall_s = LIST_STALL_S,
+                          .timeout_s = LIST_TIMEOUT_S};
+    NetResponse r;
+    bool ok = webAsk(&request, &r);
+    if (!ok && r.problem == NET_STATUS && r.status == HTTP_NOT_ALLOWED) {
+        // There already (or not a WebDAV folder): a listing says which.
+        DavEntry *entries;
+        size_t count;
+        ok = webList(location, &entries, &count, why, why_size);
+        if (ok)
+            free(entries);
+    } else if (!ok) {
+        explainWrite(&r, why, why_size);
+    }
+    memset(auth, 0, sizeof(auth));
+    return ok;
+}
+
+static DavWrite webWriteNew(const char *location, const uint8_t *data, size_t size, char *why, size_t why_size)
+{
+    char url[URL_MAX], auth[AUTH_MAX];
+    if (!requestOf(location, url, auth, why, why_size))
+        return DAV_WRITE_FAILED;
+    NetRequest request = {.url = url, .authorization = auth, .upload = data ? data : (const uint8_t *)"",
+                          .upload_size = size, .only_new = true, .stall_s = WRITE_STALL_S};
+    NetResponse r;
+    bool ok = webAsk(&request, &r);
+    memset(auth, 0, sizeof(auth));
+    if (ok)
+        return DAV_WRITE_OK;
+    if (r.problem == NET_STATUS && r.status == HTTP_PRECONDITION)
+        return DAV_WRITE_EXISTS;
+    explainWrite(&r, why, why_size);
+    return DAV_WRITE_FAILED;
+}
+
+bool davMakeFolder(const char *location, char *why, size_t why_size)
+{
+    if (sayMissing(why, why_size))
+        return false;
+    DavAccount a;
+    davGetAccount(&a);
+    bool ok = false;
+    switch (davProtocolOf(a.address)) {
+    case DAV_SMB: ok = smbMakeFolder(&a, location, why, why_size); break;
+    case DAV_WEBDAV: ok = webMakeFolder(location, why, why_size); break;
+    default: snprintf(why, why_size, "%s", T("Set up the network folder in Settings first.")); break;
+    }
+    memset(&a, 0, sizeof(a));
+    return ok;
+}
+
+DavWrite davWriteNew(const char *location, const uint8_t *data, size_t size, char *why, size_t why_size)
+{
+    if (sayMissing(why, why_size))
+        return DAV_WRITE_FAILED;
+    DavAccount a;
+    davGetAccount(&a);
+    DavWrite result = DAV_WRITE_FAILED;
+    switch (davProtocolOf(a.address)) {
+    case DAV_SMB: {
+        SmbWrite w = smbWriteNew(&a, location, data, size, why, why_size);
+        result = w == SMB_WRITE_OK ? DAV_WRITE_OK : w == SMB_WRITE_EXISTS ? DAV_WRITE_EXISTS : DAV_WRITE_FAILED;
+        break;
+    }
+    case DAV_WEBDAV: result = webWriteNew(location, data, size, why, why_size); break;
+    default: snprintf(why, why_size, "%s", T("Set up the network folder in Settings first.")); break;
+    }
+    memset(&a, 0, sizeof(a));
+    return result;
 }
 
 bool davTest(char *out, size_t size)

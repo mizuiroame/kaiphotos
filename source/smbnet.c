@@ -380,3 +380,94 @@ void smbFileClose(SmbFile *f)
     }
     free(f);
 }
+
+// --- Writing a photo sent there ---
+
+// Why a write failed, for the person: the server's words for writing, else as for reading.
+static void explainWrite(struct smb2_context *smb2, int rc, char *why, size_t size)
+{
+    const char *error = smb2 ? smb2_get_error(smb2) : "";
+    // libsmb2 says some refusals only by their code: -EACCES, or the NT status's number (0xC0000022).
+    if (rc == -EACCES || strstr(error, "ACCESS_DENIED") || strstr(error, "-1073741790") ||
+        strstr(error, "MEDIA_WRITE_PROTECTED"))
+        snprintf(why, size, "%s", T("The server doesn't let this user write there."));
+    else if (strstr(error, "DISK_FULL") || strstr(error, "QUOTA_EXCEEDED"))
+        snprintf(why, size, "%s", T("The network folder is full."));
+    else
+        explain(smb2, rc, why, size);
+}
+
+static bool smbIsFolder(struct smb2_context *smb2, const char *path)
+{
+    struct smb2_stat_64 st;
+    return smb2_stat(smb2, path, &st) == 0 && st.smb2_type == SMB2_TYPE_DIRECTORY;
+}
+
+bool smbMakeFolder(const DavAccount *a, const char *location, char *why, size_t why_size)
+{
+    char path[PATH_MAX_SMB];
+    if (!davSmbPath(a->address, location, path, sizeof(path))) {
+        snprintf(why, why_size, "%s", T("That folder's name is too long."));
+        return false;
+    }
+    struct smb2_context *smb2 = connectShare(a, why, why_size);
+    if (!smb2)
+        return false;
+    int rc = smbIsFolder(smb2, path) ? 0 : smb2_mkdir(smb2, path);
+    bool ok = rc == 0 || smbIsFolder(smb2, path);
+    if (!ok)
+        explainWrite(smb2, rc, why, why_size);
+    smb2_disconnect_share(smb2);
+    smb2_destroy_context(smb2);
+    return ok;
+}
+
+static bool writeAll(struct smb2_context *smb2, struct smb2fh *fh, const uint8_t *data, size_t size)
+{
+    uint32_t most = smb2_get_max_write_size(smb2);
+    if (!most)
+        most = 64 * 1024;
+    for (size_t done = 0; done < size;) {
+        uint32_t piece = size - done < most ? (uint32_t)(size - done) : most;
+        int n = smb2_pwrite(smb2, fh, data + done, piece, (uint64_t)done);
+        if (n <= 0)
+            return false;
+        done += (size_t)n;
+    }
+    return true;
+}
+
+SmbWrite smbWriteNew(const DavAccount *a, const char *location, const uint8_t *data, size_t size, char *why,
+                     size_t why_size)
+{
+    char path[PATH_MAX_SMB];
+    if (!davSmbPath(a->address, location, path, sizeof(path))) {
+        snprintf(why, why_size, "%s", T("That folder's name is too long."));
+        return SMB_WRITE_FAILED;
+    }
+    struct smb2_context *smb2 = connectShare(a, why, why_size);
+    if (!smb2)
+        return SMB_WRITE_FAILED;
+    SmbWrite result = SMB_WRITE_OK;
+    struct smb2fh *fh = smb2_open(smb2, path, O_WRONLY | O_CREAT | O_EXCL);  // Only a new file.
+    if (!fh) {
+        bool taken = strstr(smb2_get_error(smb2), "OBJECT_NAME_COLLISION") != NULL;
+        if (!taken)
+            explainWrite(smb2, -EIO, why, why_size);
+        result = taken ? SMB_WRITE_EXISTS : SMB_WRITE_FAILED;
+    } else {
+        bool ok = writeAll(smb2, fh, data, size);
+        if (!ok)
+            explainWrite(smb2, -EIO, why, why_size);
+        ok = smb2_close(smb2, fh) == 0 && ok;
+        if (!ok) {
+            smb2_unlink(smb2, path);  // The file it made, half written.
+            if (!why[0])
+                snprintf(why, why_size, "%s", T("The copy couldn't be written in the network folder."));
+            result = SMB_WRITE_FAILED;
+        }
+    }
+    smb2_disconnect_share(smb2);
+    smb2_destroy_context(smb2);
+    return result;
+}

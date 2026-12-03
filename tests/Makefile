@@ -17,10 +17,10 @@ CORE    := util.c approot.c kinetic.c lang.c notice.c civil.c orient.c exif.c im
            imgpng.c imgwebp.c imggif.c
 TESTED  := $(CORE) fileio.c favorites.c thumbstore.c photoindex.c photoscan.c timeline.c album.c gridlayout.c viewer.c \
            slideshow.c imgload.c worker.c gfx_tiles.c config.c settings.c theme.c background.c gfx.c datetext.c \
-           capture.c capsmem.c update.c updaterelease.c dav.c md4.c nclogin.c
+           capture.c capsmem.c update.c updaterelease.c dav.c md4.c nclogin.c copyname.c transfer.c
 CORE_TESTS := test_main.c test_approot.c test_kinetic.c test_lang.c test_notice.c test_meta.c test_img.c
 TESTS   := $(CORE_TESTS) test_stores.c test_index.c test_timeline.c test_grid.c test_viewer.c test_load.c test_settings.c \
-           test_capture.c test_capsmem.c test_netscan.c test_dav.c test_nclogin.c test_update.c test_updaterelease.c console_fs.c
+           test_capture.c test_capsmem.c test_netscan.c test_dav.c test_nclogin.c test_update.c test_updaterelease.c test_copy.c console_fs.c
 # The console's file system as far as the app could trip on it (console_fs.c).
 WRAP    := -Wl,--wrap=fopen,--wrap=fclose,--wrap=readdir,--wrap=rename
 

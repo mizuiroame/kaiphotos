@@ -35,6 +35,9 @@ typedef struct {
     const char *range;            // "0-262143"; NULL for everything.
     const char *post_form;        // POSTs this, form-encoded ("" for an empty POST); NULL for a GET.
     long long *total_size;        // If not NULL, gets the whole file's size from a range's answer (-1 if none).
+    const uint8_t *upload;        // PUTs these upload_size bytes (with custom_method NULL); NULL for none.
+    size_t upload_size;
+    bool only_new;                // "If-None-Match: *": the server refuses (412) to write over a file.
 } NetRequest;
 
 // What went wrong with a request, in the steps a connection takes.
