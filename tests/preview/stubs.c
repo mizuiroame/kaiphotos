@@ -208,6 +208,8 @@ void thumbStoreOpen(const char *folder, uint64_t limit) { (void)folder, (void)li
 void thumbStoreClose(void) {}
 void thumbStoreSetLimit(uint64_t limit) { (void)limit; }
 void thumbStoreClear(void) { g_stub_calls++; }
+int g_stub_thumbs_dropped;
+void thumbStoreDrop(uint64_t key) { (void)key; g_stub_thumbs_dropped++; }
 bool thumbStoreSize(uint64_t *bytes, size_t *count)
 {
     *bytes = 45 * 1024 * 1024 + 300000;

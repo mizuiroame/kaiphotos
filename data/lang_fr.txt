@@ -836,8 +836,8 @@ Demande au dossier ce qu'il y a à sa racine, et dit ce qu'il a répondu.
 Forget the network folder
 Oublier le dossier réseau
 
-Forgets the address, the user and the password. The thumbnails stay until they're cleared.
-Oublie l'adresse, l'utilisateur et le mot de passe. Les miniatures restent jusqu'à ce qu'elles soient effacées.
+Forgets the address, the user and the password, and removes its photos' thumbnails from the card.
+Oublie l'adresse, l'utilisateur et le mot de passe, et efface de la carte les miniatures de ses photos.
 
 If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
 Si le dossier les demande. Le mot de passe d'un dossier partagé est gardé sous forme de hachage ; celui d'un WebDAV seulement encodé : utilisez un utilisateur qui ne peut que lire.

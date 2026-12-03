@@ -13,6 +13,8 @@
 #include "net.h"
 #include "photoscan.h"
 #include "settings.h"
+#include "thumbs.h"
+#include "thumbstore.h"
 
 #define TEST_TEXT_MAX 256
 
@@ -186,12 +188,22 @@ static void test(App *app, uint64_t now_ns)
     appToast(app, busy || started ? T("Testing the connection...") : T("The network can't be used."), now_ns);
 }
 
+// The network photos' thumbnails leave the card with the folder (docs/privacy.md).
+static void dropNetworkThumbs(const App *app)
+{
+    for (size_t i = 0; i < app->index.count; i++)
+        if (davIsLocation(app->index.items[i].path))
+            thumbStoreDrop(photoKey(&app->index.items[i]));
+    thumbsClear();
+}
+
 static void forget(App *app, uint64_t now_ns)
 {
     if (!davConfigured()) {
         appToast(app, T("Enter the folder's address first."), now_ns);
         return;
     }
+    dropNetworkThumbs(app);
     DavAccount none = {0};
     save(app, &none, now_ns);
     appNotify(app, NOTICE_DONE, T("The network folder is forgotten."), now_ns);

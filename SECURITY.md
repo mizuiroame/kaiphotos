@@ -7,12 +7,14 @@ repository's **Security** tab, with the version, what you did and, if you can, t
 photo that shows it (or how to make one like it: don't send private photos).
 
 In scope: KaiPhotos' own code and how it uses its libraries. For instance, a photo, its
-EXIF data or a damaged index that can crash it, make it run code, or read or write files
+EXIF data, a damaged index or a network folder's answer that can crash it, make it run code, or read or write files
 it shouldn't, or an update that installs something other than KaiPhotos' own
 release. Out of scope: kaiHEN, the console's system software, and bugs of a bundled
 library alone (please report those upstream too).
 
-How it keeps that small: docs/privacy.md and docs/formats.md. Its only network use is
+How it keeps that small: docs/privacy.md and docs/formats.md. Besides the network folder
+you set (SMB or WebDAV, only listed and read; HTTPS certificates always checked; its
+listings and Nextcloud's sign-in answers fuzzed like the files), its only network use is
 the update check (once a day at most, off in Settings > About): one HTTPS request to
 GitHub's API, and, if you install, the release's `KaiPhotos.nro`, accepted only from
 `github.com/mizuiroame/kaiphotos/releases/download/...` with GitHub's SHA-256, and put

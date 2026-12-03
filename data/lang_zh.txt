@@ -836,8 +836,8 @@ Asks the folder what's at its top, and says what it answered.
 Forget the network folder
 忘记网络文件夹
 
-Forgets the address, the user and the password. The thumbnails stay until they're cleared.
-忘记地址、用户名和密码。缩略图会保留，直到被清除。
+Forgets the address, the user and the password, and removes its photos' thumbnails from the card.
+忘记地址、用户和密码，并从存储卡中删除其照片的缩略图。
 
 If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
 如果文件夹需要。共享文件夹的密码以哈希保存；WebDAV 的密码只做编码：请使用只能读取的用户。

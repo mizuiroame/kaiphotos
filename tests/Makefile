@@ -57,7 +57,7 @@ $(OBJDIR)/test_main: $(TESTS) check.h fixtures.h $(addprefix $(SRC)/,$(TESTED)) 
 FUZZ_N      ?= 20000
 FUZZ_FORMAT ?= all
 FUZZ_SEED   ?= 1
-FUZZ_SRC    := exif.c civil.c imgprobe.c imgscale.c imgdecode.c imgjpeg.c imgpng.c imgwebp.c imggif.c photoindex.c fileio.c orient.c capsmem.c
+FUZZ_SRC    := exif.c civil.c imgprobe.c imgscale.c imgdecode.c imgjpeg.c imgpng.c imgwebp.c imggif.c photoindex.c fileio.c orient.c capsmem.c dav.c md4.c nclogin.c ../third_party/cJSON.c
 
 $(OBJDIR)/fuzz: fuzz.c $(addprefix $(SRC)/,$(FUZZ_SRC)) $(OBJDIR)/image_impl.o
 	$(CC) $(CFLAGS) -O2 fuzz.c $(addprefix $(SRC)/,$(FUZZ_SRC)) $(OBJDIR)/image_impl.o -o $@ $(SAN) $(LIBS)

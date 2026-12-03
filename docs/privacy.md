@@ -18,8 +18,9 @@
   your server (`/index.php/login/v2`) for a sign-in page, shows it as a QR code, and
   asks the server every 2 seconds, for up to 20 minutes, whether you allowed it; then
   it keeps the app password Nextcloud made (revoke it in Nextcloud's Security
-  settings), never your own password. Forget the network folder removes
-  them. Its photos' thumbnails are copies on the card like any other's (below).
+  settings), never your own password. Its photos' thumbnails are copies
+  on the card like any other's (below). Forget the network folder removes the address,
+  user and password, and those thumbnails.
 - **The console's captures** are read from `sdmc:/Nintendo/Album` on the card, as
   files, like your photos. Those in the console's memory are read only if Settings >
   Library > Captures in the console's memory is on (off at first), through the

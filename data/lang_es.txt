@@ -836,8 +836,8 @@ Le pregunta a la carpeta qué hay arriba de todo y dice qué respondió.
 Forget the network folder
 Olvidar la carpeta de red
 
-Forgets the address, the user and the password. The thumbnails stay until they're cleared.
-Olvida la dirección, el usuario y la contraseña. Las miniaturas quedan hasta que se borren.
+Forgets the address, the user and the password, and removes its photos' thumbnails from the card.
+Olvida la dirección, el usuario y la contraseña, y borra de la tarjeta las miniaturas de sus fotos.
 
 If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
 Si la carpeta los pide. La contraseña de una carpeta compartida se guarda como su hash; la de WebDAV solo codificada: usa un usuario que solo pueda leer.

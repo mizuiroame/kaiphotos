@@ -29,8 +29,15 @@ without address randomization):
     make -C tests speed SPEED_FILES="a.jpg b.png"
     python tools/lang_check.py data/lang_es.txt
 
-The fuzzer's formats: exif probe jpeg png webp gif index. It mutates the test pictures
+The fuzzer's formats: exif probe jpeg png webp gif index listing signin (a WebDAV
+listing, Nextcloud's sign-in answers). It mutates the test pictures and answers
 (tests/make_fixtures.py: generated, no real photos) and anything in tests/corpus.
+
+The network folder against real servers, in one container of its own (Samba with
+signing required, Apache WebDAV), with the sanitizers:
+
+    docker build -t kaiphotos-nettest tests/net
+    docker run --rm -m 2g --memory-swap 2g --cpus 2 --security-opt seccomp=unconfined         -v "$PWD":/src -w /src kaiphotos-nettest make -C tests/net run
 The tests imitate the console's file system (tests/console_fs.c): a file open for
 writing can't be opened again, rename doesn't replace, names with other than ASCII
 aren't listed.

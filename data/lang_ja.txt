@@ -836,8 +836,8 @@ Asks the folder what's at its top, and says what it answered.
 Forget the network folder
 ネットワークフォルダーを削除
 
-Forgets the address, the user and the password. The thumbnails stay until they're cleared.
-アドレス、ユーザー名、パスワードを削除します。サムネイルは消去するまで残ります。
+Forgets the address, the user and the password, and removes its photos' thumbnails from the card.
+アドレス、ユーザー、パスワードを忘れ、その写真のサムネイルをカードから削除します。
 
 If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
 フォルダーが求める場合に入力します。共有フォルダーのパスワードはハッシュで保存され、WebDAV のものはエンコードされるだけです。読み取り専用のユーザーを使ってください。

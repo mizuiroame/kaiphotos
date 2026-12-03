@@ -836,8 +836,8 @@ Pergunta à pasta o que há no topo e diz o que ela respondeu.
 Forget the network folder
 Esquecer a pasta de rede
 
-Forgets the address, the user and the password. The thumbnails stay until they're cleared.
-Esquece o endereço, o usuário e a senha. As miniaturas ficam até serem apagadas.
+Forgets the address, the user and the password, and removes its photos' thumbnails from the card.
+Esquece o endereço, o usuário e a senha, e apaga do cartão as miniaturas das fotos dela.
 
 If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
 Se a pasta pedir. A senha de uma pasta compartilhada fica guardada como hash; a de WebDAV só codificada: use um usuário que só possa ler.

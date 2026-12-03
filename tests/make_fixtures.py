@@ -114,6 +114,24 @@ def index_file() -> bytes:
     return body + struct.pack("<I", h)
 
 
+DAV_LISTING = """<?xml version="1.0" encoding="utf-8"?>
+<d:multistatus xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns">
+<d:response><d:href>/dav/photos/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype>
+<d:getlastmodified>Tue, 01 Dec 2026 10:00:00 GMT</d:getlastmodified></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>
+<d:response><d:href>/dav/photos/Trips/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype>
+</d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>
+<d:response><d:href>/dav/photos/a%20b.jpg</d:href><d:propstat><d:prop><d:resourcetype/>
+<d:getcontentlength>123456</d:getcontentlength><d:getlastmodified>Mon, 30 Nov 2026 08:01:02 GMT</d:getlastmodified>
+</d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>
+</d:multistatus>
+"""
+NC_START = ('{"poll":{"token":"mQUYQdffOSAMJYtm8pVpkOsVqXt5hglnuSpO5EMbgJMNEPFGaiDe8OUjvrJ2WcYcBSLgqynu9jaPFvP",'
+            '"endpoint":"https://cloud.example.com/login/v2/poll"},'
+            '"login":"https://cloud.example.com/login/v2/flow/guyjGtcKPTKCi4epIRIupIexgJ8wNInMFSfHabACRPZUkmEaWZSM54bFkFuzWksbps7jmTFQjeskLpyJXyhpHlgK8sZBn9HXLXjohIx5iXgJKdOkkZTYCzUWHlsg3YFg"}')
+NC_DONE = ('{"server":"https://cloud.example.com","loginName":"username",'
+           '"appPassword":"yKTVA4zgxjfivy52WqD8kW3M2pKGQr6srmUXMipRdunxjPFripJn0GMfmtNOqOolYSuJ6sCN"}')
+
+
 def main() -> None:
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
@@ -160,6 +178,10 @@ def main() -> None:
     (out / "brand.heic").write_bytes(struct.pack(">I", 24) + b"ftypheic\0\0\0\0mif1heic" + b"\0" * 32)
     (out / "brand.avif").write_bytes(struct.pack(">I", 24) + b"ftypavif\0\0\0\0mif1avif" + b"\0" * 32)
     (out / "index.idx").write_bytes(index_file())
+    # What servers answer, for the fuzzer: a WebDAV listing and Nextcloud's sign-in.
+    (out / "listing.xml").write_text(DAV_LISTING, encoding="utf-8")
+    (out / "start.json").write_text(NC_START, encoding="utf-8")
+    (out / "done.json").write_text(NC_DONE, encoding="utf-8")
     # A big one in passes, and one over the coefficient limit by its header alone.
     picture(2400, 1600).save(out / "big.jpg", quality=85)
     prog = bytearray((out / "progressive.jpg").read_bytes())

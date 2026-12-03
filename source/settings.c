@@ -102,7 +102,7 @@ const char *settingsRowHelp(SettingRow row)
            "password is kept, which Nextcloud can revoke."),
         N_("Asks the folder what's at its top, and says what it answered."),
         N_("Shared folders: also a server that doesn't sign the connection, as some old NAS. Off is safer."),
-        N_("Forgets the address, the user and the password. The thumbnails stay until they're cleared."),
+        N_("Forgets the address, the user and the password, and removes its photos' thumbnails from the card."),
         N_("How long each photo stays on the screen."),
         N_("As the photos are shown, or shuffled."),
         N_("How a photo gives way to the next."),

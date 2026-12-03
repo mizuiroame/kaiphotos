@@ -836,8 +836,8 @@ Fragt den Ordner, was ganz oben liegt, und sagt, was er geantwortet hat.
 Forget the network folder
 Netzwerkordner vergessen
 
-Forgets the address, the user and the password. The thumbnails stay until they're cleared.
-Vergisst Adresse, Benutzer und Passwort. Die Vorschaubilder bleiben, bis sie gelöscht werden.
+Forgets the address, the user and the password, and removes its photos' thumbnails from the card.
+Vergisst Adresse, Benutzer und Passwort und löscht die Vorschaubilder seiner Fotos von der Karte.
 
 If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
 Falls der Ordner sie verlangt. Das Passwort eines freigegebenen Ordners wird als Hash gespeichert, das eines WebDAV-Ordners nur kodiert: nimm einen Benutzer, der nur lesen darf.

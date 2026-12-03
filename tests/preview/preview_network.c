@@ -220,8 +220,9 @@ void networkScenes(App *app)
 
     openNetworkPage(app);
     app->settings_cursor = SETTING_NET_FORGET;
+    g_stub_thumbs_dropped = 0;
     press(app, HidNpadButton_A);
-    expect(!davConfigured(), "A forgets it");
+    expect(!davConfigured() && g_stub_thumbs_dropped == NET_PHOTOS, "A forgets it, and its photos' thumbnails");
     press(app, HidNpadButton_Plus);
     makeIndex(&g_stub_scan);
     g_stub_scan_ready = g_stub_scan_ok = true;

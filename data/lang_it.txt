@@ -836,8 +836,8 @@ Chiede alla cartella cosa c'è al primo livello e dice cosa ha risposto.
 Forget the network folder
 Dimentica la cartella di rete
 
-Forgets the address, the user and the password. The thumbnails stay until they're cleared.
-Dimentica indirizzo, utente e password. Le miniature restano finché non vengono cancellate.
+Forgets the address, the user and the password, and removes its photos' thumbnails from the card.
+Dimentica indirizzo, utente e password, e cancella dalla scheda le miniature delle sue foto.
 
 If the folder asks for them. A shared folder's password is kept as its hash; a WebDAV one only encoded: use a user that can only read.
 Se la cartella li chiede. La password di una cartella condivisa è salvata come hash; quella WebDAV solo codificata: usa un utente che possa solo leggere.
