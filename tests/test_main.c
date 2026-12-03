@@ -36,6 +36,8 @@ void testNcLogin(void);
 void testUpdate(void);
 void testUpdateRelease(void);
 void testCopy(void);
+void testHttp(void);
+void testShare(void);
 #endif
 
 const char *fixtureFolder(void)
@@ -86,7 +88,7 @@ static const struct {
     {"stores", testStores}, {"index", testIndex}, {"scan", testScan}, {"timeline", testTimeline}, {"grid", testGrid},
     {"viewer", testViewer}, {"show", testShow}, {"load", testLoad}, {"tiles", testTiles}, {"settings", testSettings},
     {"capture", testCapture}, {"capsmem", testCapsMem}, {"netscan", testNetScan}, {"dav", testDav}, {"nclogin", testNcLogin},
-    {"update", testUpdate}, {"release", testUpdateRelease}, {"copy", testCopy},
+    {"update", testUpdate}, {"release", testUpdateRelease}, {"copy", testCopy}, {"http", testHttp}, {"share", testShare},
 #endif
 };
 

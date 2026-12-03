@@ -473,6 +473,9 @@ No free name for the copy.
 No photos here yet
 ここにはまだ写真がありません
 
+No port could be opened for sharing.
+共有に使うポートを開けませんでした。
+
 None
 なし
 
@@ -512,6 +515,9 @@ On
 Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
 外に出るのはアップデートの確認 (GitHub、1日1回まで) と、ネットワークフォルダーへの要求だけです。
 
+On a phone or computer on the same Wi-Fi, scan the code or open this address:
+同じ Wi-Fi のスマートフォンやパソコンで、コードを読み取るかこのアドレスを開いてください：
+
 Only wide photos
 横長の写真だけ
 
@@ -539,6 +545,9 @@ Photos folder
 Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos.
 家庭内ネットワークのパソコンや NAS にある写真：共有フォルダー（SMB）または Nextcloud などの WebDAV。KaiPhotos がそこに書き込むのは写真を送るときだけです：KaiPhotos フォルダーに新しいファイルを作ります。
 
+Photos shared: %d. Sent so far: %d.
+共有中の写真：%d 枚。これまでに送った写真：%d 枚。
+
 Pick a photo first.
 先に写真を選んでください。
 
@@ -559,6 +568,9 @@ Play these photos
 
 Play these photos shuffled
 これらの写真をシャッフル再生
+
+Port %d is open only while this page is. They can look and download; nothing can be sent to the console.
+ポート %d はこのページを開いている間だけ開きます。見ることとダウンロードだけができ、本体には何も送れません。
 
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 写真の上で Y を押すか、指で長押しすると追加されます。写真そのものは変わりません。
@@ -611,6 +623,12 @@ Settings
 Share on the local network
 ローカルネットワークで共有
 
+Sharing couldn't start.
+共有を始められませんでした。
+
+Sharing on the local network
+ローカルネットワークで共有中
+
 Show only photos you have the right to show. No warranty.
 表示する権利のある写真だけを表示してください。無保証です。
 
@@ -640,6 +658,9 @@ Windows の共有フォルダーや Samba なら smb://PC/Photos、または Web
 
 Stop
 中止
+
+Stop sharing
+共有をやめる
 
 Stopped.
 中止しました。
@@ -691,6 +712,9 @@ KaiPhotos の表示言語。KaiPhotos の config フォルダーにある lang �
 
 The network can't be used.
 ネットワークを使用できません。
+
+The network couldn't start. Is the console connected to Wi-Fi?
+ネットワークを開始できませんでした。本体は Wi-Fi に接続されていますか？
 
 The network folder is full.
 ネットワークフォルダーに空きがありません。

@@ -473,6 +473,9 @@ No free name for the copy.
 No photos here yet
 아직 사진이 없습니다
 
+No port could be opened for sharing.
+공유에 쓸 포트를 열 수 없습니다.
+
 None
 없음
 
@@ -512,6 +515,9 @@ On
 Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
 밖으로 나가는 것은 업데이트 확인(GitHub, 하루 한 번까지)과 네트워크 폴더에 대한 요청뿐입니다.
 
+On a phone or computer on the same Wi-Fi, scan the code or open this address:
+같은 Wi-Fi의 휴대폰이나 컴퓨터에서 코드를 스캔하거나 이 주소를 여세요:
+
 Only wide photos
 가로 사진만
 
@@ -539,6 +545,9 @@ Photos folder
 Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos.
 집 네트워크의 컴퓨터나 NAS에 있는 사진: 공유 폴더(SMB) 또는 Nextcloud 같은 WebDAV. KaiPhotos는 사진을 보낼 때만 그곳에 씁니다: KaiPhotos 폴더에 새 파일을 만듭니다.
 
+Photos shared: %d. Sent so far: %d.
+공유한 사진: %d장. 지금까지 보낸 사진: %d장.
+
 Pick a photo first.
 먼저 사진을 고르세요.
 
@@ -559,6 +568,9 @@ Play these photos
 
 Play these photos shuffled
 이 사진들 무작위 재생
+
+Port %d is open only while this page is. They can look and download; nothing can be sent to the console.
+포트 %d는 이 페이지가 열려 있는 동안만 열립니다. 보고 내려받을 수만 있으며, 본체로는 아무것도 보낼 수 없습니다.
 
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 사진에서 Y를 누르거나 손가락으로 길게 누르면 추가됩니다. 사진 자체는 바뀌지 않습니다.
@@ -611,6 +623,12 @@ Settings
 Share on the local network
 로컬 네트워크에서 공유
 
+Sharing couldn't start.
+공유를 시작할 수 없습니다.
+
+Sharing on the local network
+로컬 네트워크에서 공유 중
+
 Show only photos you have the right to show. No warranty.
 보여 줄 권리가 있는 사진만 표시하세요. 보증이 없습니다.
 
@@ -640,6 +658,9 @@ Windows 공유 폴더나 Samba는 smb://PC/Photos, 또는 WebDAV 폴더 주소. 
 
 Stop
 중지
+
+Stop sharing
+공유 중지
 
 Stopped.
 중지했습니다.
@@ -691,6 +712,9 @@ KaiPhotos의 표시 언어. KaiPhotos의 config 폴더 안 lang 폴더에 파일
 
 The network can't be used.
 네트워크를 사용할 수 없습니다.
+
+The network couldn't start. Is the console connected to Wi-Fi?
+네트워크를 시작할 수 없습니다. 본체가 Wi-Fi에 연결되어 있나요?
 
 The network folder is full.
 네트워크 폴더가 가득 찼습니다.

@@ -473,6 +473,9 @@ No free name for the copy.
 No photos here yet
 这里还没有照片
 
+No port could be opened for sharing.
+无法打开用于共享的端口。
+
 None
 无
 
@@ -512,6 +515,9 @@ On
 Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
 只有检查更新（GitHub，最多每天一次）和对你的网络文件夹的请求会联网。
 
+On a phone or computer on the same Wi-Fi, scan the code or open this address:
+在同一 Wi-Fi 下的手机或电脑上，扫描二维码或打开此地址：
+
 Only wide photos
 仅横向照片
 
@@ -539,6 +545,9 @@ Photos folder
 Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos.
 家庭网络中电脑或 NAS 上的照片：共享文件夹（SMB）或 WebDAV（如 Nextcloud）。KaiPhotos 只在你发送照片时才写入：在其 KaiPhotos 文件夹中创建新文件。
 
+Photos shared: %d. Sent so far: %d.
+共享的照片：%d 张。已发送：%d 张。
+
 Pick a photo first.
 请先选择一张照片。
 
@@ -559,6 +568,9 @@ Play these photos
 
 Play these photos shuffled
 随机播放这些照片
+
+Port %d is open only while this page is. They can look and download; nothing can be sent to the console.
+端口 %d 仅在此页面打开时开放。只能查看和下载；不能向主机发送任何内容。
 
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 在照片上按 Y，或用手指长按即可添加。照片本身不会改变。
@@ -611,6 +623,12 @@ Settings
 Share on the local network
 在局域网中共享
 
+Sharing couldn't start.
+无法开始共享。
+
+Sharing on the local network
+正在局域网中共享
+
 Show only photos you have the right to show. No warranty.
 请只显示您有权显示的照片。不提供担保。
 
@@ -640,6 +658,9 @@ Windows 共享文件夹或 Samba 用 smb://PC/Photos，或填写 WebDAV 文件�
 
 Stop
 停止
+
+Stop sharing
+停止共享
 
 Stopped.
 已停止。
@@ -691,6 +712,9 @@ KaiPhotos 的显示语言。可在 KaiPhotos 的 config 文件夹中的 lang 文
 
 The network can't be used.
 无法使用网络。
+
+The network couldn't start. Is the console connected to Wi-Fi?
+无法启动网络。主机是否已连接 Wi-Fi？
 
 The network folder is full.
 网络文件夹已满。

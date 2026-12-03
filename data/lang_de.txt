@@ -473,6 +473,9 @@ Kein freier Name für die Kopie.
 No photos here yet
 Noch keine Fotos hier
 
+No port could be opened for sharing.
+Es konnte kein Port zum Teilen geöffnet werden.
+
 None
 Keine
 
@@ -512,6 +515,9 @@ An
 Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
 Nichts geht hinaus außer der Update-Suche (GitHub, höchstens täglich) und den Anfragen an deinen Netzwerkordner.
 
+On a phone or computer on the same Wi-Fi, scan the code or open this address:
+Scanne auf einem Handy oder Computer im selben WLAN den Code oder öffne diese Adresse:
+
 Only wide photos
 Nur Fotos im Querformat
 
@@ -539,6 +545,9 @@ Fotoordner
 Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos.
 Fotos auf einem Computer oder NAS in deinem Heimnetz: ein freigegebener Ordner (SMB) oder WebDAV, wie der von Nextcloud. KaiPhotos schreibt dort nur, wenn du Fotos sendest: neue Dateien in seinem Ordner KaiPhotos.
 
+Photos shared: %d. Sent so far: %d.
+Geteilte Fotos: %d. Bisher gesendet: %d.
+
 Pick a photo first.
 Wähle zuerst ein Foto.
 
@@ -559,6 +568,9 @@ Diese Fotos abspielen
 
 Play these photos shuffled
 Diese Fotos gemischt abspielen
+
+Port %d is open only while this page is. They can look and download; nothing can be sent to the console.
+Port %d ist nur offen, solange diese Seite offen ist. Man kann ansehen und laden; an die Konsole kann nichts gesendet werden.
 
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 Drücke Y auf einem Foto oder halte den Finger darauf, um es hinzuzufügen. Das Foto selbst bleibt unverändert.
@@ -611,6 +623,12 @@ Einstellungen
 Share on the local network
 Im lokalen Netzwerk teilen
 
+Sharing couldn't start.
+Das Teilen konnte nicht starten.
+
+Sharing on the local network
+Teilen im lokalen Netzwerk
+
 Show only photos you have the right to show. No warranty.
 Zeige nur Fotos, die du zeigen darfst. Ohne Gewähr.
 
@@ -640,6 +658,9 @@ smb://PC/Photos für einen freigegebenen Windows- oder Samba-Ordner, oder die Ad
 
 Stop
 Stopp
+
+Stop sharing
+Teilen beenden
 
 Stopped.
 Gestoppt.
@@ -691,6 +712,9 @@ Die Sprache von KaiPhotos. Weitere lassen sich als Dateien im Ordner lang im con
 
 The network can't be used.
 Das Netzwerk kann nicht genutzt werden.
+
+The network couldn't start. Is the console connected to Wi-Fi?
+Das Netzwerk konnte nicht starten. Ist die Konsole mit dem WLAN verbunden?
 
 The network folder is full.
 Der Netzwerkordner ist voll.

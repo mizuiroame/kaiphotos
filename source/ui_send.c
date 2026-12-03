@@ -63,7 +63,38 @@ void uiDrawTransfer(const App *app)
         drawStop(x + w, foot, T("Stop"), HIT_TRANSFER_STOP);
 }
 
-#ifndef KAI_SHARE
+#ifdef KAI_SHARE
+#include "shareserver.h"
+
+#define QR_SIDE 240
+
+void uiDrawShare(const App *app)
+{
+    (void)app;
+    ShareStatus s;
+    shareStatus(&s);
+    int w = PANEL_W + 120, h = PANEL_H + 120, x = (GFX_WIDTH - w) / 2, top = (GFX_HEIGHT - h) / 2 - 20;
+    uiDrawBackdrop(x, top, w, h, false);
+    uiHitAdd(x, top, w, h, HIT_BLOCK, 0);
+    int left = x + PAD, y = top + 24, text_w = w - 3 * PAD - QR_SIDE;
+    fontDraw(FONT_BOLD, 26, left, y, T("Sharing on the local network"), COLOR_TEXT);
+    y += 50;
+    uiDrawWrapped(FONT_REGULAR, 18, left, y, text_w, 26, 2,
+                  T("On a phone or computer on the same Wi-Fi, scan the code or open this address:"), COLOR_DIM);
+    y += 64;
+    fontDrawClipped(FONT_BOLD, 24, left, y, text_w, s.address, COLOR_ACCENT);
+    y += 50;
+    char line[160];
+    snprintf(line, sizeof(line), T("Photos shared: %d. Sent so far: %d."), (int)s.count, (int)s.served);
+    fontDraw(FONT_REGULAR, 18, left, y, line, COLOR_TEXT);
+    y += 40;
+    snprintf(line, sizeof(line), T("Port %d is open only while this page is. They can look and download; nothing "
+                                   "can be sent to the console."), s.port);
+    uiDrawWrapped(FONT_REGULAR, 16, left, y, text_w, 24, 3, line, COLOR_DIM);
+    uiDrawQr(s.address, x + w - PAD - QR_SIDE, top + 80, QR_SIDE);
+    drawStop(x + w - PAD, top + h - 56, T("Stop sharing"), HIT_SHARE_STOP);
+}
+#else
 void uiDrawShare(const App *app)
 {
     (void)app;

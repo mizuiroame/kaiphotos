@@ -473,6 +473,9 @@ No hay un nombre libre para la copia.
 No photos here yet
 Aún no hay fotos aquí
 
+No port could be opened for sharing.
+No se pudo abrir ningún puerto para compartir.
+
 None
 Ninguno
 
@@ -512,6 +515,9 @@ Sí
 Nothing goes out but the update check (GitHub, at most daily) and your network folder's requests.
 No sale nada salvo la búsqueda de actualizaciones (GitHub, como mucho a diario) y lo que se le pide a tu carpeta de red.
 
+On a phone or computer on the same Wi-Fi, scan the code or open this address:
+En un teléfono o una computadora de la misma red Wi-Fi, escanea el código o abre esta dirección:
+
 Only wide photos
 Solo fotos horizontales
 
@@ -539,6 +545,9 @@ Carpeta de fotos
 Photos on a computer or a NAS of your home network: a shared folder (SMB) or WebDAV, such as Nextcloud's. KaiPhotos only writes there when you send photos: new files in its folder KaiPhotos.
 Fotos en una computadora o un NAS de tu red de casa: una carpeta compartida (SMB) o WebDAV, como la de Nextcloud. KaiPhotos solo escribe allí cuando envías fotos: archivos nuevos en su carpeta KaiPhotos.
 
+Photos shared: %d. Sent so far: %d.
+Fotos compartidas: %d. Enviadas hasta ahora: %d.
+
 Pick a photo first.
 Primero elige una foto.
 
@@ -559,6 +568,9 @@ Presentar estas fotos
 
 Play these photos shuffled
 Presentar estas fotos al azar
+
+Port %d is open only while this page is. They can look and download; nothing can be sent to the console.
+El puerto %d está abierto solo mientras esta página lo está. Se puede ver y descargar; no se puede enviar nada a la consola.
 
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 Presiona Y sobre una foto, o mantén el dedo en ella, para agregarla. La foto no cambia.
@@ -611,6 +623,12 @@ Configuración
 Share on the local network
 Compartir en la red local
 
+Sharing couldn't start.
+No se pudo empezar a compartir.
+
+Sharing on the local network
+Compartiendo en la red local
+
 Show only photos you have the right to show. No warranty.
 Muestra solo fotos que tengas derecho a mostrar. Sin garantía.
 
@@ -640,6 +658,9 @@ smb://PC/Photos para una carpeta compartida de Windows o Samba, o la dirección 
 
 Stop
 Detener
+
+Stop sharing
+Dejar de compartir
 
 Stopped.
 Detenido.
@@ -691,6 +712,9 @@ El idioma de KaiPhotos. Se pueden agregar más como archivos en la carpeta lang 
 
 The network can't be used.
 No se puede usar la red.
+
+The network couldn't start. Is the console connected to Wi-Fi?
+No se pudo iniciar la red. ¿La consola está conectada a Wi-Fi?
 
 The network folder is full.
 La carpeta de red está llena.
