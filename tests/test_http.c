@@ -1,5 +1,6 @@
 // Share on the local network's request parser and answers (httpserve.h):
-// only GET and HEAD of "/", "/p/N" and "/d/N", nothing that names a path,
+// only GET and HEAD of "/", its four files, "/p/N", "/d/N" and "/t/N",
+// exactly, nothing that names a path,
 // and random and broken requests never read past what was received.
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,7 +9,7 @@
 #include "check.h"
 #include "httpserve.h"
 
-#define FUZZ_ROUNDS 20000
+#define FUZZ_ROUNDS 60000
 #define FUZZ_LEN_MAX 300
 
 static HttpRequest parse(const char *text, size_t count)
@@ -34,6 +35,41 @@ static void testRoutes(void)
     CHECK(parse("GET /p/1?x HTTP/1.1\r\n\r\n", 3).route == HTTP_NOT_FOUND);
     CHECK(parse("GET /x/1 HTTP/1.1\r\n\r\n", 3).route == HTTP_NOT_FOUND);
     CHECK(parse("GET /p/0 HTTP/1.1\r\n\r\n", 0).route == HTTP_NOT_FOUND);
+    r = parse("GET /t/2 HTTP/1.1\r\n\r\n", 3);
+    CHECK(r.route == HTTP_THUMB && r.photo == 2);
+    CHECK(parse("GET /t/3 HTTP/1.1\r\n\r\n", 3).route == HTTP_NOT_FOUND);
+    CHECK(parse("GET /t/01 HTTP/1.1\r\n\r\n", 3).route == HTTP_NOT_FOUND);
+    CHECK(parse("GET /t//1 HTTP/1.1\r\n\r\n", 3).route == HTTP_NOT_FOUND);
+    CHECK(parse("GET /T/1 HTTP/1.1\r\n\r\n", 3).route == HTTP_NOT_FOUND);
+}
+
+static void testFiles(void)
+{
+    static const struct {
+        const char *request;
+        HttpRoute route;
+        const char *type;
+    } FILES[] = {
+        {"GET /app.css HTTP/1.1\r\n\r\n", HTTP_STYLE, "text/css; charset=utf-8"},
+        {"GET /app.js HTTP/1.1\r\n\r\n", HTTP_SCRIPT, "text/javascript; charset=utf-8"},
+        {"HEAD /icon.png HTTP/1.1\r\n\r\n", HTTP_ICON, "image/png"},
+        {"GET /seal.png HTTP/1.0\r\n\r\n", HTTP_SEAL, "image/png"},
+        {"GET / HTTP/1.1\r\n\r\n", HTTP_INDEX, "text/html; charset=utf-8"},
+    };
+    for (size_t i = 0; i < sizeof(FILES) / sizeof(FILES[0]); i++) {
+        CHECK(parse(FILES[i].request, 0).route == FILES[i].route);  // With nothing shared too.
+        CHECK(httpRouteOk(FILES[i].route) && !strcmp(httpFileType(FILES[i].route), FILES[i].type));
+    }
+    static const char *const NEAR[] = {
+        "GET /app.css? HTTP/1.1\r\n\r\n", "GET /app.css/ HTTP/1.1\r\n\r\n", "GET /APP.CSS HTTP/1.1\r\n\r\n",
+        "GET /app.cs HTTP/1.1\r\n\r\n",  "GET /app.jsx HTTP/1.1\r\n\r\n", "GET /icon.png.. HTTP/1.1\r\n\r\n",
+        "GET /./app.js HTTP/1.1\r\n\r\n", "GET /seal HTTP/1.1\r\n\r\n",    "GET /t HTTP/1.1\r\n\r\n",
+        "GET /t/ HTTP/1.1\r\n\r\n",
+    };
+    for (size_t i = 0; i < sizeof(NEAR) / sizeof(NEAR[0]); i++)
+        CHECK(parse(NEAR[i], 5).route == HTTP_NOT_FOUND);
+    CHECK(!httpFileType(HTTP_PHOTO) && !httpFileType(HTTP_THUMB) && !httpFileType(HTTP_NOT_FOUND));
+    CHECK(httpRouteOk(HTTP_THUMB) && !httpRouteOk(HTTP_BAD) && !httpRouteOk(HTTP_WAIT));
 }
 
 static void testNoPaths(void)
@@ -88,6 +124,9 @@ static void testAnswers(void)
     snprintf(len, sizeof(len), "Content-Length: %zu\r\n", strlen(httpErrorBody(HTTP_NOT_FOUND)));
     CHECK(httpHead(HTTP_NOT_FOUND, NULL, 0, NULL, head, sizeof(head)) && strstr(head, "404") && strstr(head, len));
     CHECK(httpHead(HTTP_INDEX, "text/html", 1, NULL, head, 20) == 0);  // Doesn't fit.
+    n = httpHead(HTTP_SCRIPT, "text/javascript", 9, NULL, head, sizeof(head));
+    CHECK(n && strstr(head, "script-src 'self';") && strstr(head, "frame-ancestors 'none'") &&
+          !strstr(head, "unsafe-inline"));
     CHECK(!strcmp(httpPhotoType("a.PNG"), "image/png") && !strcmp(httpPhotoType("a.webp"), "image/webp") &&
           !strcmp(httpPhotoType("a.gif"), "image/gif") && !strcmp(httpPhotoType("a"), "image/jpeg"));
     char out[64];
@@ -101,7 +140,9 @@ static void testAnswers(void)
 // Random bytes, and requests cut short or changed: an answer, never a read past len.
 static void testFuzz(void)
 {
-    static const char SEED[] = "GET /p/12 HTTP/1.1\r\nHost: 192.168.1.5:8080\r\n\r\n";
+    static const char *const SEEDS[] = {"GET /p/12 HTTP/1.1\r\nHost: 192.168.1.5:8080\r\n\r\n",
+                                        "GET /t/7 HTTP/1.1\r\nAccept: image/*\r\n\r\n",
+                                        "HEAD /app.css HTTP/1.0\r\n\r\n"};
     unsigned seed = 7;
     int answered = 0;
     for (int round = 0; round < FUZZ_ROUNDS; round++) {
@@ -111,14 +152,15 @@ static void testFuzz(void)
             for (size_t i = 0; i < len; i++)
                 buf[i] = (char)(rand_r(&seed) % 256);
         } else {
+            const char *seed_text = SEEDS[(round / 2) % 3];
             for (size_t i = 0; i < len; i++)
-                buf[i] = SEED[i % (sizeof(SEED) - 1)];
+                buf[i] = seed_text[i % strlen(seed_text)];
             if (len)
                 buf[rand_r(&seed) % len] = (char)(rand_r(&seed) % 256);
         }
         HttpRequest r = httpParse(buf, len, 20);
         answered += r.route >= HTTP_WAIT && r.route <= HTTP_TOO_LARGE &&
-                    ((r.route != HTTP_PHOTO && r.route != HTTP_DOWNLOAD) || r.photo < 20);
+                    ((r.route != HTTP_PHOTO && r.route != HTTP_DOWNLOAD && r.route != HTTP_THUMB) || r.photo < 20);
         free(buf);
     }
     CHECK(answered == FUZZ_ROUNDS);
@@ -127,6 +169,7 @@ static void testFuzz(void)
 void testHttp(void)
 {
     testRoutes();
+    testFiles();
     testNoPaths();
     testBroken();
     testAnswers();

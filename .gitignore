@@ -1,6 +1,4 @@
 build/
-build-share/
-KaiPhotosShare.*
 tests/build/
 *.nro
 *.nacp

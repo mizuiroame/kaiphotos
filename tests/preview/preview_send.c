@@ -53,7 +53,7 @@ static void finishTransfer(App *app, size_t copied, size_t skipped, size_t faile
 static void pageByButtons(App *app)
 {
     press(app, HidNpadButton_Plus);
-    app->menu_cursor = 3;
+    menuTo(app, MENU_SEND);
     press(app, HidNpadButton_A);
     expect(app->overlay == OVERLAY_MENU && app->menu_page == MENU_PAGE_SEND, "the menu opens Copy and share");
     expect(app->send_what == SEND_THIS, "a photo picked: this photo");
@@ -74,7 +74,7 @@ static void pageByButtons(App *app)
         render(name, app);
     }
     press(app, HidNpadButton_B);
-    expect(app->menu_page == MENU_PAGE_MAIN && app->menu_cursor == 3, "B: back to the menu, on its row");
+    expect(app->menu_page == MENU_PAGE_MAIN && app->menu_cursor == menuRow(app, MENU_SEND), "B: back to the menu, on its row");
     press(app, HidNpadButton_Right);
     expect(app->menu_page == MENU_PAGE_SEND, "right opens it too");
     expect(tap(app, HIT_MENU_ITEM, MENU_SEND_WHAT) && app->send_what == SEND_THESE, "a tap changes which photos");
@@ -159,6 +159,30 @@ static void fromViewer(App *app)
     expect(!app->viewer.open, "and once more, the grid");
 }
 
+// Share on the local network: its page by A and by a tap; B and its Stop pill stop it.
+static void sharing(App *app)
+{
+    appOpenSendPage(app);
+    app->send_what = SEND_THESE;
+    app->menu_cursor = menuRow(app, MENU_SEND_SHARE);
+    press(app, HidNpadButton_A);
+    expect(app->overlay == OVERLAY_SHARE && g_stub_share.running, "A shares those shown");
+    render("share_page", app);
+    press(app, HidNpadButton_B);
+    expect(app->overlay == OVERLAY_NONE && !g_stub_share.running, "B stops sharing");
+    appOpenSendPage(app);
+    frames(app, 2);
+    expect(tap(app, HIT_MENU_ITEM, MENU_SEND_SHARE) && app->overlay == OVERLAY_SHARE, "a tap shares them too");
+    expect(tap(app, HIT_SHARE_STOP, 0) && app->overlay == OVERLAY_NONE && !g_stub_share.running,
+           "its Stop sharing pill stops it");
+    appOpenSendPage(app);
+    app->menu_cursor = menuRow(app, MENU_SEND_SHARE);
+    press(app, HidNpadButton_A);
+    app->overlay = OVERLAY_NONE;  // As anything else that closed it.
+    frames(app, 1);
+    expect(!g_stub_share.running, "its page closed any other way stops it too");
+}
+
 // Settings > Library > Copies on the microSD: the picker chooses it, by button and by tap.
 static void copiesFolder(App *app)
 {
@@ -191,6 +215,7 @@ void sendScenes(App *app)
     sending(app);
     copying(app);
     fromViewer(app);
+    sharing(app);
     copiesFolder(app);
     davUseAccount(&(DavAccount){0});
     makeIndex(&g_stub_scan);

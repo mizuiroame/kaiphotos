@@ -31,14 +31,25 @@ static void openPage(App *app, SettingsPage page)
 void appOpenSettings(App *app)
 {
     app->overlay = OVERLAY_SETTINGS;
+    app->settings_from_menu = false;
     openPage(app, SETTINGS_PAGE_MAIN);
     // The images there are now: a new one shows the next time Settings opens.
     app->background_count = backgroundList(app->config_folder, app->backgrounds, BACKGROUND_MAX_IMAGES);
 }
 
+void appOpenSettingsPageFromMenu(App *app, int page)
+{
+    appOpenSettings(app);
+    openPage(app, (SettingsPage)page);
+    app->settings_from_menu = true;
+}
+
 void appSettingsBack(App *app)
 {
-    if (app->settings_page == SETTINGS_PAGE_MAIN) {
+    if (app->settings_from_menu) {  // Back where it was opened: + > Sources.
+        app->settings_from_menu = false;
+        appOpenMenuOn(app, MENU_PAGE_SOURCES, MENU_SRC_NETWORK);
+    } else if (app->settings_page == SETTINGS_PAGE_MAIN) {
         app->overlay = OVERLAY_NONE;
     } else {
         app->settings_cursor = settingPageOpener((SettingsPage)app->settings_page);

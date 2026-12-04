@@ -11,9 +11,7 @@
 #include "lang.h"
 #include "transfer.h"
 
-#ifdef KAI_SHARE
 #include "shareserver.h"
-#endif
 
 // The grid shown: an open album's, or the tab's.
 static const GridView *shownGrid(const App *app)
@@ -21,8 +19,7 @@ static const GridView *shownGrid(const App *app)
     return app->view == VIEW_ALBUMS && app->album_open ? &app->album : &app->grids[app->view];  // As appGrid.
 }
 
-// The photo picked: the viewer's, or the grid's cursor's (-1 on an album, or none).
-static long pickedPhoto(const App *app)
+long appPickedPhoto(const App *app)
 {
     if (app->viewer.open)
         return appViewerPhoto(app);
@@ -45,7 +42,7 @@ static size_t favoriteCount(const App *app)
 
 void appOpenSendPage(App *app)
 {
-    app->send_what = pickedPhoto(app) >= 0 ? SEND_THIS : SEND_THESE;
+    app->send_what = appPickedPhoto(app) >= 0 ? SEND_THIS : SEND_THESE;
     app->overlay = OVERLAY_MENU;
     app->menu_page = MENU_PAGE_SEND;
     app->menu_cursor = 0;
@@ -70,7 +67,7 @@ size_t appSendPhotos(App *app, uint32_t **out)
     *out = NULL;
     size_t n = 0;
     if (app->send_what == SEND_THIS) {
-        long photo = pickedPhoto(app);
+        long photo = appPickedPhoto(app);
         if (photo >= 0 && (*out = malloc(sizeof(**out))))
             (*out)[n++] = (uint32_t)photo;
     } else if (app->send_what == SEND_THESE) {
@@ -203,10 +200,8 @@ void appSendChoose(App *app, MenuItem item, uint64_t now_ns)
         startTransfer(app, TRANSFER_TO_CARD, now_ns);
     else if (item == MENU_SEND_NETWORK)
         startTransfer(app, TRANSFER_TO_NETWORK, now_ns);
-#ifdef KAI_SHARE
     else if (item == MENU_SEND_SHARE)
         appShareOpen(app, now_ns);
-#endif
 }
 
 void appSendStop(App *app)

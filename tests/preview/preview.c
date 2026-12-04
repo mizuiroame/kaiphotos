@@ -1,6 +1,7 @@
 // Renders KaiPhotos' screens on the host, with made-up photos, and checks every
 // touch target: it must be reachable (not covered by another one), on the
-// screen, and a tap on it must do something. Then the flows, by button and by
+// screen, a tap on it must do something, and buttons must do the same, with
+// their badge shown (preview_paths.c). Then the flows, by button and by
 // touch: each action has both. Problems make the program fail.
 #include <stdio.h>
 #include <stdlib.h>
@@ -109,37 +110,6 @@ void settle(App *app)
     frames(app, 60);
 }
 
-// What a tap could change, to tell whether it did anything.
-typedef struct {
-    int view, overlay, menu_page, menu_cursor, settings_page, settings_cursor, welcome, picker_cursor, scroll, cursor;
-    int turn, show, info, bars, tap_waiting, quit, calls, folders, album, scanning, send, stopping, copies;
-    size_t at, favorites;
-    uint64_t notices;
-    Config config;
-    char picker[PHOTO_PATH_MAX], folder[PHOTO_PATH_MAX];
-    bool open;
-} Snapshot;
-
-static Snapshot snapshot(App *app)
-{
-    static Snapshot s;
-    memset(&s, 0, sizeof(s));
-    s.view = app->view, s.overlay = app->overlay, s.menu_page = app->menu_page, s.menu_cursor = app->menu_cursor;
-    s.settings_page = app->settings_page, s.settings_cursor = app->settings_cursor, s.welcome = app->welcome_cursor;
-    s.picker_cursor = app->picker_cursor, s.quit = app->quit, s.calls = g_stub_calls, s.album = app->album_open;
-    s.scroll = app->grids[app->view].scroll, s.cursor = (int)app->grids[app->view].cursor;
-    s.turn = app->viewer.turn, s.show = app->viewer.show.running, s.info = app->viewer.info, s.bars = app->viewer.bars;
-    s.tap_waiting = app->viewer.tap_waiting, s.at = app->viewer.at, s.open = app->viewer.open;
-    s.favorites = app->favorites.count, s.scanning = app->scan_asked;
-    s.send = app->send_what, s.stopping = g_stub_transfer.stopping, s.copies = app->picker_copies;
-    s.config = app->config;
-    for (int i = 0; i < app->notices.count; i++)
-        s.notices += app->notices.items[i].length_ns + app->notices.items[i].id * 7;
-    snprintf(s.picker, sizeof(s.picker), "%s", app->picker_path);
-    snprintf(s.folder, sizeof(s.folder), "%s", app->folder);
-    return s;
-}
-
 // A point of the region that a tap reaches (no later region over it), or false.
 static bool reachablePoint(int index, int *px, int *py)
 {
@@ -193,6 +163,7 @@ static void checkTouch(const char *name, App *app)
         waitpid(pid, &status, 0);
         if (!WIFEXITED(status) || WEXITSTATUS(status) != 0)
             problem(name, "does nothing when tapped", r);
+        g_problems += checkButtonPath(name, app, r, x, y);
     }
 }
 
@@ -263,6 +234,23 @@ static void pinch(App *app, float cx, float cy, float from, float to)
 }
 
 // --- The scenes ---
+
+int menuRow(App *app, MenuItem item)
+{
+    MenuItem rows[MENU_MAX_ROWS];
+    int count = appMenuRows(app, rows);
+    for (int i = 0; i < count; i++)
+        if (rows[i] == item)
+            return i;
+    return -1;
+}
+
+void menuTo(App *app, MenuItem item)
+{
+    int row = menuRow(app, item);
+    expect(row >= 0, "the menu has the row asked for");
+    app->menu_cursor = row < 0 ? 0 : row;
+}
 
 static void welcomeScenes(App *app)
 {
@@ -438,13 +426,14 @@ static void menuScenes(App *app)
     press(app, HidNpadButton_Plus);
     expect(app->overlay == OVERLAY_MENU, "+ opens the menu");
     render("menu", app);
-    app->menu_cursor = 1;
+    menuTo(app, MENU_SHOW);
     press(app, HidNpadButton_A);
     expect(app->menu_page == MENU_PAGE_SHOW, "Slideshow opens its page");
     render("menu_slideshow", app);
-    expect(tap(app, HIT_MENU_BACK, 0) && app->menu_page == MENU_PAGE_MAIN && app->menu_cursor == 1,
+    expect(tap(app, HIT_MENU_BACK, 0) && app->menu_page == MENU_PAGE_MAIN && app->menu_cursor == menuRow(app, MENU_SHOW),
            "its Back goes to the menu, on its row");
-    press(app, HidNpadButton_Down);
+    press(app, HidNpadButton_Up);
+    expect(app->menu_cursor == menuRow(app, MENU_VIEW), "View is above it");
     press(app, HidNpadButton_Right);
     expect(app->menu_page == MENU_PAGE_VIEW, "right opens View");
     render("menu_view", app);
@@ -461,8 +450,9 @@ static void menuScenes(App *app)
     app->quit = false;
     press(app, HidNpadButton_B);
     expect(app->overlay == OVERLAY_NONE, "B closes the question");
+    menuGroupScenes(app);
     press(app, HidNpadButton_Plus);
-    app->menu_cursor = 4;
+    menuTo(app, MENU_SETTINGS);
     press(app, HidNpadButton_A);
     expect(app->overlay == OVERLAY_SETTINGS, "the menu opens Settings");
     render("settings", app);
@@ -609,7 +599,7 @@ static void viewerScenes(App *app)
     // Another order while a photo is open: it stays on it.
     long photo = appViewerPhoto(app);
     press(app, HidNpadButton_Plus);
-    app->menu_cursor = 2;
+    menuTo(app, MENU_VIEW);
     press(app, HidNpadButton_A);
     press(app, HidNpadButton_A);
     expect(app->config.order == ORDER_OLDEST && appViewerPhoto(app) == photo, "another order keeps the photo open");
@@ -649,9 +639,9 @@ static void showScenes(App *app)
     expect(!v->open, "and B again closes the photo");
     app->config.show_landscape = true;
     press(app, HidNpadButton_Plus);
-    app->menu_cursor = 1;
+    menuTo(app, MENU_SHOW);
     press(app, HidNpadButton_A);
-    app->menu_cursor = 1;
+    menuTo(app, MENU_SHOW_SHUFFLED);
     press(app, HidNpadButton_A);
     expect(v->show.running && app->overlay == OVERLAY_NONE, "the menu plays shuffled");
     for (int i = 0; i < 8; i++) {
@@ -662,9 +652,9 @@ static void showScenes(App *app)
     }
     press(app, HidNpadButton_Plus);
     expect(!v->show.running && app->overlay == OVERLAY_MENU, "+ pauses it and opens the menu");
-    app->menu_cursor = 1;
+    menuTo(app, MENU_SHOW);
     press(app, HidNpadButton_A);
-    app->menu_cursor = 2;
+    menuTo(app, MENU_SHOW_FAVORITES);
     press(app, HidNpadButton_A);
     expect(app->view == VIEW_FAVORITES && v->show.running, "the menu plays the favorites");
     press(app, HidNpadButton_A);

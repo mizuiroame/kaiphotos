@@ -2,7 +2,8 @@
 
 - **No photo leaves the console unless you send it.** + > Copy and share > Send to
   the network folder writes the photos you chose into the folder `KaiPhotos` at the
-  top of your network folder (below), and only then. Besides that folder, the one thing KaiPhotos sends is the update
+  top of your network folder (below), and only then. Besides that folder and Share on the local network (below),
+  the one thing KaiPhotos sends is the update
   check: at most once a day (Settings > About > Check once a day, on at first; off
   stops it), and when you choose **Look for an update**, an HTTPS request to GitHub's
   API (`api.github.com/repos/mizuiroame/kaiphotos/releases/latest`) with KaiPhotos'
@@ -10,6 +11,16 @@
   comes from GitHub's download hosts. Nothing else: no accounts, no statistics.
   GitHub sees the request like any web request (your address, the time). The
   network is started only for this, and not at all while the check is off.
+- **Share on the local network** (+ > Copy and share) is off until you open its
+  page, and stops when the page closes (or KaiPhotos does): only then does a small
+  web server listen on the console, on port 8080 (or the next free one up to 8089),
+  for phones and computers on the same Wi-Fi. Anyone there who opens the address
+  can see and download the photos you chose to share, and nothing else: it answers
+  only `GET` and `HEAD` of its page, its style, script and two pictures, and each
+  shared photo by its number (`/p/N`, `/d/N`, and `/t/N` for its thumbnail). There
+  are no paths, no uploads, no sign-in and no other file on the card can be named.
+  It is plain HTTP, not encrypted: share only on a network you trust. The page
+  loads nothing from the internet.
 - **The network folder** (Settings > Network folder) is read: KaiPhotos lists
   its folders and reads its photos. It writes there only when you choose Send to the
   network folder: it makes the folder `KaiPhotos` at its top if it isn't there, and

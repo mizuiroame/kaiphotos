@@ -53,20 +53,17 @@ language = Italiano
 24-hour (21:47)
 24 ore (21:47)
 
-[<>] photo  [^] zoom  [A] 100 %  [Y] favorite  [X] details  [ZR] slideshow  [-] bars  [B] back
-[<>] foto  [^] zoom  [A] 100 %  [Y] preferito  [X] dettagli  [ZR] presentazione  [-] barre  [B] indietro
+[<>] photo  [^] zoom  [A] 100 %  [-] bars  [B] back
+[<>] foto  [^] zoom  [A] 100 %  [-] barre  [B] indietro
 
-[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [X] details  [-] bars  [B] back
-[<>^v] sposta  [RS] zoom  [A] foto intera  [L][R] foto  [X] dettagli  [-] barre  [B] indietro
+[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [-] bars  [B] back
+[<>^v] sposta  [RS] zoom  [A] foto intera  [L][R] foto  [-] barre  [B] indietro
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] close
 [^v] scegli  [<>] cambia  [A] seleziona  [B] indietro  [+] chiudi
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] exit
 [^v] scegli  [<>] cambia  [A] seleziona  [B] indietro  [+] esci
-
-[^v] choose  [<>] change  [B] back  [+] exit
-[^v] scegli  [<>] cambia  [B] indietro  [+] esci
 
 [^v] choose  [A] select  [+] exit
 [^v] scegli  [A] seleziona  [+] esci
@@ -109,6 +106,9 @@ Informazioni
 
 Accent color
 Colore d'accento
+
+Add this photo to the favorites
+Aggiungi questa foto ai preferiti
 
 Added to favorites.
 Aggiunta ai preferiti.
@@ -200,6 +200,9 @@ Cancella le miniature
 Clock
 Orologio
 
+Close
+Chiudi
+
 Close KaiPhotos and open it again to use the new version.
 Chiudi KaiPhotos e riaprilo per usare la nuova versione.
 
@@ -253,6 +256,12 @@ Dettagli
 
 Display
 Schermo
+
+Download
+Scarica
+
+Download all
+Scarica tutte
 
 Downloading %s... %d%%
 Download della %s... %d%%
@@ -410,6 +419,9 @@ Obiettivo
 Library
 Libreria
 
+Light or dark
+Chiaro o scuro
+
 Look again
 Cerca di nuovo
 
@@ -457,6 +469,9 @@ Nome
 
 Newest first
 Prima le più recenti
+
+Next
+Successiva
 
 No date
 Senza data
@@ -518,6 +533,9 @@ Non esce nulla tranne la ricerca di aggiornamenti (GitHub, al massimo ogni giorn
 On a phone or computer on the same Wi-Fi, scan the code or open this address:
 Su un telefono o un computer della stessa Wi-Fi, scansiona il codice o apri questo indirizzo:
 
+Only to look at and download: nothing can be sent to the console.
+Solo da guardare e scaricare: non si può inviare nulla alla console.
+
 Only wide photos
 Solo foto orizzontali
 
@@ -575,6 +593,9 @@ La porta %d è aperta solo finché lo è questa pagina. Si può guardare e scari
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 Premi Y su una foto, o tieni il dito su di essa, per aggiungerla. La foto non cambia.
 
+Previous
+Precedente
+
 Purple
 Viola
 
@@ -586,6 +607,9 @@ Letta e decodificata in
 
 Red
 Rosso
+
+Remove this photo from the favorites
+Togli questa foto dai preferiti
 
 Removed from favorites.
 Tolta dai preferiti.
@@ -632,6 +656,9 @@ Condivisione nella rete locale
 Show only photos you have the right to show. No warranty.
 Mostra solo foto che hai il diritto di mostrare. Senza garanzia.
 
+Show the favorites
+Mostra i preferiti
+
 Show where photos were taken
 Mostra dove sono state scattate
 
@@ -655,6 +682,9 @@ Piccole copie delle tue foto (anche quelle della cartella di rete), non cifrate,
 
 smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed or removed.
 smb://PC/Photos per una cartella condivisa di Windows o Samba, o l'indirizzo di una cartella WebDAV. Le sue foto si aggiungono a Foto e Album; niente viene mai modificato o eliminato.
+
+Sources
+Sorgenti
 
 Stop
 Ferma

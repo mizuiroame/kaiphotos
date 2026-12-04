@@ -53,20 +53,17 @@ language = 한국어
 24-hour (21:47)
 24시간제 (21:47)
 
-[<>] photo  [^] zoom  [A] 100 %  [Y] favorite  [X] details  [ZR] slideshow  [-] bars  [B] back
-[<>] 사진  [^] 확대  [A] 100 %  [Y] 즐겨찾기  [X] 세부 정보  [ZR] 슬라이드쇼  [-] 막대  [B] 뒤로
+[<>] photo  [^] zoom  [A] 100 %  [-] bars  [B] back
+[<>] 사진  [^] 확대  [A] 100 %  [-] 막대  [B] 뒤로
 
-[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [X] details  [-] bars  [B] back
-[<>^v] 이동  [RS] 확대  [A] 전체 사진  [L][R] 사진  [X] 세부 정보  [-] 막대  [B] 뒤로
+[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [-] bars  [B] back
+[<>^v] 이동  [RS] 확대  [A] 전체 사진  [L][R] 사진  [-] 막대  [B] 뒤로
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] close
 [^v] 선택  [<>] 변경  [A] 결정  [B] 뒤로  [+] 닫기
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] exit
 [^v] 선택  [<>] 변경  [A] 결정  [B] 뒤로  [+] 종료
-
-[^v] choose  [<>] change  [B] back  [+] exit
-[^v] 선택  [<>] 변경  [B] 뒤로  [+] 종료
 
 [^v] choose  [A] select  [+] exit
 [^v] 선택  [A] 결정  [+] 종료
@@ -109,6 +106,9 @@ About
 
 Accent color
 강조 색상
+
+Add this photo to the favorites
+이 사진을 즐겨찾기에 추가
 
 Added to favorites.
 즐겨찾기에 추가했습니다.
@@ -200,6 +200,9 @@ Clear the thumbnails
 Clock
 시계
 
+Close
+닫기
+
 Close KaiPhotos and open it again to use the new version.
 새 버전을 쓰려면 KaiPhotos를 닫고 다시 여세요.
 
@@ -253,6 +256,12 @@ Details
 
 Display
 표시
+
+Download
+다운로드
+
+Download all
+모두 다운로드
 
 Downloading %s... %d%%
 %s 내려받는 중... %d%%
@@ -410,6 +419,9 @@ Lens
 Library
 라이브러리
 
+Light or dark
+밝게 또는 어둡게
+
 Look again
 다시 찾기
 
@@ -457,6 +469,9 @@ Name
 
 Newest first
 최신순
+
+Next
+다음
 
 No date
 날짜 없음
@@ -518,6 +533,9 @@ Nothing goes out but the update check (GitHub, at most daily) and your network f
 On a phone or computer on the same Wi-Fi, scan the code or open this address:
 같은 Wi-Fi의 휴대폰이나 컴퓨터에서 코드를 스캔하거나 이 주소를 여세요:
 
+Only to look at and download: nothing can be sent to the console.
+보기와 다운로드만 됩니다. 본체로는 아무것도 보낼 수 없습니다.
+
 Only wide photos
 가로 사진만
 
@@ -575,6 +593,9 @@ Port %d is open only while this page is. They can look and download; nothing can
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 사진에서 Y를 누르거나 손가락으로 길게 누르면 추가됩니다. 사진 자체는 바뀌지 않습니다.
 
+Previous
+이전
+
 Purple
 보라색
 
@@ -586,6 +607,9 @@ Read and decoded in
 
 Red
 빨간색
+
+Remove this photo from the favorites
+이 사진을 즐겨찾기에서 빼기
 
 Removed from favorites.
 즐겨찾기에서 뺐습니다.
@@ -632,6 +656,9 @@ Sharing on the local network
 Show only photos you have the right to show. No warranty.
 보여 줄 권리가 있는 사진만 표시하세요. 보증이 없습니다.
 
+Show the favorites
+즐겨찾기 보기
+
 Show where photos were taken
 촬영 장소 표시
 
@@ -655,6 +682,9 @@ Small copies of your photos (the network folder's too), not encrypted, in KaiPho
 
 smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed or removed.
 Windows 공유 폴더나 Samba는 smb://PC/Photos, 또는 WebDAV 폴더 주소. 그 사진은 사진과 앨범에 추가되며, 그 안의 어떤 것도 변경되거나 삭제되지 않습니다.
+
+Sources
+사진 위치
 
 Stop
 중지

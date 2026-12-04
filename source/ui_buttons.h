@@ -1,6 +1,8 @@
 // Console buttons drawn as badges, and help lines built from them.
 #pragma once
 
+#include <stdbool.h>
+
 #include "gfx.h"
 
 // A badge for a console button: a circle for A, B, X, Y, + and −, a rounded
@@ -16,3 +18,8 @@ void uiDrawButtonCentered(float cx, float cy, const char *key, Color bg, Color f
 // brackets, items separated by two spaces. Items that don't fit in
 // max_width are left out.
 void uiDrawHelp(int x, float cy, int max_width, const char *help);
+
+// The badges drawn since uiButtonsSeenReset (each frame starts with it): a
+// check can tell that a control's button is on the screen.
+void uiButtonsSeenReset(void);
+bool uiButtonSeen(const char *key);

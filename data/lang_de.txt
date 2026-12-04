@@ -53,20 +53,17 @@ Bisher %d Fotos gefunden
 24-hour (21:47)
 24 Stunden (21:47)
 
-[<>] photo  [^] zoom  [A] 100 %  [Y] favorite  [X] details  [ZR] slideshow  [-] bars  [B] back
-[<>] Foto  [^] Zoom  [A] 100 %  [Y] Favorit  [X] Details  [ZR] Diashow  [-] Leisten  [B] zurück
+[<>] photo  [^] zoom  [A] 100 %  [-] bars  [B] back
+[<>] Foto  [^] Zoom  [A] 100 %  [-] Leisten  [B] zurück
 
-[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [X] details  [-] bars  [B] back
-[<>^v] bewegen  [RS] Zoom  [A] ganzes Foto  [L][R] Foto  [X] Details  [-] Leisten  [B] zurück
+[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [-] bars  [B] back
+[<>^v] bewegen  [RS] Zoom  [A] ganzes Foto  [L][R] Foto  [-] Leisten  [B] zurück
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] close
 [^v] wählen  [<>] ändern  [A] auswählen  [B] zurück  [+] schließen
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] exit
 [^v] wählen  [<>] ändern  [A] auswählen  [B] zurück  [+] beenden
-
-[^v] choose  [<>] change  [B] back  [+] exit
-[^v] wählen  [<>] ändern  [B] zurück  [+] beenden
 
 [^v] choose  [A] select  [+] exit
 [^v] wählen  [A] auswählen  [+] beenden
@@ -109,6 +106,9 @@ Info
 
 Accent color
 Akzentfarbe
+
+Add this photo to the favorites
+Dieses Foto zu den Favoriten
 
 Added to favorites.
 Zu den Favoriten hinzugefügt.
@@ -200,6 +200,9 @@ Vorschaubilder löschen
 Clock
 Uhr
 
+Close
+Schließen
+
 Close KaiPhotos and open it again to use the new version.
 Schließe KaiPhotos und öffne es erneut, um die neue Version zu nutzen.
 
@@ -253,6 +256,12 @@ Details
 
 Display
 Anzeige
+
+Download
+Herunterladen
+
+Download all
+Alle herunterladen
 
 Downloading %s... %d%%
 %s wird geladen... %d%%
@@ -410,6 +419,9 @@ Objektiv
 Library
 Bibliothek
 
+Light or dark
+Hell oder dunkel
+
 Look again
 Erneut suchen
 
@@ -457,6 +469,9 @@ Name
 
 Newest first
 Neueste zuerst
+
+Next
+Nächstes
 
 No date
 Ohne Datum
@@ -518,6 +533,9 @@ Nichts geht hinaus außer der Update-Suche (GitHub, höchstens täglich) und den
 On a phone or computer on the same Wi-Fi, scan the code or open this address:
 Scanne auf einem Handy oder Computer im selben WLAN den Code oder öffne diese Adresse:
 
+Only to look at and download: nothing can be sent to the console.
+Nur zum Ansehen und Herunterladen: An die Konsole kann nichts gesendet werden.
+
 Only wide photos
 Nur Fotos im Querformat
 
@@ -575,6 +593,9 @@ Port %d ist nur offen, solange diese Seite offen ist. Man kann ansehen und laden
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 Drücke Y auf einem Foto oder halte den Finger darauf, um es hinzuzufügen. Das Foto selbst bleibt unverändert.
 
+Previous
+Vorheriges
+
 Purple
 Lila
 
@@ -586,6 +607,9 @@ Gelesen und dekodiert in
 
 Red
 Rot
+
+Remove this photo from the favorites
+Dieses Foto aus den Favoriten entfernen
 
 Removed from favorites.
 Aus den Favoriten entfernt.
@@ -632,6 +656,9 @@ Teilen im lokalen Netzwerk
 Show only photos you have the right to show. No warranty.
 Zeige nur Fotos, die du zeigen darfst. Ohne Gewähr.
 
+Show the favorites
+Favoriten zeigen
+
 Show where photos were taken
 Aufnahmeort anzeigen
 
@@ -655,6 +682,9 @@ Kleine, unverschlüsselte Kopien deiner Fotos (auch die des Netzwerkordners) im 
 
 smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed or removed.
 smb://PC/Photos für einen freigegebenen Windows- oder Samba-Ordner, oder die Adresse eines WebDAV-Ordners. Seine Fotos erscheinen in Fotos und Alben; darin wird nie etwas geändert oder gelöscht.
+
+Sources
+Quellen
 
 Stop
 Stopp

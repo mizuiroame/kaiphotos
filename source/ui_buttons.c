@@ -17,6 +17,29 @@
 #define ITEM_GAP 24       // Between help items.
 #define HELP_TEXT 18
 #define KEY_MAX 8
+#define SEEN_MAX 64
+
+static char g_seen[SEEN_MAX][KEY_MAX];
+static int g_seen_count;
+
+void uiButtonsSeenReset(void)
+{
+    g_seen_count = 0;
+}
+
+bool uiButtonSeen(const char *key)
+{
+    for (int i = 0; i < g_seen_count; i++)
+        if (strcmp(g_seen[i], key) == 0)
+            return true;
+    return false;
+}
+
+static void see(const char *key)
+{
+    if (g_seen_count < SEEN_MAX && !uiButtonSeen(key))
+        snprintf(g_seen[g_seen_count++], KEY_MAX, "%s", key);
+}
 
 static bool isShoulder(const char *key)
 {
@@ -65,6 +88,7 @@ void uiDrawButton(int x, float cy, const char *key, Color bg, Color fg)
 {
     int w = uiButtonWidth(key);
     float cx = (float)x + (float)w / 2.0f;
+    see(key);
     if (isShoulder(key)) {
         int top = (int)lroundf(cy - TAB_H / 2.0f);
         gfxFillRoundRect(x, top, w, TAB_H, 6, bg);

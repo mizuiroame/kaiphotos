@@ -100,9 +100,10 @@ static const char *overlayHelp(const App *app)
     case OVERLAY_WELCOME: return T("[^v] choose  [A] select  [+] exit");
     case OVERLAY_EXIT: return T("[^v] choose  [A] select  [B] back  [+] exit");
     case OVERLAY_MENU:
-        return app->menu_page == MENU_PAGE_VIEW   ? T("[^v] choose  [<>] change  [B] back  [+] exit")
-               : app->menu_page == MENU_PAGE_SEND ? T("[^v] choose  [<>] change  [A] select  [B] back  [+] exit")
-                                                  : T("[^v] choose  [A] select  [B] back  [+] exit");
+        return app->menu_page == MENU_PAGE_VIEW || app->menu_page == MENU_PAGE_SEND ||
+                       app->menu_page == MENU_PAGE_SOURCES
+                   ? T("[^v] choose  [<>] change  [A] select  [B] back  [+] exit")
+                   : T("[^v] choose  [A] select  [B] back  [+] exit");
     case OVERLAY_PICKER: return T("[A] open the folder  [B] folder above  [Y] use this folder  [-] cancel");
     case OVERLAY_ABOUT: return T("[B] back");
     case OVERLAY_NEXTCLOUD:
@@ -163,6 +164,7 @@ void uiDraw(App *app, uint64_t now_ns)
 {
     g_accent = themeAccentColor(app->config.accent);
     uiHitReset();
+    uiButtonsSeenReset();
     uiHitClip(-100000, 100000);
     if (app->viewer.open) {
         uiDrawPhoto(app, now_ns);

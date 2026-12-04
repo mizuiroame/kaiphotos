@@ -63,7 +63,6 @@ void uiDrawTransfer(const App *app)
         drawStop(x + w, foot, T("Stop"), HIT_TRANSFER_STOP);
 }
 
-#ifdef KAI_SHARE
 #include "shareserver.h"
 
 #define QR_SIDE 240
@@ -94,9 +93,3 @@ void uiDrawShare(const App *app)
     uiDrawQr(s.address, x + w - PAD - QR_SIDE, top + 80, QR_SIDE);
     drawStop(x + w - PAD, top + h - 56, T("Stop sharing"), HIT_SHARE_STOP);
 }
-#else
-void uiDrawShare(const App *app)
-{
-    (void)app;
-}
-#endif

@@ -52,6 +52,10 @@ The photos in these pictures are drawn by a program, not real ones.
   - **Send to the network folder**: photos from the card or the console's memory are
     written into the folder `KaiPhotos` at the network folder's top. Photos already
     in the network folder are left out.
+  - **Share on the local network**: while its page is open, phones and computers on
+    the same Wi-Fi open the address (or scan the QR code) to see the photos in a
+    browser, as a grid with a full-size view, and download them, one or all. They
+    can only look and download. Closing the page stops it. [Privacy](docs/privacy.md)
   - Each copy is a new file with a plain name (accents dropped, as the console hides
     other names); if the name is taken, `-2`, `-3`... is added. Nothing is ever
     replaced, changed or deleted. A panel shows how far it is, with a Stop.

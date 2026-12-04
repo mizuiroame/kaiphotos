@@ -7,7 +7,7 @@ CC      ?= gcc
 SRC     := ../source
 SAN     := -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer
 WARN    := -Wall -Wextra
-DEFS    := -DKAIPHOTOS_VERSION=\"test\" -DKAI_SHARE
+DEFS    := -DKAIPHOTOS_VERSION=\"test\"
 CFLAGS  := $(DEFS) -std=gnu11 -g -O1 $(WARN) -fwrapv -pthread -I$(SRC) -I../third_party -I. -I/opt/asan/include $(SAN)
 LIBS    := /opt/asan/lib/libjpeg.a /opt/asan/lib/libpng16.a /opt/asan/lib/libwebp.a /opt/asan/lib/libsharpyuv.a -lz -lm
 PLAIN   := /opt/plain/lib/libjpeg.a /opt/plain/lib/libpng16.a /opt/plain/lib/libwebp.a /opt/plain/lib/libsharpyuv.a -lz -lm
@@ -17,7 +17,7 @@ CORE    := util.c approot.c kinetic.c lang.c notice.c civil.c orient.c exif.c im
            imgpng.c imgwebp.c imggif.c
 TESTED  := $(CORE) fileio.c favorites.c thumbstore.c photoindex.c photoscan.c timeline.c album.c gridlayout.c viewer.c \
            slideshow.c imgload.c worker.c gfx_tiles.c config.c settings.c theme.c background.c gfx.c datetext.c \
-           capture.c capsmem.c update.c updaterelease.c dav.c md4.c nclogin.c copyname.c transfer.c httpserve.c shareserver.c
+           capture.c capsmem.c update.c updaterelease.c dav.c md4.c nclogin.c copyname.c transfer.c httpserve.c shareserver.c sharepage.c sharethumb.c
 CORE_TESTS := test_main.c test_approot.c test_kinetic.c test_lang.c test_notice.c test_meta.c test_img.c
 TESTS   := $(CORE_TESTS) test_stores.c test_index.c test_timeline.c test_grid.c test_viewer.c test_load.c test_settings.c \
            test_capture.c test_capsmem.c test_netscan.c test_dav.c test_nclogin.c test_update.c test_updaterelease.c test_copy.c test_http.c test_share.c console_fs.c
@@ -28,7 +28,7 @@ WRAP    := -Wl,--wrap=fopen,--wrap=fclose,--wrap=readdir,--wrap=rename
 # In Docker this needs --security-opt seccomp=unconfined.
 NOASLR  := setarch $$(uname -m) -R
 
-.PHONY: run core coverage fuzz speed tsan copycheck clean
+.PHONY: run core coverage fuzz speed tsan copycheck clean sharedemo
 
 run: $(OBJDIR)/test_main $(OBJDIR)/fixtures/base.jpg
 	$(NOASLR) ./$(OBJDIR)/test_main $(ONLY)
@@ -96,3 +96,18 @@ copycheck:
 		$(addprefix $(SRC)/,approot.c config.c theme.c photoscan.c capture.c capsmem.c dav.c md4.c photoindex.c fileio.c civil.c orient.c exif.c imgprobe.c \
 		imgscale.c imgdecode.c imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c lang.c worker.c) -o $(OBJDIR)/copycheck $(PLAIN)
 	./$(OBJDIR)/copycheck $(COPY) kaiphotos-test/KaiPhotos.nro
+
+# Share on the local network's page with real photos, in a browser (sharedemo.c).
+DEMO_PHOTOS  ?= sharedemo
+DEMO_LANG    ?= en
+DEMO_SECONDS ?= 120
+DEMO_SRC     := shareserver.c httpserve.c sharepage.c sharethumb.c copyname.c lang.c fileio.c thumbstore.c util.c exif.c \
+                civil.c orient.c imgprobe.c imgscale.c imgdecode.c imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c \
+                capsmem.c photoindex.c dav.c md4.c worker.c
+$(OBJDIR)/sharedemo: sharedemo.c $(addprefix $(SRC)/,$(DEMO_SRC))
+	@mkdir -p $(OBJDIR)
+	$(CC) $(DEFS) -std=gnu11 -O1 -fwrapv -pthread -I$(SRC) -I../third_party -I/opt/plain/include sharedemo.c \
+		$(addprefix $(SRC)/,$(DEMO_SRC)) -o $@ $(PLAIN)
+
+sharedemo: $(OBJDIR)/sharedemo
+	./$(OBJDIR)/sharedemo $(DEMO_PHOTOS) $(DEMO_LANG) $(DEMO_SECONDS)

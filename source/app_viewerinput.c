@@ -106,6 +106,8 @@ void appViewerButtons(App *app, uint64_t pressed, uint64_t now_ns)
         turnPhoto(app);
     if (pressed & HidNpadButton_ZR)
         appShowToggle(app, now_ns);
+    if (pressed & HidNpadButton_ZL)
+        appOpenSendPage(app);  // The top bar's Copy and share.
 }
 
 static float stick(float v)

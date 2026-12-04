@@ -9,6 +9,22 @@
 
 extern uint64_t g_now;
 
+// What a tap or a button could change, to tell whether it did anything, and what.
+typedef struct {
+    int view, overlay, menu_page, menu_cursor, settings_page, settings_cursor, welcome, picker_cursor, scroll, cursor;
+    int turn, show, info, bars, tap_waiting, quit, calls, folders, album, scanning, send, stopping, copies;
+    size_t at, favorites;
+    uint64_t notices;
+    Config config;
+    char picker[PHOTO_PATH_MAX], folder[PHOTO_PATH_MAX];
+    bool open;
+} Snapshot;
+
+// preview_paths.c
+Snapshot snapshot(App *app);
+// The target r (tapped at x, y) has a button path that does the same, and its badge shows. The problems found.
+int checkButtonPath(const char *scene, App *app, const HitRegion *r, int x, int y);
+
 void frames(App *app, int count);
 void press(App *app, uint64_t buttons);
 void settle(App *app);
@@ -16,6 +32,14 @@ void render(const char *name, App *app);
 bool tap(App *app, HitKind kind, int arg);
 void expect(bool ok, const char *what);
 void makeIndex(PhotoIndex *index);
+// The menu page's row of item (-1: none), and the cursor put on it.
+int menuRow(App *app, MenuItem item);
+void menuTo(App *app, MenuItem item);
+
+// preview_menus.c
+// The + menu's groups: Favorites and Sources, by buttons and taps, and the
+// pictures of every menu page and Settings page for docs/menus.md.
+void menuGroupScenes(App *app);
 
 // preview_scenes.c
 // Settings > About's update row in each state, and its buttons. Settings is

@@ -15,17 +15,25 @@
 #define CARD "sdmc:/"
 #define WELCOME_ROWS 2
 
+// Each page's rows, ended by MENU_ITEM_COUNT. Favorites' are made as it shows (menuFavorites).
 static const MenuItem PAGES[MENU_PAGE_COUNT][MENU_MAX_ROWS] = {
-    {MENU_RESCAN, MENU_SHOW, MENU_VIEW, MENU_SEND, MENU_SETTINGS, MENU_EXIT},
-    {MENU_SHOW_THESE, MENU_SHOW_SHUFFLED, MENU_SHOW_FAVORITES, MENU_ITEM_COUNT},
+    {MENU_VIEW, MENU_SHOW, MENU_FAVORITES, MENU_SEND, MENU_SOURCES, MENU_SETTINGS, MENU_EXIT},
     {MENU_ORDER, MENU_GROUP, MENU_GRID, MENU_ITEM_COUNT},
-#ifdef KAI_SHARE  // Sharing on the local network (app_share.c), built only when asked for.
+    {MENU_SHOW_THESE, MENU_SHOW_SHUFFLED, MENU_SHOW_FAVORITES, MENU_ITEM_COUNT},
+    {MENU_ITEM_COUNT},
     {MENU_SEND_WHAT, MENU_SEND_CARD, MENU_SEND_NETWORK, MENU_SEND_SHARE, MENU_ITEM_COUNT},
-#else
-    {MENU_SEND_WHAT, MENU_SEND_CARD, MENU_SEND_NETWORK, MENU_ITEM_COUNT},
-#endif
+    {MENU_RESCAN, MENU_SRC_FOLDER, MENU_SRC_CAPTURES, MENU_SRC_NETWORK, MENU_ITEM_COUNT},
     {MENU_EXIT_YES, MENU_EXIT_NO, MENU_ITEM_COUNT},
 };
+// The first page's group rows, and the page each opens.
+static const struct {
+    MenuItem item;
+    MenuPage page;
+} GROUPS[] = {
+    {MENU_VIEW, MENU_PAGE_VIEW},         {MENU_SHOW, MENU_PAGE_SHOW}, {MENU_FAVORITES, MENU_PAGE_FAVORITES},
+    {MENU_SEND, MENU_PAGE_SEND},         {MENU_SOURCES, MENU_PAGE_SOURCES},
+};
+#define MENU_GROUPS ((int)(sizeof(GROUPS) / sizeof(GROUPS[0])))
 
 static int wrap(int value, int delta, int count)
 {
@@ -34,8 +42,20 @@ static int wrap(int value, int delta, int count)
 
 // --- The menu ---
 
+static int menuFavorites(const App *app, MenuItem rows[MENU_MAX_ROWS])
+{
+    int n = 0;
+    long photo = appPickedPhoto(app);
+    if (photo >= 0)
+        rows[n++] = appIsFavorite(app, (uint32_t)photo) ? MENU_FAV_REMOVE : MENU_FAV_ADD;
+    rows[n++] = MENU_FAV_OPEN;
+    return n;
+}
+
 int appMenuRows(const App *app, MenuItem rows[MENU_MAX_ROWS])
 {
+    if (app->menu_page == MENU_PAGE_FAVORITES)
+        return menuFavorites(app, rows);
     int n = 0;
     while (n < MENU_MAX_ROWS && PAGES[app->menu_page][n] != MENU_ITEM_COUNT) {
         rows[n] = PAGES[app->menu_page][n];
@@ -47,14 +67,30 @@ int appMenuRows(const App *app, MenuItem rows[MENU_MAX_ROWS])
 const char *appMenuLabel(MenuItem item)
 {
     static const char *const LABELS[MENU_ITEM_COUNT] = {
-        N_("Look for photos again"), N_("Slideshow"), N_("View"), N_("Copy and share"), N_("Settings"),
+        N_("View"), N_("Slideshow"), N_("Favorites"), N_("Copy and share"), N_("Sources"), N_("Settings"),
         N_("Exit KaiPhotos"),
-        N_("Play these photos"), N_("Play these photos shuffled"), N_("Play the favorites"),
         N_("Order"), N_("Groups"), N_("Size"),
+        N_("Play these photos"), N_("Play these photos shuffled"), N_("Play the favorites"),
+        N_("Add this photo to the favorites"), N_("Remove this photo from the favorites"), N_("Show the favorites"),
         N_("Photos"), N_("Copy to the microSD"), N_("Send to the network folder"), N_("Share on the local network"),
+        N_("Look for photos again"), N_("Photos folder"), N_("Console captures"), N_("Network folder"),
         N_("Exit"), N_("Cancel"),
     };
     return (int)item >= 0 && item < MENU_ITEM_COUNT ? T(LABELS[item]) : "";
+}
+
+const char *appMenuTitle(MenuPage page)
+{
+    for (int i = 0; i < MENU_GROUPS; i++)
+        if (GROUPS[i].page == page)
+            return appMenuLabel(GROUPS[i].item);
+    return page == MENU_PAGE_EXIT ? T("Exit KaiPhotos?") : "KaiPhotos";
+}
+
+bool appMenuIsChoice(MenuItem item)
+{
+    return item == MENU_ORDER || item == MENU_GROUP || item == MENU_GRID || item == MENU_SEND_WHAT ||
+           item == MENU_SRC_CAPTURES;
 }
 
 void appMenuValue(const App *app, MenuItem item, char *out, size_t size)
@@ -63,16 +99,20 @@ void appMenuValue(const App *app, MenuItem item, char *out, size_t size)
         appSendWhatValue(app, out, size);
         return;
     }
-    const char *value = item == MENU_ORDER   ? settingsOrderName(app->config.order)
-                        : item == MENU_GROUP ? settingsGroupName(app->config.group)
-                        : item == MENU_GRID  ? settingsGridName(app->config.grid_size)
-                                             : "";
+    const char *value = item == MENU_ORDER          ? settingsOrderName(app->config.order)
+                        : item == MENU_GROUP        ? settingsGroupName(app->config.group)
+                        : item == MENU_GRID         ? settingsGridName(app->config.grid_size)
+                        : item == MENU_SRC_CAPTURES ? settingsCapturesName(app->config.captures)
+                                                    : "";
     snprintf(out, size, "%s", value);
 }
 
 bool appMenuOpens(MenuItem item)
 {
-    return item == MENU_SHOW || item == MENU_VIEW || item == MENU_SEND;
+    for (int i = 0; i < MENU_GROUPS; i++)
+        if (GROUPS[i].item == item)
+            return true;
+    return item == MENU_SRC_FOLDER || item == MENU_SRC_NETWORK;
 }
 
 static void openPage(App *app, MenuPage page)
@@ -82,23 +122,35 @@ static void openPage(App *app, MenuPage page)
     app->menu_cursor = 0;
 }
 
+// The cursor on item's row of the page shown, if it's there.
+static void cursorOn(App *app, MenuItem item)
+{
+    MenuItem rows[MENU_MAX_ROWS];
+    int count = appMenuRows(app, rows);
+    for (int i = 0; i < count; i++)
+        if (rows[i] == item)
+            app->menu_cursor = i;
+}
+
 void appOpenMenu(App *app)
 {
     openPage(app, MENU_PAGE_MAIN);
 }
 
+void appOpenMenuOn(App *app, MenuPage page, MenuItem item)
+{
+    openPage(app, page);
+    cursorOn(app, item);
+}
+
 void appMenuBack(App *app)
 {
-    if (app->menu_page == MENU_PAGE_SHOW || app->menu_page == MENU_PAGE_VIEW || app->menu_page == MENU_PAGE_SEND) {
-        MenuItem from = app->menu_page == MENU_PAGE_SHOW ? MENU_SHOW : app->menu_page == MENU_PAGE_VIEW ? MENU_VIEW
-                                                                                                         : MENU_SEND;
-        openPage(app, MENU_PAGE_MAIN);
-        for (int i = 0; i < MENU_MAX_ROWS && PAGES[MENU_PAGE_MAIN][i] != MENU_ITEM_COUNT; i++)
-            if (PAGES[MENU_PAGE_MAIN][i] == from)
-                app->menu_cursor = i;
-    } else {
-        app->overlay = OVERLAY_NONE;
-    }
+    for (int i = 0; i < MENU_GROUPS; i++)
+        if (GROUPS[i].page == app->menu_page) {
+            appOpenMenuOn(app, MENU_PAGE_MAIN, GROUPS[i].item);
+            return;
+        }
+    app->overlay = OVERLAY_NONE;
 }
 
 static void playFrom(App *app, GridView *g, size_t at, ShowOrder order, uint64_t now_ns)
@@ -121,17 +173,39 @@ static void playThese(App *app, ShowOrder order, uint64_t now_ns)
     playFrom(app, g, g->cursor >= g->albums.count ? g->cursor - g->albums.count : 0, order, now_ns);
 }
 
-static void playFavorites(App *app, uint64_t now_ns)
+static void openFavorites(App *app)
 {
     appViewerClose(app);
     app->album_open = false;
+    app->overlay = OVERLAY_NONE;
     appSetView(app, VIEW_FAVORITES);
+}
+
+static void playFavorites(App *app, uint64_t now_ns)
+{
+    openFavorites(app);
     playFrom(app, appGrid(app), 0, (ShowOrder)app->config.show_order, now_ns);
+}
+
+static void toggleFavorite(App *app, uint64_t now_ns)
+{
+    long photo = appPickedPhoto(app);
+    app->overlay = OVERLAY_NONE;
+    if (photo >= 0)
+        appToggleFavorite(app, (uint32_t)photo, now_ns);
 }
 
 static void changeView(App *app, MenuItem item, int delta, uint64_t now_ns)
 {
     Config *c = &app->config;
+    if (item == MENU_SRC_CAPTURES) {
+        appChangeSetting(app, SETTING_CAPTURES, delta, now_ns);
+        return;
+    }
+    if (item == MENU_SEND_WHAT) {
+        appSendChangeWhat(app, delta);
+        return;
+    }
     if (item == MENU_ORDER)
         c->order = wrap(c->order, delta, ORDER_COUNT);
     else if (item == MENU_GROUP)
@@ -151,17 +225,28 @@ static void changeView(App *app, MenuItem item, int delta, uint64_t now_ns)
     appSaveConfig(app, now_ns);
 }
 
+static bool openGroup(App *app, MenuItem item)
+{
+    for (int i = 0; i < MENU_GROUPS; i++)
+        if (GROUPS[i].item == item) {
+            if (item == MENU_SEND)
+                appOpenSendPage(app);
+            else
+                openPage(app, GROUPS[i].page);
+            return true;
+        }
+    return false;
+}
+
 void appMenuChoose(App *app, MenuItem item, uint64_t now_ns)
 {
+    if (openGroup(app, item))
+        return;
+    if (appMenuIsChoice(item)) {
+        changeView(app, item, 1, now_ns);
+        return;
+    }
     switch (item) {
-    case MENU_RESCAN:
-        app->overlay = OVERLAY_NONE;
-        appScan(app, true, now_ns);
-        break;
-    case MENU_SHOW: openPage(app, MENU_PAGE_SHOW); break;
-    case MENU_VIEW: openPage(app, MENU_PAGE_VIEW); break;
-    case MENU_SEND: appOpenSendPage(app); break;
-    case MENU_SEND_WHAT: appSendChangeWhat(app, 1); break;
     case MENU_SEND_CARD:
     case MENU_SEND_NETWORK:
     case MENU_SEND_SHARE: appSendChoose(app, item, now_ns); break;
@@ -170,12 +255,24 @@ void appMenuChoose(App *app, MenuItem item, uint64_t now_ns)
     case MENU_SHOW_THESE: playThese(app, SHOW_IN_ORDER, now_ns); break;
     case MENU_SHOW_SHUFFLED: playThese(app, SHOW_SHUFFLED, now_ns); break;
     case MENU_SHOW_FAVORITES: playFavorites(app, now_ns); break;
-    case MENU_ORDER:
-    case MENU_GROUP:
-    case MENU_GRID: changeView(app, item, 1, now_ns); break;
+    case MENU_FAV_ADD:
+    case MENU_FAV_REMOVE: toggleFavorite(app, now_ns); break;
+    case MENU_FAV_OPEN: openFavorites(app); break;
+    case MENU_RESCAN:
+        app->overlay = OVERLAY_NONE;
+        appScan(app, true, now_ns);
+        break;
+    case MENU_SRC_FOLDER: appOpenPicker(app, OVERLAY_MENU); break;  // Cancel comes back here.
+    case MENU_SRC_NETWORK: appOpenSettingsPageFromMenu(app, SETTINGS_PAGE_NETWORK); break;
     case MENU_EXIT_YES: app->quit = true; break;
     default: app->overlay = OVERLAY_NONE; break;
     }
+}
+
+void appMenuTap(App *app, MenuItem item, uint64_t now_ns)
+{
+    cursorOn(app, item);
+    appMenuChoose(app, item, now_ns);
 }
 
 static void menuButtons(App *app, uint64_t pressed, uint64_t now_ns)
@@ -193,15 +290,13 @@ static void menuButtons(App *app, uint64_t pressed, uint64_t now_ns)
         app->menu_cursor = wrap(app->menu_cursor, -1, count);
     if (pressed & BUTTONS_DOWN)
         app->menu_cursor = wrap(app->menu_cursor, 1, count);
-    MenuItem item = rows[app->menu_cursor];
+    MenuItem item = rows[app->menu_cursor < count ? app->menu_cursor : 0];
     if (pressed & HidNpadButton_B)
         appMenuBack(app);
     else if (pressed & HidNpadButton_A)
         appMenuChoose(app, item, now_ns);
-    else if (app->menu_page == MENU_PAGE_VIEW && (pressed & (BUTTONS_LEFT | BUTTONS_RIGHT)))
+    else if (appMenuIsChoice(item) && (pressed & (BUTTONS_LEFT | BUTTONS_RIGHT)))
         changeView(app, item, pressed & BUTTONS_LEFT ? -1 : 1, now_ns);
-    else if (item == MENU_SEND_WHAT && (pressed & (BUTTONS_LEFT | BUTTONS_RIGHT)))
-        appSendChangeWhat(app, pressed & BUTTONS_LEFT ? -1 : 1);
     else if ((pressed & BUTTONS_RIGHT) && appMenuOpens(item))
         appMenuChoose(app, item, now_ns);
 }
@@ -238,6 +333,12 @@ static int compareNames(const void *a, const void *b)
     return utilCompareNames(a, b);
 }
 
+// At the card's top there is no folder above: the cursor's row -1 isn't there.
+static bool pickerHasUp(const App *app)
+{
+    return strcmp(app->picker_path, CARD) != 0;
+}
+
 static void readPicker(App *app)
 {
     app->picker_count = app->picker_cursor = 0;
@@ -256,12 +357,8 @@ static void readPicker(App *app)
         closedir(dir);
     if (app->picker_count)
         qsort(app->picker_names, (size_t)app->picker_count, sizeof(*app->picker_names), compareNames);
-}
-
-// At the card's top there is no folder above: the cursor's row -1 isn't there.
-static bool pickerHasUp(const App *app)
-{
-    return strcmp(app->picker_path, CARD) != 0;
+    else if (pickerHasUp(app))
+        app->picker_cursor = -1;  // No folders: the cursor on the one above, where A does something.
 }
 
 void appOpenPicker(App *app, Overlay back)
@@ -388,12 +485,10 @@ void appHandleOverlay(App *app, uint64_t pressed, uint64_t now_ns)
         if (pressed & HidNpadButton_B)
             appSendStop(app);
         break;
-#ifdef KAI_SHARE
     case OVERLAY_SHARE:
         if (pressed & (HidNpadButton_B | HidNpadButton_Plus))
             appShareClose(app);
         break;
-#endif
     default: appSettingsButtons(app, pressed, now_ns); break;
     }
     // No library yet: closing the question comes back to the welcome.

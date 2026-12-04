@@ -37,16 +37,6 @@ void uiDrawRowHighlight(int x, int y, int w, int h)
     gfxFillRect(x, y + 10, 3, h - 20, COLOR_ACCENT);
 }
 
-static const char *menuTitle(const App *app)
-{
-    switch (app->menu_page) {
-    case MENU_PAGE_SHOW: return T("Slideshow");
-    case MENU_PAGE_VIEW: return T("View");
-    case MENU_PAGE_SEND: return T("Copy and share");
-    default: return T("Exit KaiPhotos?");
-    }
-}
-
 static void drawMenuRow(const App *app, MenuItem item, bool picked, int x, int y)
 {
     int w = MENU_W - 32, h = ROW_H - 6, right = x + MENU_W - PAD;
@@ -59,7 +49,7 @@ static void drawMenuRow(const App *app, MenuItem item, bool picked, int x, int y
                     appMenuLabel(item), COLOR_TEXT);
     if (appMenuOpens(item))
         gfxFillTriangleRight(right - 12, y + 13, 10, 16, picked ? COLOR_TEXT : COLOR_DIM);
-    if (value[0]) {
+    if (value[0] && appMenuIsChoice(item)) {
         gfxFillTriangleLeft(right - value_w - 46, y + 13, 10, 16, COLOR_DIM);
         fontDraw(FONT_BOLD, 20, right - value_w - 24, y + 9, value, COLOR_ACCENT);
         gfxFillTriangleRight(right - 12, y + 13, 10, 16, COLOR_DIM);
@@ -92,10 +82,13 @@ void uiDrawMenu(const App *app)
             uiHitAdd(x + PAD - 12, y + 12, w + 16, 50, HIT_MENU_BACK, 0);
             title_x += w + 12;
         }
-        fontDraw(FONT_BOLD, 22, title_x, y + 24, menuTitle(app), COLOR_TEXT);
+        fontDraw(FONT_BOLD, 22, title_x, y + 24, appMenuTitle(app->menu_page), COLOR_TEXT);
     }
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < count; i++) {
+        if (rows[i] == MENU_SETTINGS && i > 0)  // A thin line before the app's own rows, as KaiCards'.
+            gfxFillRect(x + PAD, y + 76 + i * ROW_H - 4, MENU_W - 2 * PAD, 1, COLOR_SURFACE_HI);
         drawMenuRow(app, rows[i], app->menu_cursor == i, x, y + 76 + i * ROW_H);
+    }
     if (send && app->menu_cursor < count)
         drawSendHelp(app, rows[app->menu_cursor], x, y + 76 + count * ROW_H + 8);
 }

@@ -27,15 +27,43 @@ static bool photoNumber(const char *target, size_t len, size_t count, size_t *ou
     return n < count;
 }
 
+static const struct {
+    const char *target;
+    HttpRoute route;
+    const char *type;
+} FILES[] = {
+    {"/", HTTP_INDEX, "text/html; charset=utf-8"},
+    {"/app.css", HTTP_STYLE, "text/css; charset=utf-8"},
+    {"/app.js", HTTP_SCRIPT, "text/javascript; charset=utf-8"},
+    {"/icon.png", HTTP_ICON, "image/png"},
+    {"/seal.png", HTTP_SEAL, "image/png"},
+};
+#define FILE_COUNT (sizeof(FILES) / sizeof(FILES[0]))
+
 static HttpRequest route(const char *target, size_t len, size_t count)
 {
-    if (len == 1 && target[0] == '/')
-        return answer(HTTP_INDEX);
+    for (size_t i = 0; i < FILE_COUNT; i++)  // Exactly these: no query, no slash more.
+        if (len == strlen(FILES[i].target) && !memcmp(target, FILES[i].target, len))
+            return answer(FILES[i].route);
     HttpRequest r = answer(HTTP_NOT_FOUND);
-    if (len >= 3 && (!memcmp(target, "/p/", 3) || !memcmp(target, "/d/", 3)) &&
-        photoNumber(target, len, count, &r.photo))
-        r.route = target[1] == 'p' ? HTTP_PHOTO : HTTP_DOWNLOAD;
+    bool numbered = len >= 3 && target[0] == '/' && target[2] == '/' &&
+                    (target[1] == 'p' || target[1] == 'd' || target[1] == 't');
+    if (numbered && photoNumber(target, len, count, &r.photo))
+        r.route = target[1] == 'p' ? HTTP_PHOTO : target[1] == 'd' ? HTTP_DOWNLOAD : HTTP_THUMB;
     return r;
+}
+
+bool httpRouteOk(HttpRoute route)
+{
+    return route == HTTP_PHOTO || route == HTTP_DOWNLOAD || route == HTTP_THUMB || httpFileType(route) != NULL;
+}
+
+const char *httpFileType(HttpRoute route)
+{
+    for (size_t i = 0; i < FILE_COUNT; i++)
+        if (FILES[i].route == route)
+            return FILES[i].type;
+    return NULL;
 }
 
 // Its request line: "METHOD SP TARGET SP HTTP/1.x", ending at line_end.
@@ -80,10 +108,9 @@ HttpRequest httpParse(const char *buf, size_t len, size_t count)
 
 static const char *statusLine(HttpRoute route)
 {
+    if (httpRouteOk(route))
+        return "200 OK";
     switch (route) {
-    case HTTP_INDEX:
-    case HTTP_PHOTO:
-    case HTTP_DOWNLOAD: return "200 OK";
     case HTTP_NOT_FOUND: return "404 Not Found";
     case HTTP_NOT_ALLOWED: return "405 Method Not Allowed";
     case HTTP_TOO_LARGE: return "431 Request Header Fields Too Large";
@@ -102,15 +129,15 @@ const char *httpErrorBody(HttpRoute route)
 
 size_t httpHead(HttpRoute route, const char *type, size_t length, const char *name, char *out, size_t size)
 {
-    bool ok = route == HTTP_INDEX || route == HTTP_PHOTO || route == HTTP_DOWNLOAD;
-    if (!ok) {
+    if (!httpRouteOk(route)) {
         type = "text/html; charset=utf-8";
         length = strlen(httpErrorBody(route));
     }
     int n = snprintf(out, size,
                      "HTTP/1.1 %s\r\nContent-Type: %s\r\nContent-Length: %zu\r\nConnection: close\r\n"
                      "Cache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\n"
-                     "Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'\r\n"
+                     "Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; "
+                     "script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\r\n"
                      "Referrer-Policy: no-referrer\r\n%s%s%s%s\r\n",
                      statusLine(route), type, length, route == HTTP_NOT_ALLOWED ? "Allow: GET, HEAD\r\n" : "",
                      name ? "Content-Disposition: attachment; filename=\"" : "", name ? name : "",

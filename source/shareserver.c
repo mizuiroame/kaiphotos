@@ -1,6 +1,5 @@
 // Share on the local network's server (shareserver.h): one thread, one
 // connection at a time, each closed after its answer.
-#ifdef KAI_SHARE
 #include "shareserver.h"
 
 #include <arpa/inet.h>
@@ -18,6 +17,7 @@
 #include "fileio.h"
 #include "httpserve.h"
 #include "lang.h"
+#include "sharepage.h"
 #include "worker.h"
 
 #ifndef MSG_NOSIGNAL
@@ -26,9 +26,8 @@
 
 #define POLL_MS 200          // How soon a stop is seen.
 #define CLIENT_WAIT_MS 5000  // A browser that says nothing for this long is dropped.
-#define LISTEN_BACKLOG 4
+#define LISTEN_BACKLOG 16    // A browser asks for several thumbnails at once; they wait their turn.
 #define PHOTO_MAX (256u << 20)
-#define PAGE_MAX (1u << 20)
 
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static ShareStatus g_status;
@@ -37,8 +36,11 @@ static struct {
     Worker worker;
     bool started;
     int listener;
-    char **paths;
+    ShareItem *items;    // Paths copied; names only for the page.
     size_t count;
+    char *page;
+    size_t page_size;
+    ShareFiles files;
 } g_job = {.listener = -1};
 
 static bool stopping(void)
@@ -65,7 +67,7 @@ static void sendAnswer(int fd, HttpRoute route, const char *type, const void *bo
                        bool head)
 {
     char top[HTTP_HEAD_MAX];
-    if (route != HTTP_INDEX && route != HTTP_PHOTO && route != HTTP_DOWNLOAD) {
+    if (!httpRouteOk(route)) {
         body = httpErrorBody(route);
         size = strlen(body);
     }
@@ -74,35 +76,9 @@ static void sendAnswer(int fd, HttpRoute route, const char *type, const void *bo
         sendAll(fd, body, size);
 }
 
-// The page listing them, with links to show or keep each.
-static char *indexPage(size_t *size)
-{
-    static const char TOP[] = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" "
-                              "content=\"width=device-width\"><title>KaiPhotos</title><style>body{font:16px "
-                              "sans-serif;margin:24px}li{margin:8px 0}a{color:#0a8}</style></head><body><h1>KaiPhotos"
-                              "</h1><ol>";
-    char *page = malloc(PAGE_MAX);
-    size_t at = 0;
-    if (!page)
-        return NULL;
-    at = (size_t)snprintf(page, PAGE_MAX, "%s", TOP);
-    for (size_t i = 0; i < g_job.count && at + 256 < PAGE_MAX; i++) {
-        char name[COPY_NAME_MAX];
-        if (!copyNameFor(g_job.paths[i], name, sizeof(name)))
-            snprintf(name, sizeof(name), "photo-%zu.jpg", i + 1);
-        at += (size_t)snprintf(page + at, PAGE_MAX - at, "<li><a href=\"/p/%zu\">", i);
-        if (!httpEscape(name, page, PAGE_MAX - 128, &at))
-            break;
-        at += (size_t)snprintf(page + at, PAGE_MAX - at, "</a> &middot; <a href=\"/d/%zu\">download</a></li>", i);
-    }
-    at += (size_t)snprintf(page + at, PAGE_MAX - at, "</ol></body></html>\n");
-    *size = at;
-    return page;
-}
-
 static void sendPhoto(int fd, const HttpRequest *r)
 {
-    const char *path = g_job.paths[r->photo];
+    const char *path = g_job.items[r->photo].path;
     char name[COPY_NAME_MAX];
     if (!copyNameFor(path, name, sizeof(name)))
         snprintf(name, sizeof(name), "photo-%zu.jpg", r->photo + 1);
@@ -118,6 +94,30 @@ static void sendPhoto(int fd, const HttpRequest *r)
     pthread_mutex_lock(&g_lock);
     g_status.served++;
     pthread_mutex_unlock(&g_lock);
+}
+
+static void sendThumb(int fd, const HttpRequest *r)
+{
+    const ShareItem *item = &g_job.items[r->photo];
+    size_t size = 0;
+    uint8_t *jpeg = g_job.files.thumb ? g_job.files.thumb(item->path, item->key, item->orientation, &size) : NULL;
+    sendAnswer(fd, jpeg ? HTTP_THUMB : HTTP_NOT_FOUND, "image/jpeg", jpeg, size, NULL, r->head);
+    free(jpeg);
+}
+
+// The page and its own files.
+static void sendFile(int fd, const HttpRequest *r)
+{
+    const ShareBlob *blob = r->route == HTTP_STYLE    ? &g_job.files.style
+                            : r->route == HTTP_SCRIPT ? &g_job.files.script
+                            : r->route == HTTP_ICON   ? &g_job.files.icon
+                                                      : &g_job.files.seal;
+    if (r->route == HTTP_INDEX)
+        sendAnswer(fd, HTTP_INDEX, httpFileType(HTTP_INDEX), g_job.page, g_job.page_size, NULL, r->head);
+    else if (blob->data && blob->size)
+        sendAnswer(fd, r->route, httpFileType(r->route), blob->data, blob->size, NULL, r->head);
+    else
+        sendAnswer(fd, HTTP_NOT_FOUND, NULL, NULL, 0, NULL, r->head);
 }
 
 // Reads a request (up to HTTP_REQUEST_MAX, a few seconds at most) and answers it.
@@ -141,11 +141,10 @@ static void serveClient(int fd)
         r.route = HTTP_BAD;
     }
     free(buf);
-    if (r.route == HTTP_INDEX) {
-        size_t size = 0;
-        char *page = indexPage(&size);
-        sendAnswer(fd, page ? HTTP_INDEX : HTTP_NOT_FOUND, "text/html; charset=utf-8", page, size, NULL, r.head);
-        free(page);
+    if (httpFileType(r.route)) {
+        sendFile(fd, &r);
+    } else if (r.route == HTTP_THUMB) {
+        sendThumb(fd, &r);
     } else if (r.route == HTTP_PHOTO || r.route == HTTP_DOWNLOAD) {
         sendPhoto(fd, &r);
     } else if (!stopping()) {
@@ -201,23 +200,35 @@ static int listenOn(int *fd_out)
     return 0;
 }
 
-static void freePaths(void)
+static void freeItems(void)
 {
-    for (size_t i = 0; g_job.paths && i < g_job.count; i++)
-        free(g_job.paths[i]);
-    free(g_job.paths);
-    g_job.paths = NULL;
-    g_job.count = 0;
+    for (size_t i = 0; g_job.items && i < g_job.count; i++)
+        free((char *)g_job.items[i].path);
+    free(g_job.items);
+    free(g_job.page);
+    g_job.items = NULL;
+    g_job.page = NULL;
+    g_job.count = g_job.page_size = 0;
 }
 
-static bool copyPaths(char *const *paths, size_t count)
+// The items (their paths copied) and the page, made here, on the caller's thread (its texts are T()'s).
+static bool copyItems(const ShareItem *items, size_t count, const ShareFiles *files)
 {
-    g_job.paths = calloc(count ? count : 1, sizeof(*g_job.paths));
+    const char **names = calloc(count ? count : 1, sizeof(*names));
+    g_job.items = calloc(count ? count : 1, sizeof(*g_job.items));
     g_job.count = count;
-    for (size_t i = 0; g_job.paths && i < count; i++)
-        if (!(g_job.paths[i] = strdup(paths[i])))
-            return false;
-    return g_job.paths != NULL;
+    g_job.files = *files;
+    bool ok = names && g_job.items;
+    for (size_t i = 0; ok && i < count; i++) {
+        g_job.items[i] = items[i];
+        g_job.items[i].name = NULL;
+        ok = (g_job.items[i].path = strdup(items[i].path)) != NULL;
+        names[i] = items[i].name ? items[i].name : "";
+    }
+    if (ok)
+        ok = (g_job.page = sharePageBuild(names, count, files->lang ? files->lang : "en", &g_job.page_size)) != NULL;
+    free(names);
+    return ok;
 }
 
 static bool failed(const char *why)
@@ -226,14 +237,14 @@ static bool failed(const char *why)
     g_status.running = false;
     snprintf(g_status.why, sizeof(g_status.why), "%s", why);
     pthread_mutex_unlock(&g_lock);
-    freePaths();
+    freeItems();
     return false;
 }
 
-bool shareStart(char *const *paths, size_t count)
+bool shareStart(const ShareItem *items, size_t count, const ShareFiles *files)
 {
     shareStop();
-    if (!copyPaths(paths, count))
+    if (!copyItems(items, count, files))
         return failed(T("Out of memory."));
     int port = listenOn(&g_job.listener);
     if (!port)
@@ -270,9 +281,8 @@ void shareStop(void)
         close(g_job.listener);
         g_job.listener = -1;
     }
-    freePaths();
+    freeItems();
     pthread_mutex_lock(&g_lock);
     g_status.running = false;
     pthread_mutex_unlock(&g_lock);
 }
-#endif

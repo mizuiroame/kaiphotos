@@ -49,21 +49,26 @@ typedef enum {
     OVERLAY_SHARE,     // Sharing on the local network (app_share.c).
 } Overlay;
 
+// The + menu: its first page, a page for each group (opened by its row), and the exit question.
 typedef enum {
-    MENU_PAGE_MAIN, MENU_PAGE_SHOW, MENU_PAGE_VIEW, MENU_PAGE_SEND, MENU_PAGE_EXIT, MENU_PAGE_COUNT
+    MENU_PAGE_MAIN, MENU_PAGE_VIEW, MENU_PAGE_SHOW, MENU_PAGE_FAVORITES, MENU_PAGE_SEND, MENU_PAGE_SOURCES,
+    MENU_PAGE_EXIT, MENU_PAGE_COUNT
 } MenuPage;
 typedef enum {
-    MENU_RESCAN, MENU_SHOW, MENU_VIEW, MENU_SEND, MENU_SETTINGS, MENU_EXIT,
-    MENU_SHOW_THESE, MENU_SHOW_SHUFFLED, MENU_SHOW_FAVORITES,
-    MENU_ORDER, MENU_GROUP, MENU_GRID,
-    MENU_SEND_WHAT, MENU_SEND_CARD, MENU_SEND_NETWORK, MENU_SEND_SHARE,
+    // The first page: the groups, by what's done most, then the app's own rows (docs/menus.md).
+    MENU_VIEW, MENU_SHOW, MENU_FAVORITES, MENU_SEND, MENU_SOURCES, MENU_SETTINGS, MENU_EXIT,
+    MENU_ORDER, MENU_GROUP, MENU_GRID,                                  // View.
+    MENU_SHOW_THESE, MENU_SHOW_SHUFFLED, MENU_SHOW_FAVORITES,           // Slideshow.
+    MENU_FAV_ADD, MENU_FAV_REMOVE, MENU_FAV_OPEN,                       // Favorites.
+    MENU_SEND_WHAT, MENU_SEND_CARD, MENU_SEND_NETWORK, MENU_SEND_SHARE,  // Copy and share.
+    MENU_RESCAN, MENU_SRC_FOLDER, MENU_SRC_CAPTURES, MENU_SRC_NETWORK,  // Sources.
     MENU_EXIT_YES, MENU_EXIT_NO,
     MENU_ITEM_COUNT,
 } MenuItem;
 
 // Which photos + > Copy and share copies, sends or shares.
 typedef enum { SEND_THIS, SEND_THESE, SEND_FAVORITES, SEND_WHAT_COUNT } SendWhat;
-#define MENU_MAX_ROWS 6
+#define MENU_MAX_ROWS 7
 
 // A grid as it shows: what's in its cells, in order.
 typedef struct {
@@ -170,6 +175,7 @@ typedef struct {
     unsigned transfer_seen;      // The copying's end last said.
     bool picker_copies;          // The folder picker chooses the copies' folder, not the photos'.
     bool update_manual;          // Asked from Settings: "up to date" and failures are said.
+    bool settings_from_menu;     // Settings' page opened from + > Sources: its Back goes there.
     bool quit;
 } App;
 
@@ -243,11 +249,18 @@ void appViewerDrop(App *app);
 
 // app_menu.c: the + menu, the welcome and the folder picker.
 void appOpenMenu(App *app);
+// A page of it, with the cursor on item.
+void appOpenMenuOn(App *app, MenuPage page, MenuItem item);
+// A page's title: its group's name.
+const char *appMenuTitle(MenuPage page);
 int appMenuRows(const App *app, MenuItem rows[MENU_MAX_ROWS]);
 const char *appMenuLabel(MenuItem item);
 void appMenuValue(const App *app, MenuItem item, char *out, size_t size);
-bool appMenuOpens(MenuItem item);  // Another page.
+bool appMenuOpens(MenuItem item);     // Another page, or a panel.
+bool appMenuIsChoice(MenuItem item);  // A value changed with left and right (and A, or a tap: the next one).
 void appMenuChoose(App *app, MenuItem item, uint64_t now_ns);
+// A tap on a row: the cursor goes there, and it's chosen.
+void appMenuTap(App *app, MenuItem item, uint64_t now_ns);
 void appMenuBack(App *app);
 void appOpenPicker(App *app, Overlay back);
 void appPickerOpen(App *app, int row);   // A folder of it; -1: the one above.
@@ -263,6 +276,8 @@ void appOverlayOut(App *app);
 void appStartLanguages(App *app);
 void appUseLanguage(App *app);
 void appOpenSettings(App *app);
+// One of its pages, from + > Sources: Back goes back to the menu.
+void appOpenSettingsPageFromMenu(App *app, int page);
 void appSettingsBack(App *app);
 void appSettingsButtons(App *app, uint64_t pressed, uint64_t now_ns);
 void appChangeSetting(App *app, int row, int delta, uint64_t now_ns);
@@ -322,16 +337,16 @@ void appSendStop(App *app);
 void appCopyFolder(const App *app, char *out, size_t size);
 // The folder picker, for the copies' folder (Settings > Library).
 void appOpenCopyPicker(App *app);
+// The photo picked: the viewer's, or the grid cursor's; -1 on an album or folder, or none.
+long appPickedPhoto(const App *app);
 // The photos the page would take now (index places, in *out to free); how many.
 size_t appSendPhotos(App *app, uint32_t **out);
 // At exit: stops a transfer.
 void appSendExit(void);
-#ifdef KAI_SHARE
 // Share on the local network (app_share.c): its page, open only while it shares.
 void appShareOpen(App *app, uint64_t now_ns);
 void appShareTick(App *app, uint64_t now_ns);
 void appShareClose(App *app);
 void appShareExit(App *app);
-#endif
 // A photo the Favorites tab shows (app_grid.c).
 bool appFavoriteShown(const App *app, const Photo *p);

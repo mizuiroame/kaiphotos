@@ -5,6 +5,9 @@
 
 #include "capsmem.h"
 #include "dav.h"
+#include "httpserve.h"
+#include "shareserver.h"
+#include "sharethumb.h"
 #include "stubs.h"
 #include "transfer.h"
 
@@ -53,4 +56,32 @@ void transferCancel(void)
 void transferStop(void)
 {
     transferCancel();
+}
+
+// Share on the local network: a start says it listens at a made-up address; nothing listens.
+ShareStatus g_stub_share;
+
+bool shareStart(const ShareItem *items, size_t count, const ShareFiles *files)
+{
+    (void)items;
+    (void)files;
+    g_stub_share = (ShareStatus){.running = true, .port = HTTP_PORT, .count = count, .served = 2};
+    snprintf(g_stub_share.address, sizeof(g_stub_share.address), "http://192.168.0.42:%d/", HTTP_PORT);
+    return true;
+}
+
+void shareStatus(ShareStatus *out)
+{
+    *out = g_stub_share;
+}
+
+void shareStop(void)
+{
+    g_stub_share.running = false;
+}
+
+uint8_t *shareThumbJpeg(const char *path, uint64_t key, int orientation, size_t *size)
+{
+    (void)path, (void)key, (void)orientation, (void)size;
+    return NULL;
 }

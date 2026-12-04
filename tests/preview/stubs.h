@@ -25,3 +25,6 @@ extern int g_stub_thumbs_dropped;  // thumbStoreDrop calls.
 #include "transfer.h"
 extern TransferStatus g_stub_transfer;  // What copying or sending says (stubs_send.c).
 extern int g_stub_transfer_starts;
+
+#include "shareserver.h"
+extern ShareStatus g_stub_share;

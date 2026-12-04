@@ -53,20 +53,17 @@ language = 简体中文
 24-hour (21:47)
 24小时制（21:47）
 
-[<>] photo  [^] zoom  [A] 100 %  [Y] favorite  [X] details  [ZR] slideshow  [-] bars  [B] back
-[<>] 照片  [^] 缩放  [A] 100 %  [Y] 收藏  [X] 详情  [ZR] 幻灯片  [-] 栏  [B] 返回
+[<>] photo  [^] zoom  [A] 100 %  [-] bars  [B] back
+[<>] 照片  [^] 缩放  [A] 100 %  [-] 栏  [B] 返回
 
-[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [X] details  [-] bars  [B] back
-[<>^v] 移动  [RS] 缩放  [A] 整张照片  [L][R] 照片  [X] 详情  [-] 栏  [B] 返回
+[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [-] bars  [B] back
+[<>^v] 移动  [RS] 缩放  [A] 整张照片  [L][R] 照片  [-] 栏  [B] 返回
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] close
 [^v] 选择  [<>] 更改  [A] 确定  [B] 返回  [+] 关闭
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] exit
 [^v] 选择  [<>] 更改  [A] 确定  [B] 返回  [+] 退出
-
-[^v] choose  [<>] change  [B] back  [+] exit
-[^v] 选择  [<>] 更改  [B] 返回  [+] 退出
 
 [^v] choose  [A] select  [+] exit
 [^v] 选择  [A] 确定  [+] 退出
@@ -109,6 +106,9 @@ About
 
 Accent color
 强调色
+
+Add this photo to the favorites
+将这张照片加入收藏
 
 Added to favorites.
 已添加到收藏。
@@ -200,6 +200,9 @@ Clear the thumbnails
 Clock
 时钟
 
+Close
+关闭
+
 Close KaiPhotos and open it again to use the new version.
 关闭 KaiPhotos 后重新打开即可使用新版本。
 
@@ -253,6 +256,12 @@ Details
 
 Display
 显示
+
+Download
+下载
+
+Download all
+全部下载
 
 Downloading %s... %d%%
 正在下载 %s... %d%%
@@ -410,6 +419,9 @@ Lens
 Library
 媒体库
 
+Light or dark
+浅色或深色
+
 Look again
 再次查找
 
@@ -457,6 +469,9 @@ Name
 
 Newest first
 最新在前
+
+Next
+下一张
 
 No date
 无日期
@@ -518,6 +533,9 @@ Nothing goes out but the update check (GitHub, at most daily) and your network f
 On a phone or computer on the same Wi-Fi, scan the code or open this address:
 在同一 Wi-Fi 下的手机或电脑上，扫描二维码或打开此地址：
 
+Only to look at and download: nothing can be sent to the console.
+只能查看和下载：无法向主机发送任何内容。
+
 Only wide photos
 仅横向照片
 
@@ -575,6 +593,9 @@ Port %d is open only while this page is. They can look and download; nothing can
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 在照片上按 Y，或用手指长按即可添加。照片本身不会改变。
 
+Previous
+上一张
+
 Purple
 紫色
 
@@ -586,6 +607,9 @@ Read and decoded in
 
 Red
 红色
+
+Remove this photo from the favorites
+将这张照片移出收藏
 
 Removed from favorites.
 已从收藏移除。
@@ -632,6 +656,9 @@ Sharing on the local network
 Show only photos you have the right to show. No warranty.
 请只显示您有权显示的照片。不提供担保。
 
+Show the favorites
+查看收藏
+
 Show where photos were taken
 显示拍摄地点
 
@@ -655,6 +682,9 @@ Small copies of your photos (the network folder's too), not encrypted, in KaiPho
 
 smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed or removed.
 Windows 共享文件夹或 Samba 用 smb://PC/Photos，或填写 WebDAV 文件夹的地址。其中的照片会加入“照片”和“相册”；其中的任何内容都不会被更改或删除。
+
+Sources
+照片来源
 
 Stop
 停止

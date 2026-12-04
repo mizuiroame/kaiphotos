@@ -14,8 +14,8 @@ UI_SRC  := ui_brand.c gfx.c gfx_tiles.c font.c ui.c ui_grid.c ui_photo.c ui_info
            orient.c exif.c imgprobe.c imgscale.c imgdecode.c imgjpeg.c imgpng.c imgwebp.c imggif.c image_impl.c fileio.c \
            favorites.c photoindex.c timeline.c album.c gridlayout.c viewer.c slideshow.c thumbs.c capture.c capsmem.c \
            update.c app_update.c app_network.c app_nextcloud.c ui_nextcloud.c nclogin.c dav.c md4.c \
-           app_send.c ui_send.c copyname.c
-EMBED   := about_icon_png brand_seal_png brand_word_png font_regular_ttf font_bold_ttf
+           app_send.c app_share.c ui_send.c copyname.c
+EMBED   := about_icon_png brand_seal_png brand_word_png font_regular_ttf font_bold_ttf share_css share_js
 
 .PHONY: run english shots clean
 
@@ -52,7 +52,13 @@ $(OUT)/%_png.c: ../../data/%.png embed.py
 $(OUT)/%_ttf.c: ../../data/%.ttf embed.py
 	python3 embed.py $< $(OUT) $*_ttf
 
-SOURCES := $(addprefix $(OUT)/,$(addsuffix .c,$(EMBED))) preview.c preview_scenes.c preview_network.c preview_send.c stubs.c stubs_net.c stubs_send.c font_system_host.c ../../third_party/qrcodegen.c ../../third_party/cJSON.c $(addprefix $(SRC)/,$(UI_SRC))
+$(OUT)/%_css.c: ../../data/%.css embed.py
+	python3 embed.py $< $(OUT) $*_css
+
+$(OUT)/%_js.c: ../../data/%.js embed.py
+	python3 embed.py $< $(OUT) $*_js
+
+SOURCES := $(addprefix $(OUT)/,$(addsuffix .c,$(EMBED))) preview.c preview_paths.c preview_menus.c preview_scenes.c preview_network.c preview_send.c stubs.c stubs_net.c stubs_send.c font_system_host.c ../../third_party/qrcodegen.c ../../third_party/cJSON.c $(addprefix $(SRC)/,$(UI_SRC))
 
 $(OUT)/preview: $(SOURCES) stubs.h preview.h $(wildcard $(SRC)/*.h)
 	$(CC) $(CFLAGS) $(SAN) $(SOURCES) -o $@ $(LIBS) $(SAN)

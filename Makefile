@@ -64,14 +64,6 @@ ifeq ($(GPU),1)
 CFLAGS	+=	-DKAI_GPU
 endif
 
-# SHARE=1 adds Share on the local network (shareserver.h), apart from the
-# usual build: its own build folder and KaiPhotosShare.nro. Off by default.
-SHARE	?=	0
-ifeq ($(SHARE),1)
-CFLAGS	+=	-DKAI_SHARE
-TARGET	:=	KaiPhotosShare
-BUILD	:=	build-share
-endif
 
 CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 
@@ -243,6 +235,16 @@ $(OFILES_SRC)	: $(HFILES_BIN)
 	@$(bin2o)
 
 %.txt.o	%_txt.h :	%.txt
+#---------------------------------------------------------------------------------
+	@echo $(notdir $<)
+	@$(bin2o)
+
+%.css.o	%_css.h :	%.css
+#---------------------------------------------------------------------------------
+	@echo $(notdir $<)
+	@$(bin2o)
+
+%.js.o	%_js.h :	%.js
 #---------------------------------------------------------------------------------
 	@echo $(notdir $<)
 	@$(bin2o)

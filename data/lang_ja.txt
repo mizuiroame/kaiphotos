@@ -53,20 +53,17 @@ language = 日本語
 24-hour (21:47)
 24時間制（21:47）
 
-[<>] photo  [^] zoom  [A] 100 %  [Y] favorite  [X] details  [ZR] slideshow  [-] bars  [B] back
-[<>] 写真  [^] 拡大  [A] 100 %  [Y] お気に入り  [X] 詳細  [ZR] スライドショー  [-] バー  [B] 戻る
+[<>] photo  [^] zoom  [A] 100 %  [-] bars  [B] back
+[<>] 写真  [^] 拡大  [A] 100 %  [-] バー  [B] 戻る
 
-[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [X] details  [-] bars  [B] back
-[<>^v] 移動  [RS] 拡大  [A] 全体  [L][R] 写真  [X] 詳細  [-] バー  [B] 戻る
+[<>^v] move  [RS] zoom  [A] whole photo  [L][R] photo  [-] bars  [B] back
+[<>^v] 移動  [RS] 拡大  [A] 全体  [L][R] 写真  [-] バー  [B] 戻る
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] close
 [^v] 選ぶ  [<>] 変更  [A] 決定  [B] 戻る  [+] 閉じる
 
 [^v] choose  [<>] change  [A] select  [B] back  [+] exit
 [^v] 選ぶ  [<>] 変更  [A] 決定  [B] 戻る  [+] 終了
-
-[^v] choose  [<>] change  [B] back  [+] exit
-[^v] 選ぶ  [<>] 変更  [B] 戻る  [+] 終了
 
 [^v] choose  [A] select  [+] exit
 [^v] 選ぶ  [A] 決定  [+] 終了
@@ -109,6 +106,9 @@ About
 
 Accent color
 アクセントカラー
+
+Add this photo to the favorites
+この写真をお気に入りに追加
 
 Added to favorites.
 お気に入りに追加しました。
@@ -200,6 +200,9 @@ Clear the thumbnails
 Clock
 時計
 
+Close
+閉じる
+
 Close KaiPhotos and open it again to use the new version.
 新しいバージョンを使うには、KaiPhotosを閉じてもう一度開いてください。
 
@@ -253,6 +256,12 @@ Details
 
 Display
 画面
+
+Download
+ダウンロード
+
+Download all
+すべてダウンロード
 
 Downloading %s... %d%%
 %s をダウンロード中... %d%%
@@ -410,6 +419,9 @@ Lens
 Library
 ライブラリー
 
+Light or dark
+ライトまたはダーク
+
 Look again
 もう一度探す
 
@@ -457,6 +469,9 @@ Name
 
 Newest first
 新しい順
+
+Next
+次へ
 
 No date
 日付なし
@@ -518,6 +533,9 @@ Nothing goes out but the update check (GitHub, at most daily) and your network f
 On a phone or computer on the same Wi-Fi, scan the code or open this address:
 同じ Wi-Fi のスマートフォンやパソコンで、コードを読み取るかこのアドレスを開いてください：
 
+Only to look at and download: nothing can be sent to the console.
+見ることとダウンロードだけです。本体には何も送れません。
+
 Only wide photos
 横長の写真だけ
 
@@ -575,6 +593,9 @@ Port %d is open only while this page is. They can look and download; nothing can
 Press Y on a photo, or hold a finger on it, to add it. The photo itself isn't changed.
 写真の上で Y を押すか、指で長押しすると追加されます。写真そのものは変わりません。
 
+Previous
+前へ
+
 Purple
 パープル
 
@@ -586,6 +607,9 @@ Read and decoded in
 
 Red
 レッド
+
+Remove this photo from the favorites
+この写真をお気に入りから外す
 
 Removed from favorites.
 お気に入りから外しました。
@@ -632,6 +656,9 @@ Sharing on the local network
 Show only photos you have the right to show. No warranty.
 表示する権利のある写真だけを表示してください。無保証です。
 
+Show the favorites
+お気に入りを表示
+
 Show where photos were taken
 撮影場所を表示
 
@@ -655,6 +682,9 @@ Small copies of your photos (the network folder's too), not encrypted, in KaiPho
 
 smb://PC/Photos for a Windows shared folder or Samba, or a WebDAV folder's address. Its photos join Photos and Albums; nothing in it is ever changed or removed.
 Windows の共有フォルダーや Samba なら smb://PC/Photos、または WebDAV フォルダーのアドレス。写真は「写真」と「アルバム」に加わります。中のものは変更も削除もされません。
+
+Sources
+写真の場所
 
 Stop
 中止
